@@ -178,9 +178,9 @@
   {
    "id": "volume-transposicao-2026",
    "tipo": "comunicado",
-   "documento": "Comunicado Conjunto nº 3/2026",
-   "data": null,
-   "sei": null,
+   "documento": "Comunicado Conjunto nº 3/2026/DP-SEI (ANA, SP Águas, IGAM e INEA)",
+   "data": "2026-06-10",
+   "sei": "0202111",
    "regras": [
     "1931-volume"
    ],
@@ -188,7 +188,7 @@
     "inicio": "2026-01-01",
     "fim": "2026-12-31"
    },
-   "citacao": "Comunicado Conjunto nº 3/2026 (planilha de auditoria SOE)",
+   "citacao": "Comunicado Conjunto nº 3/2026/DP-SEI, de 10/06/2026 (até 268,28 hm³ em 2026, até 31/12/2026)",
    "efeito": {
     "parametro": "vol_anual_jaguari",
     "ano": "2026",
@@ -260,6 +260,78 @@
      "valor": 20
     }
    }
+  },
+  {
+   "id": "estagios-1382-2026-cc3-PBFUNI",
+   "tipo": "comunicado",
+   "documento": "Comunicado Conjunto nº 3/2026/DP-SEI (ANA, SP Águas, IGAM e INEA)",
+   "data": "2026-06-10",
+   "sei": "0202111",
+   "regras": [
+    "1382-estagios"
+   ],
+   "vigencia": {
+    "inicio": "2026-06-10",
+    "fim": "2027-12-01"
+   },
+   "citacao": "Comunicado Conjunto nº 3/2026/DP-SEI, de 10/06/2026: revisão temporária, até 01/12/2027, do mínimo do 3º estágio de Funil de 30% para 20% do volume útil",
+   "efeito": {
+    "revisao_estagio": {
+     "reservatorio": "PBFUNI",
+     "estagio": 2,
+     "valor": 20
+    }
+   },
+   "cadastrado_por": "SOE (checagem semanal de 30/11/2026)",
+   "cadastrado_em": "2026-11-30"
+  },
+  {
+   "id": "estagios-1382-2026-cc3-PBSTAB",
+   "tipo": "comunicado",
+   "documento": "Comunicado Conjunto nº 3/2026/DP-SEI (ANA, SP Águas, IGAM e INEA)",
+   "data": "2026-06-10",
+   "sei": "0202111",
+   "regras": [
+    "1382-estagios"
+   ],
+   "vigencia": {
+    "inicio": "2026-06-10",
+    "fim": "2027-12-01"
+   },
+   "citacao": "Comunicado Conjunto nº 3/2026/DP-SEI, de 10/06/2026: revisão temporária, até 01/12/2027, do mínimo do 3º estágio de Santa Branca de 10% para 0% do volume útil",
+   "efeito": {
+    "revisao_estagio": {
+     "reservatorio": "PBSTAB",
+     "estagio": 2,
+     "valor": 0
+    }
+   },
+   "cadastrado_por": "SOE (checagem semanal de 30/11/2026)",
+   "cadastrado_em": "2026-11-30"
+  },
+  {
+   "id": "estagios-1382-2026-cc3-PBPARA",
+   "tipo": "comunicado",
+   "documento": "Comunicado Conjunto nº 3/2026/DP-SEI (ANA, SP Águas, IGAM e INEA)",
+   "data": "2026-06-10",
+   "sei": "0202111",
+   "regras": [
+    "1382-estagios"
+   ],
+   "vigencia": {
+    "inicio": "2026-06-10",
+    "fim": "2027-12-01"
+   },
+   "citacao": "Comunicado Conjunto nº 3/2026/DP-SEI, de 10/06/2026: revisão temporária, até 01/12/2027, do mínimo do 3º estágio de Paraibuna de 5% para 0% do volume útil",
+   "efeito": {
+    "revisao_estagio": {
+     "reservatorio": "PBPARA",
+     "estagio": 2,
+     "valor": 0
+    }
+   },
+   "cadastrado_por": "SOE (checagem semanal de 30/11/2026)",
+   "cadastrado_em": "2026-11-30"
   },
   {
    "id": "tolerancia-guandu-2021",
