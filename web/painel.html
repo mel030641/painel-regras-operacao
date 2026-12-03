@@ -12,10 +12,15 @@
   --accent: #0b6e7f; --accent-soft: #d8ecef; --accent-ink: #ffffff;
   --ok: #0c8a2e; --ok-soft: #dff2e3; --tol: #b97800; --tol-soft: #fbefd2; --nao: #c62f2f; --nao-soft: #f8dede;
   --na: #8a969d; --na-soft: #e9edef; --cc: #1f5fa8; --cc-soft: #dde9f7;
-  --chart-line: #0b6e7f; --chart-lim: #c62f2f; --chart-grid: #e3e7ea;
+  --chart-line: #0b6e7f; --chart-lim: #46565f; --chart-grid: #e3e7ea;
+  /* mapa multitemporal: tons validados (dataviz, ΔE CVD ≥ 8 entre os três) */
+  --hm-ok: #c0e1c9; --hm-tol: #cfa352; --hm-nao: #cf4e4e; --hm-ink: #142027; --hm-nao-ink: #1d0505;
+  /* faixa institucional do cabeçalho */
+  --hd-bg: #0d3d47; --hd-fg: #f2f7f8; --hd-fg-2: #b5cdd2; --hd-line: rgba(255,255,255,.22);
   --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
   --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --f-num: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --r: 6px;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -24,14 +29,18 @@
   --accent: #4fb8c9; --accent-soft: #173a42; --accent-ink: #06181c;
   --ok: #3cc35f; --ok-soft: #15331d; --tol: #f0b23a; --tol-soft: #3a2d10; --nao: #f06a6a; --nao-soft: #3d1a1a;
   --na: #7f9099; --na-soft: #1f2b31; --cc: #6fa8e8; --cc-soft: #172a40;
-  --chart-line: #4fb8c9; --chart-lim: #f06a6a; --chart-grid: #24343c; color-scheme: dark } }
+  --chart-line: #4fb8c9; --chart-lim: #a9b8bf; --chart-grid: #24343c;
+  --hm-ok: #25613d; --hm-tol: #8e7031; --hm-nao: #f06a6a; --hm-ink: #e4ecef; --hm-nao-ink: #1d0505;
+  --hd-bg: #0a262d; --hd-fg: #e4ecef; --hd-fg-2: #9fb6bc; --hd-line: rgba(255,255,255,.16); color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0f1619; --surface: #162026; --sunk: #1c282f; --line: #2a3a42; --line-soft: #22313a;
   --fg: #e4ecef; --fg-2: #a9b8bf; --fg-3: #7f9099;
   --accent: #4fb8c9; --accent-soft: #173a42; --accent-ink: #06181c;
   --ok: #3cc35f; --ok-soft: #15331d; --tol: #f0b23a; --tol-soft: #3a2d10; --nao: #f06a6a; --nao-soft: #3d1a1a;
   --na: #7f9099; --na-soft: #1f2b31; --cc: #6fa8e8; --cc-soft: #172a40;
-  --chart-line: #4fb8c9; --chart-lim: #f06a6a; --chart-grid: #24343c; color-scheme: dark }
+  --chart-line: #4fb8c9; --chart-lim: #a9b8bf; --chart-grid: #24343c;
+  --hm-ok: #25613d; --hm-tol: #8e7031; --hm-nao: #f06a6a; --hm-ink: #e4ecef; --hm-nao-ink: #1d0505;
+  --hd-bg: #0a262d; --hd-fg: #e4ecef; --hd-fg-2: #9fb6bc; --hd-line: rgba(255,255,255,.16); color-scheme: dark }
 
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--f-body); margin: 0 }
@@ -40,24 +49,33 @@ h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; lette
 h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.15 }
 h2 { font-size: 1.25rem; font-weight: 600 }
 h3 { font-size: 1rem; font-weight: 600 }
-.eyebrow { font: 600 .72rem/1 var(--f-body); text-transform: uppercase; letter-spacing: .09em; color: var(--fg-3) }
-.num, td.n, .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums }
+.eyebrow { font: 500 .8rem/1.3 var(--f-body); color: var(--fg-2) }
+/* números em Plex Sans com algarismos tabulares; a mono fica só para códigos (fonte, id, SEI) */
+.num, td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums lining-nums }
+.mono { font-family: var(--f-mono); font-size: .92em }
 a { color: var(--accent) }
 button, select, input { font: inherit; color: inherit }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 
 /* cabeçalho */
-header.top { background: var(--surface); border-bottom: 1px solid var(--line) }
-header.top .wrap { padding-block: 20px 16px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: flex-end; justify-content: space-between }
+header.top { background: var(--hd-bg); color: var(--hd-fg); border-bottom: 3px solid var(--accent) }
+header.top .wrap { padding-block: 22px 18px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: flex-end; justify-content: space-between }
 .brand { display: grid; gap: 6px; min-width: 0 }
-.brand p { margin: 0; color: var(--fg-2); max-width: 70ch }
-.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--fg-2); font-size: .82rem }
-.meta b { display: block; font: 500 .95rem var(--f-mono); color: var(--fg) }
+.brand h1 { font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2rem) }
+.brand p { margin: 0; color: var(--hd-fg-2); max-width: 68ch; font-size: .9rem }
+header.top .eyebrow { color: var(--hd-fg-2) }
+.meta { display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--hd-fg-2); font-size: .8rem }
+.meta b { display: block; font: 600 1rem/1.35 var(--f-num); font-variant-numeric: tabular-nums; color: var(--hd-fg) }
+header.top .seg { background: transparent; border-color: var(--hd-line) }
+header.top .seg button { color: var(--hd-fg-2); border-right-color: var(--hd-line) }
+header.top .seg button:hover:not([aria-pressed="true"]) { background: rgba(255,255,255,.08); color: var(--hd-fg) }
+header.top .seg button[aria-pressed="true"] { background: var(--hd-fg); color: var(--hd-bg) }
+header.top :focus-visible { outline-color: var(--hd-fg) }
 .tema { display: flex; flex-direction: column; gap: 3px }
 .tema .seg button { padding: 3px 9px; font-size: .8rem }
 .aviso-asreg { background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 var(--r) var(--r) 0; padding: 8px 12px; margin: 0 0 14px; font-size: .84rem }
 .aviso-asreg summary { cursor: pointer } .aviso-asreg ul { margin: 6px 0 0; padding-left: 18px } .aviso-asreg li { margin: 2px 0 }
-#versao button[aria-pressed="true"][data-v="asreg"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+header.top #versao button[aria-pressed="true"][data-v="asreg"] { background: var(--tol); color: #1d1300 }
 
 /* filtros */
 .filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line) }
@@ -96,12 +114,20 @@ body.mapa-cheio { overflow: hidden }
 /* abas */
 .abas-bar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--fh, 0px)); z-index: 4; background: var(--surface); border-bottom: 1px solid var(--line) }
 .abas { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding-top: 4px; width: 100% }
-@media (max-width: 760px) { .filters { position: static } .chk .muted { display: none } }
+@media (max-width: 760px) {
+  .filters { position: static } .chk .muted { display: none }
+  #presets { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none }
+  #presets::-webkit-scrollbar { display: none }
+  #presets button { white-space: nowrap; flex: none }
+  .range { width: 100% } .range input { flex: 1 1 0; width: auto; min-width: 0 }
+  .field { width: 100% } .field select { flex: 1 } .field input[type="search"] { width: 100% }
+}
 .abas::-webkit-scrollbar { display: none }
 .abas button { border: 0; background: none; padding: 7px 12px 8px; cursor: pointer; color: var(--fg-2); font: 600 .9rem var(--f-display); letter-spacing: .02em; white-space: nowrap; border-bottom: 3px solid transparent; display: inline-flex; gap: 6px; align-items: center }
 .abas button:hover { color: var(--fg); background: var(--sunk); border-radius: 4px 4px 0 0 }
 .abas button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent) }
-.abas .badge { font: 600 .7rem var(--f-mono); padding: 0 6px; border-radius: 999px; background: var(--sunk); color: var(--fg-2) }
+.abas .badge:empty { display: none }
+.abas .badge { font: 600 .72rem var(--f-num); font-variant-numeric: tabular-nums; padding: 0 6px; border-radius: 999px; background: var(--sunk); color: var(--fg-2) }
 .abas .badge.nao { background: var(--nao-soft); color: var(--nao) }
 
 /* barra de ações das regras */
@@ -130,18 +156,18 @@ section { display: grid; gap: 12px; min-width: 0 }
 .summary { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 16px }
 @media (max-width: 820px) { .summary { grid-template-columns: 1fr } }
 .icg { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 10px; align-content: start }
-.icg .big { font: 700 3rem/1 var(--f-display); font-variant-numeric: tabular-nums }
+.icg .big { font: 700 3.4rem/1 var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: -.01em }
 .icg .big small { font-size: 1.4rem; color: var(--fg-2); margin-left: 2px }
 .icg .lbl { color: var(--fg-2); font-size: .85rem }
-.stackbar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; gap: 2px; background: var(--surface) }
+.stackbar { display: flex; height: 10px; border-radius: 4px; overflow: hidden; gap: 2px; background: var(--surface) }
 .stackbar span { display: block; min-width: 2px }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; color: var(--fg-2) }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px }
 
 .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r) }
 table { border-collapse: collapse; width: 100%; font-size: .86rem }
-th { text-align: left; font: 600 .72rem var(--f-body); text-transform: uppercase; letter-spacing: .06em; color: var(--fg-3); padding: 9px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--surface) }
-td { padding: 8px 8px; border-bottom: 1px solid var(--line-soft); vertical-align: top }
+th { text-align: left; font: 600 .78rem var(--f-body); color: var(--fg-2); padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--surface) }
+td { padding: 8px 10px; border-bottom: 1px solid var(--line-soft); vertical-align: top }
 tr:last-child td { border-bottom: 0 }
 td.n, th.n { text-align: right; white-space: nowrap }
 .pct-bar { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; width: 100% }
@@ -186,7 +212,7 @@ td.n, th.n { text-align: right; white-space: nowrap }
 
 /* regras */
 .sys-btn .acomp { margin-left: 12px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; font: 500 .74rem var(--f-body); text-transform: none; letter-spacing: 0; color: var(--fg-2); background: var(--surface) }
-.sys-row td { background: var(--sunk); font: 600 .82rem var(--f-display); letter-spacing: .03em; color: var(--fg-2); text-transform: uppercase }
+.sys-row td { background: var(--sunk); font: 600 .95rem var(--f-display); letter-spacing: .01em; color: var(--fg) }
 tr.rule { cursor: pointer }
 tr.ponto-row { cursor: pointer }
 tr.ponto-row .ponto { font-weight: 600 }
@@ -222,10 +248,11 @@ tr.rule[aria-expanded="true"] td { background: var(--accent-soft) }
 .param { display: block; color: var(--fg-3); font: 400 .72rem/1.3 var(--f-body); white-space: normal; max-width: 22ch; margin-left: auto; margin-top: 2px; text-align: right }
 .axis-lbl { font: 500 11px var(--f-body) }
 .spark { display: block }
-tr.detail td { background: var(--surface); padding: 0 }
+tr.detail > td { background: var(--surface); padding: 0 }
 .detail-box { padding: 14px 16px 18px; display: grid; gap: 12px; border-left: 3px solid var(--accent) }
 .detail-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: start }
 @media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr } }
+@media (max-width: 760px) { .detail-box { position: sticky; left: 0; width: calc(100vw - 34px); padding: 12px 10px 14px } }
 .chart-box { position: relative; min-width: 0 }
 .chart-box svg { width: 100%; height: auto; display: block }
 .tip { position: absolute; pointer-events: none; background: var(--fg); color: var(--bg); font-size: .78rem; padding: 6px 8px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -110%); z-index: 3 }
@@ -233,8 +260,11 @@ tr.detail td { background: var(--surface); padding: 0 }
 .kv dt { color: var(--fg-3) }
 .kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere }
 .mini { max-height: 260px; overflow: auto; border: 1px solid var(--line-soft); border-radius: 4px }
-.mini table { font-size: .78rem }
-.mini th { position: sticky; top: 0 }
+.mini table { font-size: .8rem }
+.mini th { position: sticky; top: 0; z-index: 1; padding: 7px 10px }
+.mini td { padding: 5px 10px; vertical-align: middle }
+.mini .pill { font-size: .72rem; padding: 1px 7px 1px 5px }
+.mini tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--sunk) 45%, transparent) }
 
 /* mapa multitemporal */
 .heat td.cell { padding: 3px; text-align: center; vertical-align: middle }
@@ -242,7 +272,10 @@ tr.detail td { background: var(--surface); padding: 0 }
 .heat .c[data-ids]:hover, .heat .c[data-ids]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
 .recorte { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .8rem; color: var(--fg-2); background: var(--accent-soft); border-radius: 6px; padding: 6px 10px; margin: 0 0 10px }
 .recorte button { font: inherit; color: var(--accent); background: none; border: 1px solid currentColor; border-radius: 999px; padding: 1px 10px; cursor: pointer }
-.heat .c { display: block; min-width: 34px; height: 24px; line-height: 24px; border-radius: 3px; font: 500 .7rem var(--f-mono); color: var(--fg) }
+.heat .c { display: block; min-width: 34px; height: 24px; line-height: 24px; border-radius: 3px; font: 600 .72rem var(--f-num); font-variant-numeric: tabular-nums; color: var(--hm-ink) }
+.heat .c.h-ok { background: var(--hm-ok) }
+.heat .c.h-tol { background: var(--hm-tol); color: var(--hm-ink) }
+.heat .c.h-nao { background: var(--hm-nao); color: var(--hm-nao-ink) }
 .heat .c.h-na, .heat .c.h-nd { background: var(--sunk) }
 .heat .c.h-pp { background: repeating-linear-gradient(135deg, var(--tol-soft) 0 4px, color-mix(in srgb, var(--tol) 45%, var(--surface)) 4px 6px) }
 .heat .c.h-cc { background: var(--cc-soft); box-shadow: inset 0 0 0 1px var(--cc) }
@@ -256,7 +289,7 @@ tr.detail td { background: var(--surface); padding: 0 }
 .atos-alertas { display: grid; gap: 6px; margin: 10px 0 4px }
 .atos-alertas .al { border-left: 3px solid var(--tol); background: var(--tol-soft); border-radius: 0 6px 6px 0; padding: 6px 10px; font-size: .82rem }
 .atos-alertas .al.ok { border-color: var(--ok); background: var(--ok-soft) }
-.heat .c.ca-ato { background: color-mix(in srgb, var(--ok) 32%, var(--surface)) }
+.heat .c.ca-ato { background: var(--hm-ok) }
 .cob { font-size: .8rem } .cob.lac { color: var(--tol); font-weight: 600 } .cob.pend { font-weight: 600 }
 a.compl { text-decoration: none; cursor: pointer } a.compl:hover { background: var(--sunk); color: var(--fg) }
 #t-atos-lista td { vertical-align: top; font-size: .8rem } #t-atos-lista td.cit { max-width: 46ch; color: var(--fg-2) }
@@ -280,13 +313,13 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; max-width: 1
 .doc:hover, .doc:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) }
 .doc b { font-family: var(--f-display); font-size: 1.05rem; font-weight: 600 }
 .doc span:last-child { color: var(--fg-2); font-size: .85rem }
-.doc .tipo { align-self: flex-start; font: 500 .7rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); background: var(--accent-soft); padding: 3px 6px; border-radius: 3px }
+.doc .tipo { align-self: flex-start; font: 600 .74rem/1 var(--f-body); color: var(--accent); background: var(--accent-soft); padding: 3px 6px; border-radius: 3px }
 </style>
 
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <span class="eyebrow">ANA · Superintendência de Operações e Eventos Críticos</span>
+      <span class="eyebrow">Agência Nacional de Águas e Saneamento Básico, Superintendência de Operações e Eventos Críticos</span>
       <h1>Monitoramento das Regras de Operação de Reservatórios</h1>
       <p>Cumprimento das resoluções e marcos regulatórios dos sistemas hídricos, apurado diariamente com dados do ONS, do SAR/ANA, do SAISP e da Sabesp, e com as faixas operativas publicadas nos boletins diários da ANA e nos painéis da SOE.</p>
     </div>
@@ -366,9 +399,9 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; max-width: 1
   <section id="s-heat" role="tabpanel" aria-labelledby="h-heat" data-aba="heat">
     <div class="sec-head"><h2 id="h-heat">Mapa multitemporal</h2><p><span id="heat-desc"></span> Avaliações conformes ÷ avaliadas; células com violação trazem o número de dias em “Não atende”.</p><button type="button" class="btn" id="b-heat-full" aria-pressed="false" title="Expandir o mapa para a tela toda (Esc para sair)">⤢ Tela cheia</button></div>
     <div class="heat heat-leg" aria-label="Legenda do mapa">
-      <span><span class="c" style="background:color-mix(in srgb, var(--ok) 32%, var(--surface))"></span>100% conforme</span>
-      <span><span class="c" style="background:color-mix(in srgb, var(--tol) 45%, var(--surface))"></span>Com tolerância</span>
-      <span><span class="c" style="background:color-mix(in srgb, var(--nao) 65%, var(--surface))"></span>Com Não atende (nº de dias)</span>
+      <span><span class="c h-ok"></span>100% conforme</span>
+      <span><span class="c h-tol"></span>Com Tolerância (nº de dias)</span>
+      <span><span class="c h-nao"></span>Com Não atende (nº de dias)</span>
       <span><span class="c h-na"></span>Não se aplica</span>
       <span><span class="c h-pp"></span>Parâmetro pendente</span>
       <span><span class="c h-cc"></span>Controle de Cheias</span>
@@ -606,21 +639,25 @@ function grafico(r, per) {
   const step = niceStep((hi - lo) / 4); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
   const n = per.length, x = (i) => L + (n === 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1)), y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
   let g = "";
-  for (let v = lo; v <= hi + step / 2; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--chart-grid)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--fg-3)" font-family="var(--f-mono)">${nf(+v.toFixed(6))}</text>`;
+  for (let v = lo; v <= hi + step / 2; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--chart-grid)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--fg-3)" style="font-variant-numeric:tabular-nums">${nf(+v.toFixed(6), step >= 1 ? 0 : Math.min(3, Math.ceil(-Math.log10(step))))}</text>`;
   const every = Math.max(1, Math.ceil(n / 8));
   per.forEach((s, i) => { if (i % every === 0 || (i === n - 1 && i % every >= every / 2)) g += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--fg-3)">${s.d.slice(8, 10)}/${s.d.slice(5, 7)}</text>`; });
   // limite como degraus (pode mudar com a faixa)
   let limPath = ["", ""];
   per.forEach((s, i) => { const l = limNum(s.lim); [0, 1].forEach((k) => { if (l && l[k] != null) limPath[k] += (limPath[k] && per[i - 1] && limNum(per[i - 1].lim) ? "L" : "M") + x(i).toFixed(1) + " " + y(l[k]).toFixed(1); }); });
   const limSvg = limPath.filter(Boolean).map((p) => `<path d="${p}" fill="none" stroke="var(--chart-lim)" stroke-width="1.5" stroke-dasharray="5 3"/>`).join("");
+  // dias em Controle de Cheias: faixa de fundo (a regra fica suspensa nesses dias)
+  const passo = n > 1 ? (W - L - R) / (n - 1) : W - L - R;
+  const cc = per.map((s, i) => s.st === "Controle de Cheias" ? `<rect x="${Math.max(L, x(i) - passo / 2).toFixed(1)}" y="${T}" width="${Math.min(passo, W - R - Math.max(L, x(i) - passo / 2)).toFixed(1)}" height="${H - T - B}" fill="var(--cc-soft)"/>` : "").join("");
+  const legCC = cc ? `<rect x="${W - R - 292}" y="5" width="12" height="10" rx="2" fill="var(--cc-soft)" stroke="var(--cc)" stroke-width=".8"/><text x="${W - R - 276}" y="14" font-size="11" fill="var(--fg-3)">Controle de Cheias</text>` : "";
   let d = "", pen = false, area = "";
   per.forEach((s, i) => { if (typeof s.v === "number") { d += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(s.v).toFixed(1); pen = true; } else pen = false; });
   const marks = per.map((s, i) => typeof s.v !== "number" ? "" : (s.st === "Não atende" || s.st === "Tolerância") ? `<circle cx="${x(i)}" cy="${y(s.v)}" r="4" fill="var(${ST[s.st].v})" stroke="var(--surface)" stroke-width="2"/>` : s.exc && !s.fechada ? `<circle cx="${x(i)}" cy="${y(s.v)}" r="3.5" fill="var(--surface)" stroke="var(--tol)" stroke-width="1.6"/>` : "").join("");
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(paramDia(r))} em ${esc(U(r))}, ${esc(r.ponto)}, com limite">
     <text x="${L}" y="14" class="axis-lbl" fill="var(--fg-2)">${esc(paramDia(r))} (${esc(U(r))})</text>
     <line x1="${W - R - 150}" x2="${W - R - 132}" y1="10" y2="10" stroke="var(--chart-line)" stroke-width="2"/><text x="${W - R - 128}" y="14" font-size="11" fill="var(--fg-3)">valor</text>
-    <line x1="${W - R - 80}" x2="${W - R - 62}" y1="10" y2="10" stroke="var(--chart-lim)" stroke-width="1.5" stroke-dasharray="5 3"/><text x="${W - R - 58}" y="14" font-size="11" fill="var(--fg-3)">limite</text>
-    ${g}<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>
+    <line x1="${W - R - 80}" x2="${W - R - 62}" y1="10" y2="10" stroke="var(--chart-lim)" stroke-width="1.5" stroke-dasharray="5 3"/><text x="${W - R - 58}" y="14" font-size="11" fill="var(--fg-3)">limite</text>${legCC}
+    ${cc}${g}<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>
     ${limSvg}<path d="${d}" fill="none" stroke="var(--chart-line)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${marks}
     <line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--fg-3)" stroke-width="1" visibility="hidden"/>
     <rect class="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/>
@@ -796,7 +833,6 @@ function renderHeat(regras) {
   const dias = (Date.parse(fim) - Date.parse(ini)) / 864e5 + 1;
   $("#heat-desc").textContent = dias > 45 ? "Conformidade mensal por regra no período selecionado (meses parciais contam só os dias do período)." : dias > 10 ? "Conformidade semanal por regra no período selecionado (semana operativa, de sábado a sexta)." : "Resultado diário por regra no período selecionado.";
   $("#t-heat thead").innerHTML = `<tr><th style="text-align:left">Ponto / regra</th>${cols.map((c) => `<th>${c.rot}</th>`).join("")}</tr>`;
-  const ok = cssv("--ok"), tol = cssv("--tol"), nao = cssv("--nao");
   const celulas = (rot, rs) => cols.map((col) => {
       const pers = rs.map(noPeriodo), ids = esc(rs.map((r) => r.id).join(","));
       const c = somar(pers.map((per) => contar(per.filter((s) => s.d >= col.a && s.d <= col.b))));
@@ -807,9 +843,10 @@ function renderHeat(regras) {
         return `<td class="cell"><span class="c h-${motivo ? HEAT_VAZIO[motivo] : "nd"}" title="${esc(rot)} · ${col.rot}: sem avaliação (${esc(det)})"></span></td>`;
       }
       const q = (c["Atende"] + c["Tolerância"]) / c.n * 100, na = c["Não atende"];
-      const bg = na === 0 && q >= 99.95 ? `color-mix(in srgb, ${ok} 32%, var(--surface))` : na === 0 ? `color-mix(in srgb, ${tol} 45%, var(--surface))` : `color-mix(in srgb, ${nao} ${Math.round(40 + (90 - Math.min(90, q)) / 90 * 50)}%, var(--surface))`;
+      // classe da célula: o número escrito (dias em Não atende ou, sem violação, dias em Tolerância) é a codificação secundária da cor
+      const cls = na ? "h-nao" : c["Tolerância"] ? "h-tol" : "h-ok", txt = na || c["Tolerância"] || "";
       const oc = na + c["Tolerância"], acao = oc ? `ver ${oc} ocorrência${oc > 1 ? "s" : ""}` : rs.length > 1 ? "abrir os critérios na aba Regras" : "abrir a regra na aba Regras";
-      return `<td class="cell"><span class="c" role="button" tabindex="0" data-ids="${ids}" data-a="${col.a}" data-b="${col.b}" data-rot="${esc(rot + " · " + col.rot)}" data-oc="${oc}" style="background:${bg}" title="${esc(rot)} · ${col.rot}: ${nf(q, 1)}% (${c.n} aval., ${na} não atende, ${c["Tolerância"]} tolerância). Clique para ${acao}.">${na ? na : ""}</span></td>`;
+      return `<td class="cell"><span role="button" tabindex="0" data-ids="${ids}" data-a="${col.a}" data-b="${col.b}" data-rot="${esc(rot + " · " + col.rot)}" data-oc="${oc}" class="c ${cls}" title="${esc(rot)} · ${col.rot}: ${nf(q, 1)}% (${c.n} aval., ${na} não atende, ${c["Tolerância"]} tolerância). Clique para ${acao}.">${txt}</span></td>`;
     }).join("");
   const linha = (r, sub) => `<tr${sub ? ' class="sub"' : ""}><td class="lbl" title="${esc(r.ponto)} · ${esc(r.resolucao)} · ${esc(r.descricao)}"><b>${esc(r.ponto)}</b><span class="r">${esc(r.resolucao.replace("Res. ", ""))} · ${esc(r.descricao)}</span></td>${celulas(r.ponto, [r])}</tr>`;
   $("#t-heat tbody").innerHTML = agruparPontos(regras).map((g) => {
