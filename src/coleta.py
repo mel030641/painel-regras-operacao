@@ -125,6 +125,13 @@ def _linha_ons(row: dict) -> dict:
     if (out.get("defl") in (None, 0.0)) and soma > 0:
         out["defl"] = soma
         out["defl_reconstituida"] = True
+    # Registro zerado: defluente, turbinada, vertida e outras estruturas todas iguais a 0 num registro isolado
+    # (ex.: Jaguari, 21/11/2026 22h e 25/11/2026 1h-2h, com 4 m³/s nas horas vizinhas e na média diária).
+    # É tratado como falha de dado (defluente ausente), não como vazão nula. O cálculo leva o dia a "Sem dado",
+    # salvo se as demais horas já mostrarem descumprimento (ver calculo.avaliar, piso_horario).
+    elif out.get("defl") == 0.0 and all(p == 0.0 for p in partes):
+        out["defl"] = None
+        out["defl_zerado"] = True
     return out
 
 

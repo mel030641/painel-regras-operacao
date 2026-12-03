@@ -107,6 +107,7 @@ code { font-family: var(--f-mono); font-size: .85em; background: var(--sunk); pa
     <tr><td>Informes semanais do agente de Foz do Chapecó</td><td>E-mails do agente à ANA recebidos pela SOE, consolidados fora do repositório; o painel recebe só dados derivados (<code>config/informes_foz_chapeco.json</code>), com atualização manual (ver <a href="#foz">seção 5.2</a>)</td></tr>
   </tbody></table></div>
 <p>Se uma fonte falhar, as regras afetadas aparecem como “Sem dado” e a falha é registrada nas notas do rodapé do painel. As demais regras não são afetadas.</p>
+<p><b>Registros zerados do ONS.</b> No dado horário do ONS, um registro com defluente, turbinada, vertida e outras estruturas todas iguais a zero é tratado como falha de dado, e não como vazão nula. Nas regras de vazão mínima instantânea da Res. 1.382/2015, o dia com registro zerado fica em “Sem dado”, porque as horas zeradas não podem ser verificadas; a observação do dia informa quantos registros foram descartados e o mínimo das demais horas. Se as demais horas já mostrarem vazão abaixo do limite, o dia continua “Não atende”. Exemplo: Jaguari em 21/11/2026 (22h) e 25/11/2026 (1h e 2h), com 4 m³/s nas horas vizinhas e na média diária. Quando só a defluente vem zerada e a turbinada é positiva (caso de Santa Branca), a defluente é reconstituída pela soma de turbinada, vertida e outras estruturas.</p>
 
 <h2 id="filtros">3. Filtros</h2>
 <p>Os filtros ficam no topo e valem para todas as abas, exceto Documentos.</p>
@@ -166,7 +167,7 @@ code { font-family: var(--f-mono); font-size: .85em; background: var(--sunk); pa
     <tr><td><span class="pill ec">Em curso</span></td><td>Regra de janela (semana, mês ou ano) cuja janela atual ainda não fechou. Mostra a média parcial.</td></tr>
     <tr><td><span class="pill na">Parcial</span></td><td>Dia de uma janela já encerrada, antes do fechamento. O resultado da janela aparece no dia de fechamento.</td></tr>
     <tr><td><span class="pill na">Não se aplica</span></td><td>A regra não vale naquele dia: fora do período, da faixa ou da condição de aplicação, faixa em que a norma não fixa limite (por exemplo, faixa Normal nas Res. 132/2022, 193/2024 e 194/2024), ou antes da entrada em vigor da norma. Não entra no índice de conformidade.</td></tr>
-    <tr><td><span class="pill na">Sem dado</span></td><td>A fonte não publicou o dado do dia.</td></tr>
+    <tr><td><span class="pill na">Sem dado</span></td><td>A fonte não publicou o dado do dia, ou publicou registro zerado (falha de dado; ver <a href="#atualizacao">seção 2</a>). Não entra no índice de conformidade.</td></tr>
     <tr><td><span class="pill na">Parâmetro pendente</span></td><td>O limite depende de um ato que não está cadastrado no painel (comunicado, recomendação ou definição mensal de outro órgão). A observação do dia diz qual ato ou informação falta. Difere de “Sem dado”, que indica falta da medição.</td></tr>
   </tbody></table></div>
 
