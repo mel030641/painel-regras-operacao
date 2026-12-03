@@ -178,6 +178,16 @@ class Dados:
                 acc[h[:10]].append(v[campo])
         return acc
 
+    def zerados(self, fonte: str) -> dict[str, int]:
+        """Registros horários zerados por dia (coleta._linha_ons: defluente, turbinada, vertida e outras = 0)."""
+        _, chave, campo = fonte.split(":")
+        acc: dict[str, int] = defaultdict(int)
+        if campo == "defl":
+            for h, v in self.onsh.get(chave, {}).items():
+                if v.get("defl_zerado"):
+                    acc[h[:10]] += 1
+        return acc
+
     # ---- VU do Sistema Cantareira (% do volume útil total)
     def vu_cantareira(self) -> dict[str, float]:
         dias = set.intersection(*(set(self.sar.get(c, {})) for c in CANTAREIRA_SAR)) if self.sar else set()
@@ -710,8 +720,11 @@ def avaliar(regra, dados: Dados, faixas: Faixas, d: dt.date) -> dict:
 
     if t in ("piso_horario", "teto_horario"):
         h = dados.horaria(regra["fonte"]).get(iso)
+        nz = dados.zerados(regra["fonte"]).get(iso, 0)
+        txt_z = (f"{nz} registro(s) horário(s) zerado(s) no ONS (defluente, turbinada, vertida e outras estruturas = 0), "
+                 "tratado(s) como falha de dado") if nz else ""
         if not h:
-            out["obs"] = "sem dado horário"
+            out["obs"] = f"sem dado horário; {txt_z}" if nz else "sem dado horário"
             return out
         if t == "piso_horario":
             v, lim, sentido = min(h), regra["minimo"], "min"
@@ -720,6 +733,15 @@ def avaliar(regra, dados: Dados, faixas: Faixas, d: dt.date) -> dict:
         out["v"], out["lim"] = v, lim
         out["st"], out["folga"], out["pct"] = classificar(v, lim, sentido, None)
         out["obs"] = f"{len(h)} registros horários"
+        if nz:
+            if out["st"] == NAO:
+                # descumprimento comprovado nas horas com dado: o status se mantém
+                out["obs"] += f"; {txt_z}"
+            else:
+                # as horas zeradas não podem ser verificadas: o dia não é dado como cumprido
+                extremo = "mínimo" if sentido == "min" else "máximo"
+                out["st"], out["folga"], out["pct"] = SD, None, None
+                out["obs"] = f"{txt_z}; nos demais {len(h)} registros, {extremo} de {_fmt(v)} m³/s"
         return out
 
     if t == "volume_anual":
