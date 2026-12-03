@@ -1,6 +1,6 @@
 {
  "fonte": "Boletins diários ANA (gov.br) e painéis Power BI SOE/ANA",
- "atualizado_em": "2026-11-17T20:02:46",
+ "atualizado_em": "2026-12-03T14:04:42",
  "faixas": {
   "CANTAREIRA|2017-10": {
    "faixa": "Faixa 2 - Atenção",
@@ -1855,6 +1855,23 @@
     "2026-11-30"
    ]
   },
+  "CANTAREIRA|2026-12": {
+   "faixa": "Faixa 1 - Normal",
+   "idx": 0,
+   "origem": "Boletim ANA",
+   "texto_painel": "Em cumprimento ao Art. 6º da Resolução Conjunta ANA/DAEE nº 925/2017 e pelo fato de o Sistema Cantareira ter apresentado, em 30 de novembro de 2026, 60,78% de seu volume útil, a 3 faixa de operação do",
+   "periodo_hidrologico": null,
+   "vu_ref": 60.78,
+   "limites": null,
+   "condicao": null,
+   "boletim": "2026-12-02",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistema-cantareira/boletins/diario/boletim_02_cantareira_publica-1796235200.29.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-12-01",
+    "2026-12-31"
+   ]
+  },
   "GRFURN|2024-12": {
    "faixa": "Atenção",
    "idx": 1,
@@ -2263,6 +2280,18 @@
     "2026-11-30"
    ]
   },
+  "GRFURN|2026-12": {
+   "faixa": "Normal",
+   "idx": 0,
+   "texto_painel": "Faixa de Operação Normal",
+   "periodo_hidrologico": "Período Úmido",
+   "vu_ref": 73.4,
+   "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
+   "condicao": "Sem restrição de vazão máxima defluente",
+   "atualizacao_painel": "2026-12-03T13:15:41.887",
+   "extraido_em": "2026-12-03T14:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+  },
   "GRMMOR|2024-12": {
    "faixa": "Normal",
    "idx": 0,
@@ -2670,6 +2699,18 @@
     "2026-11-01",
     "2026-11-30"
    ]
+  },
+  "GRMMOR|2026-12": {
+   "faixa": "Normal",
+   "idx": 0,
+   "texto_painel": "Faixa de Operação Normal",
+   "periodo_hidrologico": "Período Úmido",
+   "vu_ref": 80.17,
+   "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
+   "condicao": "Sem restrição de vazão máxima defluente",
+   "atualizacao_painel": "2026-12-03T13:15:41.887",
+   "extraido_em": "2026-12-03T14:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
   },
   "PPCAPI|2023-02-25": {
    "faixa": "Normal",
@@ -5893,12 +5934,46 @@
    "vu_ref": null,
    "limites": "Vazão defluente máxima média semanal: Sem restrição",
    "condicao": null,
-   "boletim": "2026-11-16",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica-1794910756.63.pdf",
+   "boletim": "2026-11-18",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica-1795040086.72.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-11-14",
     "2026-11-20"
+   ]
+  },
+  "PPCAPI|2026-11-21": {
+   "faixa": "Normal",
+   "idx": 0,
+   "origem": "Boletim ANA",
+   "texto_painel": "Normal / Vazão defluente máxima média semanal / Sem restrição",
+   "periodo_hidrologico": null,
+   "vu_ref": null,
+   "limites": "Vazão defluente máxima média semanal: Sem restrição",
+   "condicao": null,
+   "boletim": "2026-11-25",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica_2026-11-25.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-11-21",
+    "2026-11-27"
+   ]
+  },
+  "PPCAPI|2026-11-28": {
+   "faixa": "Normal",
+   "idx": 0,
+   "origem": "Boletim ANA",
+   "texto_painel": "Normal / Vazão defluente máxima média semanal / Sem restrição",
+   "periodo_hidrologico": null,
+   "vu_ref": null,
+   "limites": "Vazão defluente máxima média semanal: Sem restrição",
+   "condicao": null,
+   "boletim": "2026-12-02",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica-1796235376.11.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-11-28",
+    "2026-12-04"
    ]
   },
   "PPCHAV|2023-02-25": {
@@ -9123,12 +9198,46 @@
    "vu_ref": null,
    "limites": "Vazão defluente máxima média semanal: Sem restrição",
    "condicao": null,
-   "boletim": "2026-11-16",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica-1794910756.63.pdf",
+   "boletim": "2026-11-18",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica-1795040086.72.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-11-14",
     "2026-11-20"
+   ]
+  },
+  "PPCHAV|2026-11-21": {
+   "faixa": "Normal",
+   "idx": 0,
+   "origem": "Boletim ANA",
+   "texto_painel": "Normal / Vazão defluente máxima média semanal / Sem restrição",
+   "periodo_hidrologico": null,
+   "vu_ref": null,
+   "limites": "Vazão defluente máxima média semanal: Sem restrição",
+   "condicao": null,
+   "boletim": "2026-11-25",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica_2026-11-25.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-11-21",
+    "2026-11-27"
+   ]
+  },
+  "PPCHAV|2026-11-28": {
+   "faixa": "Normal",
+   "idx": 0,
+   "origem": "Boletim ANA",
+   "texto_painel": "Normal / Vazão defluente máxima média semanal / Sem restrição",
+   "periodo_hidrologico": null,
+   "vu_ref": null,
+   "limites": "Vazão defluente máxima média semanal: Sem restrição",
+   "condicao": null,
+   "boletim": "2026-12-02",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica-1796235376.11.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-11-28",
+    "2026-12-04"
    ]
   },
   "PPJURU|2023-02-25": {
@@ -12353,12 +12462,46 @@
    "vu_ref": null,
    "limites": "Vazão defluente máxima média semanal: Sem restrição",
    "condicao": null,
-   "boletim": "2026-11-16",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica-1794910756.63.pdf",
+   "boletim": "2026-11-18",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica-1795040086.72.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-11-14",
     "2026-11-20"
+   ]
+  },
+  "PPJURU|2026-11-21": {
+   "faixa": "Normal",
+   "idx": 0,
+   "origem": "Boletim ANA",
+   "texto_painel": "Normal / Vazão defluente máxima média semanal / Sem restrição",
+   "periodo_hidrologico": null,
+   "vu_ref": null,
+   "limites": "Vazão defluente máxima média semanal: Sem restrição",
+   "condicao": null,
+   "boletim": "2026-11-25",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica_2026-11-25.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-11-21",
+    "2026-11-27"
+   ]
+  },
+  "PPJURU|2026-11-28": {
+   "faixa": "Normal",
+   "idx": 0,
+   "origem": "Boletim ANA",
+   "texto_painel": "Normal / Vazão defluente máxima média semanal / Sem restrição",
+   "periodo_hidrologico": null,
+   "vu_ref": null,
+   "limites": "Vazão defluente máxima média semanal: Sem restrição",
+   "condicao": null,
+   "boletim": "2026-12-02",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica-1796235376.11.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-11-28",
+    "2026-12-04"
    ]
   },
   "PREMBO|2024-12": {
@@ -12769,6 +12912,18 @@
     "2026-11-30"
    ]
   },
+  "PREMBO|2026-12": {
+   "faixa": "Normal",
+   "idx": 0,
+   "texto_painel": "Faixa de Operação Normal",
+   "periodo_hidrologico": "Período Úmido",
+   "vu_ref": 54.32,
+   "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
+   "condicao": "Sem restrição de vazão máxima defluente",
+   "atualizacao_painel": "2026-12-03T13:15:41.887",
+   "extraido_em": "2026-12-03T14:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+  },
   "PRITUM|2024-12": {
    "faixa": "Normal",
    "idx": 0,
@@ -13176,6 +13331,18 @@
     "2026-11-01",
     "2026-11-30"
    ]
+  },
+  "PRITUM|2026-12": {
+   "faixa": "Normal",
+   "idx": 0,
+   "texto_painel": "Faixa de Operação Normal",
+   "periodo_hidrologico": "Período Úmido",
+   "vu_ref": 64.33,
+   "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
+   "condicao": "Sem restrição de vazão máxima defluente",
+   "atualizacao_painel": "2026-12-03T13:15:41.887",
+   "extraido_em": "2026-12-03T14:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
   },
   "SFSOBR|2019-05": {
    "faixa": "Atenção",
@@ -14299,6 +14466,18 @@
     "2026-11-30"
    ]
   },
+  "SFSOBR|2026-12": {
+   "faixa": "Restrição",
+   "idx": 2,
+   "texto_painel": "Restrição",
+   "periodo_hidrologico": null,
+   "vu_ref": null,
+   "limites": "Qmáx mensal Xingó = None; defluência mínima Sobradinho = None m³/s; defluência mínima Xingó = None m³/s",
+   "condicao": null,
+   "atualizacao_painel": "2026-12-03T13:17:41.563",
+   "extraido_em": "2026-12-03T14:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiZmZmYTQ3NDUtYzNjMC00YzllLThmYTktNGM5ODQ2NDAzZDBkIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+  },
   "SFTMAR|2019-05": {
    "faixa": "Normal",
    "idx": 0,
@@ -15421,6 +15600,18 @@
     "2026-11-30"
    ]
   },
+  "SFTMAR|2026-12": {
+   "faixa": "Restrição",
+   "idx": 2,
+   "texto_painel": "Restrição",
+   "periodo_hidrologico": null,
+   "vu_ref": null,
+   "limites": "Defluência máxima = None; defluência mínima = None m³/s (mês iniciado em 2026-12-01)",
+   "condicao": null,
+   "atualizacao_painel": "2026-12-03T13:17:41.563",
+   "extraido_em": "2026-12-03T14:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiZmZmYTQ3NDUtYzNjMC00YzllLThmYTktNGM5ODQ2NDAzZDBkIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+  },
   "TOSMES|2023-03": {
    "faixa": "Normal",
    "idx": 0,
@@ -16167,6 +16358,23 @@
    "vigencia": [
     "2026-11-01",
     "2026-11-30"
+   ]
+  },
+  "TOSMES|2026-12": {
+   "faixa": "Normal",
+   "idx": 0,
+   "origem": "Boletim ANA",
+   "texto_painel": "dezembro/2026 / Normal",
+   "periodo_hidrologico": null,
+   "vu_ref": null,
+   "limites": "Defluência média máxima mensal: Sem restrição",
+   "condicao": null,
+   "boletim": "2026-12-02",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/tocantins/boletins-tocantins-diario/boletim_13_tocantins_publica-1796235284.17.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-12-01",
+    "2026-12-31"
    ]
   }
  }

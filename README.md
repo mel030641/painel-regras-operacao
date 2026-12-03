@@ -47,6 +47,7 @@ config/faixas.json         faixas publicadas (boletim ANA ou Power BI), por rese
 config/atos_complementares.json cadastro único dos atos complementares (outorgas, comunicados, ofícios, valores mensais, situações declaradas)
 src/atos.py                lê e confere o cadastro de atos (python src/atos.py lista os atos por regra)
 config/curvas_seguranca_sf.json curvas de segurança de Três Marias e Sobradinho por ciclo (2.081/2017)
+config/informes_foz_chapeco.json informes semanais do agente de Foz do Chapecó por sexta (dados derivados dos e-mails; 49/2018, §§ 2º a 5º)
 ferramentas/               scripts de uso único (carga inicial e validação); não rodam no fluxo diário
 data/historico/            arquivos de registro da carga inicial e da validação
 .github/workflows/painel.yml    atualização diária e publicação
@@ -60,6 +61,7 @@ Ficam fora de `src/` porque não fazem parte da atualização diária. Foram usa
 |---|---|
 | `ferramentas/validar.py` | Comparou o cálculo com a "Planilha de Auditoria Multitemporal de Eventos SOE" (out/2026). |
 | `data/historico/validacao_out2026.csv` | Resultado dessa comparação. |
+| `ferramentas/informes_foz_chapeco.py` | Gera `config/informes_foz_chapeco.json` a partir da consolidação dos e-mails do agente de Foz do Chapecó, feita na pasta da SOE. Rodar de novo a cada atualização da base de e-mails. |
 | `ferramentas/faixas_boletins.py` | Importou para `config/faixas.json` o histórico de faixas dos boletins diários desde out/2017. |
 | `data/historico/santa_ines_planilha_out2026.csv` | Planilha manual de Santa Inês usada na carga inicial, antes da coleta pela API Sabesp. |
 | `data/historico/santa_ines.csv` | Série manual de Santa Inês (out/2026) que o cálculo lia antes da coleta pela API Sabesp; nenhuma regra a usa mais. |
@@ -88,7 +90,7 @@ python ferramentas/validar.py "Planilha de Auditoria Multitemporal.xlsx" data/pa
 - Três níveis (Atende, Tolerância, Não atende) somente onde a resolução prevê tolerância (132/2022, 193/2024, 194/2024, 2.081/2017, 70/2021 e estágios da 1.382/2015, com variação absoluta de 5 p.p. de VU) e no bombeamento ao Guandu (5% de 119 m³/s desde 20/08/2021, Ofício Circular nº 1/2021/JG/ANA); dois níveis nos demais casos.
 - "Não se aplica": regra fora da sua condição de aplicação (período, faixa ou gatilho).
 - "Controle de Cheias": dia coberto por situação de controle de cheias declarada pelo ONS ou pelo agente (cadastro de atos, tipo `situacao_declarada`). A avaliação que o dia teria fica na observação, e o dia não entra no índice de conformidade. A situação identificada nos dados (`situacao_identificada`, por exemplo a marca OVE do RDH) é só observação e não muda o status.
-- "Sem dado": a fonte não publicou o dado do dia.
+- "Sem dado": a fonte não publicou o dado do dia. Inclui o registro horário zerado do ONS (defluente, turbinada, vertida e outras estruturas = 0), tratado como falha de dado em `coleta._linha_ons`: nas regras de vazão mínima instantânea da 1.382/2015, o dia com registro zerado fica em "Sem dado", salvo se as demais horas já mostrarem descumprimento ("Não atende"). A observação do dia informa os registros descartados.
 - "Parâmetro pendente": o limite depende de ato que não está cadastrado; a observação do dia diz qual ato ou informação falta.
 
 ## Manutenção
