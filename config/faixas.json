@@ -1,6 +1,6 @@
 {
  "fonte": "Boletins diários ANA (gov.br) e painéis Power BI SOE/ANA",
- "atualizado_em": "2026-12-03T20:05:17",
+ "atualizado_em": "2026-12-04T14:03:46",
  "faixas": {
   "CANTAREIRA|2017-10": {
    "faixa": "Faixa 2 - Atenção",
@@ -1864,8 +1864,8 @@
    "vu_ref": 60.78,
    "limites": null,
    "condicao": null,
-   "boletim": "2026-12-02",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistema-cantareira/boletins/diario/boletim_02_cantareira_publica-1796235200.29.pdf",
+   "boletim": "2026-12-03",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistema-cantareira/boletins/diario/boletim_02_cantareira_publica_2026-12-03.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
@@ -2288,8 +2288,8 @@
    "vu_ref": 73.4,
    "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
    "condicao": "Sem restrição de vazão máxima defluente",
-   "atualizacao_painel": "2026-12-03T19:15:40.183",
-   "extraido_em": "2026-12-03T20:01Z",
+   "atualizacao_painel": "2026-12-04T13:15:32.927",
+   "extraido_em": "2026-12-04T14:01Z",
    "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
   },
   "GRMMOR|2024-12": {
@@ -2708,8 +2708,8 @@
    "vu_ref": 80.17,
    "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
    "condicao": "Sem restrição de vazão máxima defluente",
-   "atualizacao_painel": "2026-12-03T19:15:40.183",
-   "extraido_em": "2026-12-03T20:01Z",
+   "atualizacao_painel": "2026-12-04T13:15:32.927",
+   "extraido_em": "2026-12-04T14:01Z",
    "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
   },
   "PPCAPI|2023-02-25": {
@@ -12920,8 +12920,8 @@
    "vu_ref": 54.32,
    "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
    "condicao": "Sem restrição de vazão máxima defluente",
-   "atualizacao_painel": "2026-12-03T19:15:40.183",
-   "extraido_em": "2026-12-03T20:01Z",
+   "atualizacao_painel": "2026-12-04T13:15:32.927",
+   "extraido_em": "2026-12-04T14:01Z",
    "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
   },
   "PRITUM|2024-12": {
@@ -13340,8 +13340,8 @@
    "vu_ref": 64.33,
    "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
    "condicao": "Sem restrição de vazão máxima defluente",
-   "atualizacao_painel": "2026-12-03T19:15:40.183",
-   "extraido_em": "2026-12-03T20:01Z",
+   "atualizacao_painel": "2026-12-04T13:15:32.927",
+   "extraido_em": "2026-12-04T14:01Z",
    "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
   },
   "SFSOBR|2019-05": {
@@ -14469,14 +14469,19 @@
   "SFSOBR|2026-12": {
    "faixa": "Atenção",
    "idx": 1,
-   "texto_painel": "Atenção",
-   "periodo_hidrologico": "ÚMIDO",
+   "origem": "Boletim ANA",
+   "texto_painel": " Faixa de Operação de Três Marias Faixa de Operação de Sobradinho Estabelecida em 01/12/2026 ( V.U. = 71,94% ) Estabelecida em 01/12/2026 ( V.U. = 53,71% ) NORMAL ATENÇÃO",
+   "periodo_hidrologico": null,
    "vu_ref": 53.71,
-   "limites": "Qmáx mensal Xingó = 1400; defluência mínima Sobradinho = 800 m³/s; defluência mínima Xingó = 800 m³/s",
+   "limites": "Vazão máx. mensal Xingó 1400; mín. diária Sobradinho 800 m³/s; mín. diária Xingó 800 m³/s",
    "condicao": null,
-   "atualizacao_painel": "2026-12-03T19:18:11.81",
-   "extraido_em": "2026-12-03T20:01Z",
-   "url": "https://app.powerbi.com/view?r=eyJrIjoiZmZmYTQ3NDUtYzNjMC00YzllLThmYTktNGM5ODQ2NDAzZDBkIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+   "boletim": "2026-12-03",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sao-francisco/boletins/diario/boletim_12_sfrancisco_publica_2026-12-03.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-12-01",
+    "2026-12-31"
+   ]
   },
   "SFTMAR|2019-05": {
    "faixa": "Normal",
@@ -15603,14 +15608,19 @@
   "SFTMAR|2026-12": {
    "faixa": "Normal",
    "idx": 0,
-   "texto_painel": "Normal",
+   "origem": "Boletim ANA",
+   "texto_painel": " Faixa de Operação de Três Marias Faixa de Operação de Sobradinho Estabelecida em 01/12/2026 ( V.U. = 71,94% ) Estabelecida em 01/12/2026 ( V.U. = 53,71% ) NORMAL ATENÇÃO",
    "periodo_hidrologico": null,
    "vu_ref": 71.94,
-   "limites": "Defluência máxima = LIVRE; defluência mínima = 150 m³/s (mês iniciado em 2026-12-01)",
+   "limites": "Vazão máx. mensal Três Marias LIVRE; mín. diária 150 m³/s",
    "condicao": null,
-   "atualizacao_painel": "2026-12-03T19:18:11.81",
-   "extraido_em": "2026-12-03T20:01Z",
-   "url": "https://app.powerbi.com/view?r=eyJrIjoiZmZmYTQ3NDUtYzNjMC00YzllLThmYTktNGM5ODQ2NDAzZDBkIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+   "boletim": "2026-12-03",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sao-francisco/boletins/diario/boletim_12_sfrancisco_publica_2026-12-03.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-12-01",
+    "2026-12-31"
+   ]
   },
   "TOSMES|2023-03": {
    "faixa": "Normal",
@@ -16369,8 +16379,8 @@
    "vu_ref": null,
    "limites": "Defluência média máxima mensal: Sem restrição",
    "condicao": null,
-   "boletim": "2026-12-02",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/tocantins/boletins-tocantins-diario/boletim_13_tocantins_publica-1796235284.17.pdf",
+   "boletim": "2026-12-03",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/tocantins/boletins-tocantins-diario/boletim_13_tocantins_publica_2026-12-03.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
