@@ -281,9 +281,10 @@ tr.detail > td { background: var(--surface); padding: 0 }
 .heat .c.h-cc { background: var(--cc-soft); box-shadow: inset 0 0 0 1px var(--cc) }
 .heat .c.h-ec { background: var(--surface); box-shadow: inset 0 0 0 1px var(--fg-3) }
 .heat .c.h-sd { background: transparent; box-shadow: none; outline: 1px dashed var(--fg-3); outline-offset: -2px }
-.atos-cnt { display: inline-flex; gap: 6px; align-items: baseline; margin-top: 12px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg-2); font-size: .82rem; text-decoration: none }
+.atos-cnt { display: inline-flex; flex-wrap: wrap; column-gap: 6px; row-gap: 2px; align-items: baseline; max-width: 100%; margin-top: 12px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg-2); font-size: .82rem; text-decoration: none }
 .atos-cnt:hover { background: var(--sunk); color: var(--fg) }
 .atos-cnt b.lac { color: var(--tol) }
+.atos-cnt > span { white-space: nowrap }  /* cada bloco fica inteiro; a quebra, se houver, ocorre só entre blocos */
 #s-atos h3 { margin: 22px 0 8px; font-size: .95rem }
 #s-atos .field { max-width: 100% } #s-atos .field select { max-width: min(16rem, 62vw) }
 .atos-alertas { display: grid; gap: 6px; margin: 10px 0 4px }
@@ -925,7 +926,7 @@ function renderAtos(regras) {
   // contador da Síntese e da aba
   const cnt = $("#sint-atos");
   cnt.hidden = false;
-  cnt.innerHTML = `Atos: <b class="${nLac ? "lac" : ""}">${nLac} ${nLac === 1 ? "lacuna" : "lacunas"}</b> · ${venc.length} a vencer em ${ALERTA_DIAS} dias <span class="muted">→</span>`;
+  cnt.innerHTML = `<span>Atos: <b class="${nLac ? "lac" : ""}">${nLac} ${nLac === 1 ? "lacuna" : "lacunas"}</b> ·</span><span>${venc.length} a vencer em ${ALERTA_DIAS} dias <span class="muted">→</span></span>`;
   cnt.title = "Meses do período sem o ato exigido (regra × mês) e atos que vencem nos próximos 90 dias. Abre a aba Atos complementares.";
   $("#b-atos").textContent = nLac || ""; $("#b-atos").className = "badge" + (nLac ? " nao" : ""); $("#b-atos").title = nLac ? `${nLac} mês(es) sem ato no período` : "";
   document.querySelectorAll("#atos-ref, .atos-ref2").forEach((el) => (el.textContent = df(fim)));
