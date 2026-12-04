@@ -281,9 +281,10 @@ tr.detail > td { background: var(--surface); padding: 0 }
 .heat .c.h-cc { background: var(--cc-soft); box-shadow: inset 0 0 0 1px var(--cc) }
 .heat .c.h-ec { background: var(--surface); box-shadow: inset 0 0 0 1px var(--fg-3) }
 .heat .c.h-sd { background: transparent; box-shadow: none; outline: 1px dashed var(--fg-3); outline-offset: -2px }
-.atos-cnt { display: inline-flex; gap: 6px; align-items: baseline; margin-top: 12px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg-2); font-size: .82rem; text-decoration: none }
+.atos-cnt { display: inline-flex; flex-wrap: wrap; column-gap: 6px; row-gap: 2px; align-items: baseline; max-width: 100%; margin-top: 12px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg-2); font-size: .82rem; text-decoration: none }
 .atos-cnt:hover { background: var(--sunk); color: var(--fg) }
 .atos-cnt b.lac { color: var(--tol) }
+.atos-cnt > span { white-space: nowrap }  /* cada bloco fica inteiro; a quebra, se houver, ocorre só entre blocos */
 #s-atos h3 { margin: 22px 0 8px; font-size: .95rem }
 #s-atos .field { max-width: 100% } #s-atos .field select { max-width: min(16rem, 62vw) }
 .atos-alertas { display: grid; gap: 6px; margin: 10px 0 4px }
@@ -412,7 +413,7 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; max-width: 1
   </section>
 
   <section id="s-oc" role="tabpanel" aria-labelledby="h-oc" data-aba="oc">
-    <div class="sec-head"><h2 id="h-oc">Ocorrências no período</h2><p>Avaliações em “Não atende” ou “Tolerância”, da mais recente para a mais antiga.</p></div>
+    <div class="sec-head"><h2 id="h-oc">Ocorrências no período</h2><p>Avaliações em “Não atende”, da mais recente para a mais antiga. Dias em “Tolerância” não entram.</p></div>
     <div class="recorte" id="oc-recorte" hidden></div>
     <div class="tbl-wrap"><table id="t-oc"><thead><tr>
       <th>Data</th><th>Sistema</th><th>Ponto</th><th>Norma</th><th>Regra</th><th>Parâmetro</th><th class="n">Valor</th><th class="n">Limite</th><th class="n">Desvio</th><th>Situação</th></tr></thead><tbody></tbody></table></div>
@@ -852,7 +853,7 @@ function renderHeat(regras) {
       const q = (c["Atende"] + c["Tolerância"]) / c.n * 100, na = c["Não atende"];
       // classe da célula: o número escrito (dias em Não atende ou, sem violação, dias em Tolerância) é a codificação secundária da cor
       const cls = na ? "h-nao" : c["Tolerância"] ? "h-tol" : "h-ok", txt = na || c["Tolerância"] || "";
-      const oc = na + c["Tolerância"], acao = oc ? `ver ${oc} ocorrência${oc > 1 ? "s" : ""}` : rs.length > 1 ? "abrir os critérios na aba Regras" : "abrir a regra na aba Regras";
+      const oc = na, acao = oc ? `ver ${oc} ocorrência${oc > 1 ? "s" : ""}` : rs.length > 1 ? "abrir os critérios na aba Regras" : "abrir a regra na aba Regras";
       return `<td class="cell"><span role="button" tabindex="0" data-ids="${ids}" data-a="${col.a}" data-b="${col.b}" data-rot="${esc(rot + " · " + col.rot)}" data-oc="${oc}" class="c ${cls}" title="${esc(rot)} · ${col.rot}: ${nf(q, 1)}% (${c.n} aval., ${na} não atende, ${c["Tolerância"]} tolerância). Clique para ${acao}.">${txt}</span></td>`;
     }).join("");
   const linha = (r, sub) => `<tr${sub ? ' class="sub"' : ""}><td class="lbl" title="${esc(r.ponto)} · ${esc(r.resolucao)} · ${esc(r.descricao)}"><b>${esc(r.ponto)}</b><span class="r">${esc(r.resolucao.replace("Res. ", ""))} · ${esc(r.descricao)}</span></td>${celulas(r.ponto, [r])}</tr>`;
@@ -866,7 +867,7 @@ function renderHeat(regras) {
 
 function renderOc(regras) {
   const oc = [];
-  for (const r of regras) for (const s of noPeriodo(r)) if (s.st === "Não atende" || s.st === "Tolerância") oc.push([r, s]);
+  for (const r of regras) for (const s of noPeriodo(r)) if (s.st === "Não atende") oc.push([r, s]);
   oc.sort((a, b) => b[1].d.localeCompare(a[1].d));
   $("#b-oc").textContent = oc.length ? oc.length.toLocaleString("pt-BR") : "";
   const f = ocFiltro, total = oc.length;
@@ -932,7 +933,7 @@ function renderAtos(regras) {
   // contador da Síntese e da aba
   const cnt = $("#sint-atos");
   cnt.hidden = false;
-  cnt.innerHTML = `Atos: <b class="${nLac ? "lac" : ""}">${nLac} ${nLac === 1 ? "lacuna" : "lacunas"}</b> · ${venc.length} a vencer em ${ALERTA_DIAS} dias <span class="muted">→</span>`;
+  cnt.innerHTML = `<span>Atos: <b class="${nLac ? "lac" : ""}">${nLac} ${nLac === 1 ? "lacuna" : "lacunas"}</b> ·</span><span>${venc.length} a vencer em ${ALERTA_DIAS} dias <span class="muted">→</span></span>`;
   cnt.title = "Meses do período sem o ato exigido (regra × mês) e atos que vencem nos próximos 90 dias. Abre a aba Atos complementares.";
   $("#b-atos").textContent = nLac || ""; $("#b-atos").className = "badge" + (nLac ? " nao" : ""); $("#b-atos").title = nLac ? `${nLac} mês(es) sem ato no período` : "";
   document.querySelectorAll("#atos-ref, .atos-ref2").forEach((el) => (el.textContent = df(fim)));
@@ -1060,7 +1061,7 @@ function ligar() {
   const toggle = (tr) => { const id = tr.dataset.id; if (aberto.has(id)) { aberto.delete(id); zoom.delete(id); } else aberto.add(id); render(); };
   tb.addEventListener("click", (e) => { const tr = e.target.closest("tr.rule"); if (tr) toggle(tr); const tp = e.target.closest("tr.ponto-row"); if (tp) togglePonto(tp.dataset.ponto); });
   tb.addEventListener("keydown", (e) => { if (e.key !== "Enter" && e.key !== " ") return; const tr = e.target.closest("tr.rule"), tp = e.target.closest("tr.ponto-row"); if (tr) { e.preventDefault(); toggle(tr); } else if (tp) { e.preventDefault(); togglePonto(tp.dataset.ponto); } });
-  // célula do mapa: com ocorrências, abre a aba Ocorrências recortada; sem ocorrências, abre a regra (ou o ponto) na aba Regras
+  // célula do mapa: com Não atende, abre a aba Ocorrências recortada; sem Não atende (só Tolerância ou conforme), abre a regra (ou o ponto) na aba Regras
   const irDoMapa = (cel) => {
     const ids = cel.dataset.ids.split(","), a = cel.dataset.a, b = cel.dataset.b < fim ? cel.dataset.b : fim, rot = cel.dataset.rot;
     if (+cel.dataset.oc > 0) { ocFiltro = { ids: new Set(ids), a, b, rot }; mostrarAba("oc"); render(); return; }
