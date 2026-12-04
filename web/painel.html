@@ -412,7 +412,7 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; max-width: 1
   </section>
 
   <section id="s-oc" role="tabpanel" aria-labelledby="h-oc" data-aba="oc">
-    <div class="sec-head"><h2 id="h-oc">Ocorrências no período</h2><p>Avaliações em “Não atende” ou “Tolerância”, da mais recente para a mais antiga.</p></div>
+    <div class="sec-head"><h2 id="h-oc">Ocorrências no período</h2><p>Avaliações em “Não atende”, da mais recente para a mais antiga. Dias em “Tolerância” não entram.</p></div>
     <div class="recorte" id="oc-recorte" hidden></div>
     <div class="tbl-wrap"><table id="t-oc"><thead><tr>
       <th>Data</th><th>Sistema</th><th>Ponto</th><th>Norma</th><th>Regra</th><th>Parâmetro</th><th class="n">Valor</th><th class="n">Limite</th><th class="n">Desvio</th><th>Situação</th></tr></thead><tbody></tbody></table></div>
@@ -845,7 +845,7 @@ function renderHeat(regras) {
       const q = (c["Atende"] + c["Tolerância"]) / c.n * 100, na = c["Não atende"];
       // classe da célula: o número escrito (dias em Não atende ou, sem violação, dias em Tolerância) é a codificação secundária da cor
       const cls = na ? "h-nao" : c["Tolerância"] ? "h-tol" : "h-ok", txt = na || c["Tolerância"] || "";
-      const oc = na + c["Tolerância"], acao = oc ? `ver ${oc} ocorrência${oc > 1 ? "s" : ""}` : rs.length > 1 ? "abrir os critérios na aba Regras" : "abrir a regra na aba Regras";
+      const oc = na, acao = oc ? `ver ${oc} ocorrência${oc > 1 ? "s" : ""}` : rs.length > 1 ? "abrir os critérios na aba Regras" : "abrir a regra na aba Regras";
       return `<td class="cell"><span role="button" tabindex="0" data-ids="${ids}" data-a="${col.a}" data-b="${col.b}" data-rot="${esc(rot + " · " + col.rot)}" data-oc="${oc}" class="c ${cls}" title="${esc(rot)} · ${col.rot}: ${nf(q, 1)}% (${c.n} aval., ${na} não atende, ${c["Tolerância"]} tolerância). Clique para ${acao}.">${txt}</span></td>`;
     }).join("");
   const linha = (r, sub) => `<tr${sub ? ' class="sub"' : ""}><td class="lbl" title="${esc(r.ponto)} · ${esc(r.resolucao)} · ${esc(r.descricao)}"><b>${esc(r.ponto)}</b><span class="r">${esc(r.resolucao.replace("Res. ", ""))} · ${esc(r.descricao)}</span></td>${celulas(r.ponto, [r])}</tr>`;
@@ -859,7 +859,7 @@ function renderHeat(regras) {
 
 function renderOc(regras) {
   const oc = [];
-  for (const r of regras) for (const s of noPeriodo(r)) if (s.st === "Não atende" || s.st === "Tolerância") oc.push([r, s]);
+  for (const r of regras) for (const s of noPeriodo(r)) if (s.st === "Não atende") oc.push([r, s]);
   oc.sort((a, b) => b[1].d.localeCompare(a[1].d));
   $("#b-oc").textContent = oc.length ? oc.length.toLocaleString("pt-BR") : "";
   const f = ocFiltro, total = oc.length;
@@ -1053,7 +1053,7 @@ function ligar() {
   const toggle = (tr) => { const id = tr.dataset.id; if (aberto.has(id)) { aberto.delete(id); zoom.delete(id); } else aberto.add(id); render(); };
   tb.addEventListener("click", (e) => { const tr = e.target.closest("tr.rule"); if (tr) toggle(tr); const tp = e.target.closest("tr.ponto-row"); if (tp) togglePonto(tp.dataset.ponto); });
   tb.addEventListener("keydown", (e) => { if (e.key !== "Enter" && e.key !== " ") return; const tr = e.target.closest("tr.rule"), tp = e.target.closest("tr.ponto-row"); if (tr) { e.preventDefault(); toggle(tr); } else if (tp) { e.preventDefault(); togglePonto(tp.dataset.ponto); } });
-  // célula do mapa: com ocorrências, abre a aba Ocorrências recortada; sem ocorrências, abre a regra (ou o ponto) na aba Regras
+  // célula do mapa: com Não atende, abre a aba Ocorrências recortada; sem Não atende (só Tolerância ou conforme), abre a regra (ou o ponto) na aba Regras
   const irDoMapa = (cel) => {
     const ids = cel.dataset.ids.split(","), a = cel.dataset.a, b = cel.dataset.b < fim ? cel.dataset.b : fim, rot = cel.dataset.rot;
     if (+cel.dataset.oc > 0) { ocFiltro = { ids: new Set(ids), a, b, rot }; mostrarAba("oc"); render(); return; }

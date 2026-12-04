@@ -93,7 +93,7 @@ def acompanhamento(D, destino: Path):
         f"Período apurado: {_d(D['periodo'][0]):%d/%m/%Y} a {hoje:%d/%m/%Y}. Gerado em {D['gerado_em'][:16].replace('T', ' ')} UTC a partir de painel.json.",
         "Regras: situação no último dia avaliado, conformidade no ano corrente, nos últimos 12 meses e em todo o histórico.",
         "Conformidade = (Atende + Tolerância) ÷ avaliações com resultado (Atende + Tolerância + Não atende), mesmo critério do painel. Dias Controle de Cheias, Em curso, Sem dado, Não se aplica e Parâmetro pendente não entram na conta.",
-        "Mensal: contagem de avaliações por regra e mês. Ocorrências: cada avaliação em Não atende ou Tolerância, com valor, limite e folga.",
+        "Mensal: contagem de avaliações por regra e mês. Ocorrências: cada avaliação em Não atende, com valor, limite e folga (dias em Tolerância não entram, como na aba Ocorrências do painel).",
         "Antes da entrada em vigor de cada resolução a regra é 'Não se aplica'. As Res. 1.382/2015 e 2.081/2017 entram em vigor após comunicado da ANA: 01/12/2016 e 01/05/2019, respectivamente.",
     ])
     linhas, mensal, ocorr = [], [], []
@@ -106,7 +106,7 @@ def acompanhamento(D, destino: Path):
         p_ano, n_ano = conformidade(c_ano)
         p_12, n_12 = conformidade(c_12)
         p_t, n_t = conformidade(tudo)
-        viol = [x for x in serie if x["st"] in ("Não atende", "Tolerância")]
+        viol = [x for x in serie if x["st"] == "Não atende"]  # ocorrência = Não atende (Tolerância fica fora, como no painel)
         linhas.append([r["id"], r["sistema"], r["ponto"], r["resolucao"], r.get("artigos"), r["descricao"], r.get("unid"),
                        _d(u.get("d")), u.get("st"), u.get("parc"), u.get("v"), u.get("lim"), u.get("folga"), u.get("faixa"), u.get("orig"),
                        p_ano, n_ano, c_ano["Não atende"], c_ano["Tolerância"], p_12, p_t, n_t, tudo["Não atende"], tudo["Tolerância"],
