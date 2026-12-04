@@ -1,6 +1,6 @@
 {
  "fonte": "Boletins diários ANA (gov.br) e painéis Power BI SOE/ANA",
- "atualizado_em": "2026-12-04T14:03:46",
+ "atualizado_em": "2026-12-04T20:04:13",
  "faixas": {
   "CANTAREIRA|2017-10": {
    "faixa": "Faixa 2 - Atenção",
@@ -1864,8 +1864,8 @@
    "vu_ref": 60.78,
    "limites": null,
    "condicao": null,
-   "boletim": "2026-12-03",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistema-cantareira/boletins/diario/boletim_02_cantareira_publica_2026-12-03.pdf",
+   "boletim": "2026-12-04",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistema-cantareira/boletins/diario/boletim_02_cantareira_publica-1796408092.44.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
@@ -2283,14 +2283,19 @@
   "GRFURN|2026-12": {
    "faixa": "Normal",
    "idx": 0,
-   "texto_painel": "Faixa de Operação Normal",
-   "periodo_hidrologico": "Período Úmido",
-   "vu_ref": 73.4,
-   "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
-   "condicao": "Sem restrição de vazão máxima defluente",
-   "atualizacao_painel": "2026-12-04T13:15:32.927",
-   "extraido_em": "2026-12-04T14:01Z",
-   "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+   "origem": "Boletim ANA",
+   "texto_painel": "Faixa de Operação Normal Sem restrição de vazão máxima defluente",
+   "periodo_hidrologico": null,
+   "vu_ref": null,
+   "limites": "Sem restrição de vazão máxima defluente",
+   "condicao": null,
+   "boletim": "2026-12-04",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistemas-hidricos-dos-rios-grande-e-paranaiba/boletins/diario/boletim_14_grande_paranaiba_publica-1796408305.1.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-12-01",
+    "2026-12-31"
+   ]
   },
   "GRMMOR|2024-12": {
    "faixa": "Normal",
@@ -2703,14 +2708,19 @@
   "GRMMOR|2026-12": {
    "faixa": "Normal",
    "idx": 0,
-   "texto_painel": "Faixa de Operação Normal",
-   "periodo_hidrologico": "Período Úmido",
-   "vu_ref": 80.17,
-   "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
-   "condicao": "Sem restrição de vazão máxima defluente",
-   "atualizacao_painel": "2026-12-04T13:15:32.927",
-   "extraido_em": "2026-12-04T14:01Z",
-   "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+   "origem": "Boletim ANA",
+   "texto_painel": "Faixa de Operação Normal Sem restrição de vazão máxima defluente ",
+   "periodo_hidrologico": null,
+   "vu_ref": null,
+   "limites": "Sem restrição de vazão máxima defluente",
+   "condicao": null,
+   "boletim": "2026-12-04",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistemas-hidricos-dos-rios-grande-e-paranaiba/boletins/diario/boletim_14_grande_paranaiba_publica-1796408305.1.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-12-01",
+    "2026-12-31"
+   ]
   },
   "PPCAPI|2023-02-25": {
    "faixa": "Normal",
@@ -12915,14 +12925,19 @@
   "PREMBO|2026-12": {
    "faixa": "Normal",
    "idx": 0,
-   "texto_painel": "Faixa de Operação Normal",
-   "periodo_hidrologico": "Período Úmido",
-   "vu_ref": 54.32,
-   "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
-   "condicao": "Sem restrição de vazão máxima defluente",
-   "atualizacao_painel": "2026-12-04T13:15:32.927",
-   "extraido_em": "2026-12-04T14:01Z",
-   "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+   "origem": "Boletim ANA",
+   "texto_painel": "Faixa de Operação Normal Sem restrição de vazão máxima defluente",
+   "periodo_hidrologico": null,
+   "vu_ref": null,
+   "limites": "Sem restrição de vazão máxima defluente",
+   "condicao": null,
+   "boletim": "2026-12-04",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistemas-hidricos-dos-rios-grande-e-paranaiba/boletins/diario/boletim_14_grande_paranaiba_publica-1796408305.1.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-12-01",
+    "2026-12-31"
+   ]
   },
   "PRITUM|2024-12": {
    "faixa": "Normal",
@@ -13335,14 +13350,19 @@
   "PRITUM|2026-12": {
    "faixa": "Normal",
    "idx": 0,
-   "texto_painel": "Faixa de Operação Normal",
-   "periodo_hidrologico": "Período Úmido",
-   "vu_ref": 64.33,
-   "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
-   "condicao": "Sem restrição de vazão máxima defluente",
-   "atualizacao_painel": "2026-12-04T13:15:32.927",
-   "extraido_em": "2026-12-04T14:01Z",
-   "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+   "origem": "Boletim ANA",
+   "texto_painel": "Faixa de Operação Normal Sem restrição de vazão máxima defluente",
+   "periodo_hidrologico": null,
+   "vu_ref": null,
+   "limites": "Sem restrição de vazão máxima defluente",
+   "condicao": null,
+   "boletim": "2026-12-04",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistemas-hidricos-dos-rios-grande-e-paranaiba/boletins/diario/boletim_14_grande_paranaiba_publica-1796408305.1.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-12-01",
+    "2026-12-31"
+   ]
   },
   "SFSOBR|2019-05": {
    "faixa": "Atenção",
@@ -14475,8 +14495,8 @@
    "vu_ref": 53.71,
    "limites": "Vazão máx. mensal Xingó 1400; mín. diária Sobradinho 800 m³/s; mín. diária Xingó 800 m³/s",
    "condicao": null,
-   "boletim": "2026-12-03",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sao-francisco/boletins/diario/boletim_12_sfrancisco_publica_2026-12-03.pdf",
+   "boletim": "2026-12-04",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sao-francisco/boletins/diario/boletim_12_sfrancisco_publica-1796408115.98.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
@@ -15614,8 +15634,8 @@
    "vu_ref": 71.94,
    "limites": "Vazão máx. mensal Três Marias LIVRE; mín. diária 150 m³/s",
    "condicao": null,
-   "boletim": "2026-12-03",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sao-francisco/boletins/diario/boletim_12_sfrancisco_publica_2026-12-03.pdf",
+   "boletim": "2026-12-04",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sao-francisco/boletins/diario/boletim_12_sfrancisco_publica-1796408115.98.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
@@ -16379,8 +16399,8 @@
    "vu_ref": null,
    "limites": "Defluência média máxima mensal: Sem restrição",
    "condicao": null,
-   "boletim": "2026-12-03",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/tocantins/boletins-tocantins-diario/boletim_13_tocantins_publica_2026-12-03.pdf",
+   "boletim": "2026-12-04",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/tocantins/boletins-tocantins-diario/boletim_13_tocantins_publica-1796408166.82.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
