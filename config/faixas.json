@@ -1,6 +1,6 @@
 {
  "fonte": "Boletins diários ANA (gov.br) e painéis Power BI SOE/ANA",
- "atualizado_em": "2026-12-07T14:04:02",
+ "atualizado_em": "2026-12-07T20:05:05",
  "faixas": {
   "CANTAREIRA|2017-10": {
    "faixa": "Faixa 2 - Atenção",
@@ -5994,8 +5994,8 @@
    "vu_ref": null,
    "limites": "Nível atual = 332.12 m; limiar Atenção = 327.11 m; Alerta = 324.27 m; Restrição = 323.5 m",
    "condicao": "Sem restrição",
-   "atualizacao_painel": "2026-12-07T12:57:08.453",
-   "extraido_em": "2026-12-07T14:01Z",
+   "atualizacao_painel": "2026-12-07T17:56:44.473",
+   "extraido_em": "2026-12-07T20:01Z",
    "url": "https://app.powerbi.com/view?r=eyJrIjoiZGMxN2ZjZmEtNDlmOS00MjE0LWJlOTgtYjNjOWJiZjFhZjZlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
   },
   "PPCHAV|2023-02-25": {
@@ -9270,8 +9270,8 @@
    "vu_ref": null,
    "limites": "Nível atual = 472.37 m; limiar Atenção = 469.06 m; Alerta = 468.15 m; Restrição = 467.21 m",
    "condicao": "Sem restrição",
-   "atualizacao_painel": "2026-12-07T12:57:08.453",
-   "extraido_em": "2026-12-07T14:01Z",
+   "atualizacao_painel": "2026-12-07T17:56:44.473",
+   "extraido_em": "2026-12-07T20:01Z",
    "url": "https://app.powerbi.com/view?r=eyJrIjoiZGMxN2ZjZmEtNDlmOS00MjE0LWJlOTgtYjNjOWJiZjFhZjZlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
   },
   "PPJURU|2023-02-25": {
@@ -12546,8 +12546,8 @@
    "vu_ref": null,
    "limites": "Nível atual = 566.54 m; limiar Atenção = 563.35 m; Alerta = 562.48 m; Restrição = 562.04 m",
    "condicao": "Sem restrição",
-   "atualizacao_painel": "2026-12-07T12:57:08.453",
-   "extraido_em": "2026-12-07T14:01Z",
+   "atualizacao_painel": "2026-12-07T17:56:44.473",
+   "extraido_em": "2026-12-07T20:01Z",
    "url": "https://app.powerbi.com/view?r=eyJrIjoiZGMxN2ZjZmEtNDlmOS00MjE0LWJlOTgtYjNjOWJiZjFhZjZlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
   },
   "PREMBO|2024-12": {
