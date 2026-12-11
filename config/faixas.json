@@ -1,6 +1,6 @@
 {
  "fonte": "Boletins diários ANA (gov.br) e painéis Power BI SOE/ANA",
- "atualizado_em": "2026-12-11T14:04:32",
+ "atualizado_em": "2026-12-11T20:04:06",
  "faixas": {
   "CANTAREIRA|2017-10": {
    "faixa": "Faixa 2 - Atenção",
@@ -1864,8 +1864,8 @@
    "vu_ref": 60.78,
    "limites": null,
    "condicao": null,
-   "boletim": "2026-12-10",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistema-cantareira/boletins/diario/boletim_02_cantareira_publica_2026-12-10.pdf",
+   "boletim": "2026-12-11",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistema-cantareira/boletins/diario/boletim_02_cantareira_publica_2026-12-11.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
@@ -2289,8 +2289,8 @@
    "vu_ref": null,
    "limites": "Sem restrição de vazão máxima defluente",
    "condicao": null,
-   "boletim": "2026-12-10",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistemas-hidricos-dos-rios-grande-e-paranaiba/boletins/diario/boletim_14_grande_paranaiba_publica_2026-12-10.pdf",
+   "boletim": "2026-12-11",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistemas-hidricos-dos-rios-grande-e-paranaiba/boletins/diario/boletim_14_grande_paranaiba_publica_2026-12-11.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
@@ -2714,8 +2714,8 @@
    "vu_ref": null,
    "limites": "Sem restrição de vazão máxima defluente",
    "condicao": null,
-   "boletim": "2026-12-10",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistemas-hidricos-dos-rios-grande-e-paranaiba/boletins/diario/boletim_14_grande_paranaiba_publica_2026-12-10.pdf",
+   "boletim": "2026-12-11",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistemas-hidricos-dos-rios-grande-e-paranaiba/boletins/diario/boletim_14_grande_paranaiba_publica_2026-12-11.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
@@ -12982,8 +12982,8 @@
    "vu_ref": null,
    "limites": "Sem restrição de vazão máxima defluente",
    "condicao": null,
-   "boletim": "2026-12-10",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistemas-hidricos-dos-rios-grande-e-paranaiba/boletins/diario/boletim_14_grande_paranaiba_publica_2026-12-10.pdf",
+   "boletim": "2026-12-11",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistemas-hidricos-dos-rios-grande-e-paranaiba/boletins/diario/boletim_14_grande_paranaiba_publica_2026-12-11.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
@@ -13407,8 +13407,8 @@
    "vu_ref": null,
    "limites": "Sem restrição de vazão máxima defluente",
    "condicao": null,
-   "boletim": "2026-12-10",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistemas-hidricos-dos-rios-grande-e-paranaiba/boletins/diario/boletim_14_grande_paranaiba_publica_2026-12-10.pdf",
+   "boletim": "2026-12-11",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sistemas-hidricos-dos-rios-grande-e-paranaiba/boletins/diario/boletim_14_grande_paranaiba_publica_2026-12-11.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
@@ -14546,8 +14546,8 @@
    "vu_ref": 53.71,
    "limites": "Vazão máx. mensal Xingó 1400; mín. diária Sobradinho 800 m³/s; mín. diária Xingó 800 m³/s",
    "condicao": null,
-   "boletim": "2026-12-10",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sao-francisco/boletins/diario/boletim_12_sfrancisco_publica_2026-12-10.pdf",
+   "boletim": "2026-12-11",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sao-francisco/boletins/diario/boletim_12_sfrancisco_publica_2026-12-11.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
@@ -15685,8 +15685,8 @@
    "vu_ref": 71.94,
    "limites": "Vazão máx. mensal Três Marias LIVRE; mín. diária 150 m³/s",
    "condicao": null,
-   "boletim": "2026-12-10",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sao-francisco/boletins/diario/boletim_12_sfrancisco_publica_2026-12-10.pdf",
+   "boletim": "2026-12-11",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/sao-francisco/boletins/diario/boletim_12_sfrancisco_publica_2026-12-11.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
@@ -16450,8 +16450,8 @@
    "vu_ref": null,
    "limites": "Defluência média máxima mensal: Sem restrição",
    "condicao": null,
-   "boletim": "2026-12-10",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/tocantins/boletins-tocantins-diario/boletim_13_tocantins_publica_2026-12-10.pdf",
+   "boletim": "2026-12-11",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/tocantins/boletins-tocantins-diario/boletim_13_tocantins_publica_2026-12-11.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-01",
