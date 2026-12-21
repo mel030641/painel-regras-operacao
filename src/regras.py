@@ -67,6 +67,7 @@ VIGENCIA = {
     "Res. ANA 132/2022": "2023-01-01",             # art. 20
     "Res. ANA 193/2024": "2024-12-02",             # art. 22
     "Res. ANA 194/2024": "2024-12-02",             # art. 22
+    "Res. ANA 319/2026": "2027-02-01",             # art. 12
     # Resoluções que entram em vigor "após a emissão de comunicado pela ANA":
     "Res. Conj. ANA/DAEE/IGAM/INEA 1.382/2015": "2016-12-01",  # art. 7º; Ofício Circular nº 48/2016/AA-ANA, de 30/11/2016
     "Res. ANA 2.081/2017": "2019-05-01",                       # art. 22; Ofício Circular nº 1/2019/AA-CD-ANA, de 30/04/2019
@@ -226,6 +227,15 @@ R.append(dict(id="1382-estagios", resolucao="Res. Conj. ANA/DAEE/IGAM/INEA 1.382
               fontes={"PBFUNI": [30, 30, 30], "PBSTAB": [70, 40, 10], "PBPARA": [80, 40, 5], "PBJAGU": [80, 50, 20]},
               # Revisões temporárias por comunicado da ANA (art. 1º, § 2º), do cadastro de atos. estagio: 0 = 1º, 1 = 2º, 2 = 3º.
               revisoes=atos.revisoes_estagio("1382-estagios")))
+
+# --------------------------------------------------------------------------- 319/2026 Jupiá e Porto Primavera (dado horário)
+ALERTA_319 = ("Suspensa, no que couber, com Ilha Solteira, Três Irmãos, Jupiá ou Porto Primavera em controle de cheia ou segurança de barragem "
+              "(art. 7º; declaração do ONS ou do agente em até 7 dias). A mínima pode ser revista temporariamente por ato da ANA fora da piracema "
+              "(art. 4º). Operação excepcional (art. 8º) exige justificativa do ONS em até 15 dias e autorização especial a partir de 15 dias seguidos.")
+for rid, nome, inciso, piso, extra in [("PNJUPI", "Jupiá", "I", 3300, ""), ("PNPPRI", "Porto Primavera", "II", 3900, "; escada de peixes")]:
+    R.append(dict(id=f"319-{rid}", resolucao="Res. ANA 319/2026", artigos=f"art. 3º, {inciso}", sistema="Paraná", ponto=nome, alerta=ALERTA_319,
+                  descricao=f"Vazão defluente ≥ {piso:,} m³/s (instantânea; menor valor horário do dia){extra}".replace(",", "."),
+                  tipo="piso_horario", freq="diaria", niveis=2, tol=None, fonte=f"ONSH:{rid}:defl", minimo=float(piso)))
 
 # --------------------------------------------------------------------------- 1.931/2017 Jaguari → Atibainha
 R.append(dict(id="1931-max", resolucao="Res. ANA 1.931/2017", artigos="art. 1º, II", sistema="Transposição Jaguari–Atibainha", ponto="Captação no Jaguari",
@@ -388,6 +398,8 @@ ROTULOS = {
     "1382-RLPPAS": "Pereira Passos · vazão mínima a jusante · Res. Conj. 1.382/2015",
     "1382-PBSTAC-guandu": "Santa Cecília · bombeamento mínimo ao Guandu · Res. Conj. 1.382/2015",
     "1382-estagios": "Paraíba do Sul · estágios de deplecionamento · Res. Conj. 1.382/2015",
+    "319-PNJUPI": "Jupiá · vazão defluente mínima · Res. 319/2026",
+    "319-PNPPRI": "Porto Primavera · vazão defluente mínima · Res. 319/2026",
     "1931-max": "Jaguari (captação) · vazão máxima de captação · Res. 1.931/2017",
     "1931-inverso": "Atibainha (sentido inverso) · vazão máxima de captação · Res. 1.931/2017",
     "1931-volume": "Jaguari (captação) · volume anual máximo · Res. 1.931/2017",
