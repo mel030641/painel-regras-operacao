@@ -1267,6 +1267,186 @@
    "efeito": {
     "situacao": "Paraíba do Sul"
    }
+  },
+  {
+   "id": "lajes-controle-cheias-2023-01-11",
+   "tipo": "situacao_declarada",
+   "documento": "Próton 02500.001850/2023: aviso da Light Energia à CORSH, nos termos do Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)",
+   "data": "2023-01-13",
+   "sei": null,
+   "regras": [
+    "1382-PBSTAC-guandu"
+   ],
+   "vigencia": {
+    "inicio": "2023-01-11",
+    "fim": "2023-01-13"
+   },
+   "citacao": "Complexo de Lajes em operação de controle de cheias a partir de 11/01/2023, com suspensão do limite de Pereira Passos (controle de cheias), conforme aviso da Light de 13/01/2023 (Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)). Período cadastrado: 11/01/2023 a 13/01/2023. Fim adotado: o mais tardio entre a data do e-mail e o último dia com bombeamento abaixo de 113,05 m³/s antes de três dias seguidos acima desse valor (dados diários do ONS), limitado à véspera do aviso seguinte; o aviso só informa o início ('até a normalidade'). Sem dado de bombeamento do ONS em 2023: fim na data do e-mail.",
+   "efeito": {
+    "situacao": "Paraíba do Sul"
+   }
+  },
+  {
+   "id": "lajes-controle-cheias-2023-02-08",
+   "tipo": "situacao_declarada",
+   "documento": "Próton 02500.006107/2023: aviso da Light Energia à CORSH, nos termos do Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)",
+   "data": "2023-02-09",
+   "sei": null,
+   "regras": [
+    "1382-PBSTAC-guandu"
+   ],
+   "vigencia": {
+    "inicio": "2023-02-08",
+    "fim": "2023-02-09"
+   },
+   "citacao": "Complexo de Lajes em operação de controle de cheias a partir de 08/02/2023, com suspensão do limite de bombeamento em Santa Cecília e máximo a jusante de Pereira Passos, conforme aviso da Light de 09/02/2023 (Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)). Período cadastrado: 08/02/2023 a 09/02/2023. Fim adotado: o mais tardio entre a data do e-mail e o último dia com bombeamento abaixo de 113,05 m³/s antes de três dias seguidos acima desse valor (dados diários do ONS), limitado à véspera do aviso seguinte; o aviso só informa o início ('até a normalidade'). Sem dado de bombeamento do ONS em 2023: fim na data do e-mail.",
+   "efeito": {
+    "situacao": "Paraíba do Sul"
+   }
+  },
+  {
+   "id": "lajes-controle-cheias-2023-02-21",
+   "tipo": "situacao_declarada",
+   "documento": "Próton 02500.008239/2023: aviso da Light Energia à CORSH, nos termos do Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)",
+   "data": "2023-02-24",
+   "sei": null,
+   "regras": [
+    "1382-PBSTAC-guandu"
+   ],
+   "vigencia": {
+    "inicio": "2023-02-21",
+    "fim": "2023-02-24"
+   },
+   "citacao": "Complexo de Lajes em operação de controle de cheias a partir de 21/02/2023, com suspensão do mínimo bombeado em Santa Cecília e máximo a jusante de Pereira Passos, conforme aviso da Light de 24/02/2023 (Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)). Período cadastrado: 21/02/2023 a 24/02/2023. Fim adotado: o mais tardio entre a data do e-mail e o último dia com bombeamento abaixo de 113,05 m³/s antes de três dias seguidos acima desse valor (dados diários do ONS), limitado à véspera do aviso seguinte; o aviso só informa o início ('até a normalidade'). Sem dado de bombeamento do ONS em 2023: fim na data do e-mail.",
+   "efeito": {
+    "situacao": "Paraíba do Sul"
+   }
+  },
+  {
+   "id": "lajes-controle-cheias-2023-03-11",
+   "tipo": "situacao_declarada",
+   "documento": "Próton 02500.011706/2023: aviso da Light Energia à CORSH, nos termos do Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)",
+   "data": "2023-03-13",
+   "sei": null,
+   "regras": [
+    "1382-PBSTAC-guandu"
+   ],
+   "vigencia": {
+    "inicio": "2023-03-11",
+    "fim": "2023-03-13"
+   },
+   "citacao": "Complexo de Lajes em operação de controle de cheias a partir de 11/03/2023, com suspensão do limite de bombeamento em Santa Cecília, conforme aviso da Light de 13/03/2023 (Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)). Período cadastrado: 11/03/2023 a 13/03/2023. Fim adotado: o mais tardio entre a data do e-mail e o último dia com bombeamento abaixo de 113,05 m³/s antes de três dias seguidos acima desse valor (dados diários do ONS), limitado à véspera do aviso seguinte; o aviso só informa o início ('até a normalidade'). Sem dado de bombeamento do ONS em 2023: fim na data do e-mail.",
+   "efeito": {
+    "situacao": "Paraíba do Sul"
+   }
+  },
+  {
+   "id": "lajes-controle-cheias-2024-01-03",
+   "tipo": "situacao_declarada",
+   "documento": "Próton 02500.000919/2024: aviso da Light Energia à CORSH, nos termos do Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)",
+   "data": "2024-01-05",
+   "sei": null,
+   "regras": [
+    "1382-PBSTAC-guandu"
+   ],
+   "vigencia": {
+    "inicio": "2024-01-03",
+    "fim": "2024-01-05"
+   },
+   "citacao": "Complexo de Lajes em operação de controle de cheias a partir de 03/01/2024, com suspensão do mínimo bombeado em Santa Cecília e máximo a jusante de Pereira Passos, conforme aviso da Light de 05/01/2024 (Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)). Período cadastrado: 03/01/2024 a 05/01/2024. Fim adotado: o mais tardio entre a data do e-mail e o último dia com bombeamento abaixo de 113,05 m³/s antes de três dias seguidos acima desse valor (dados diários do ONS), limitado à véspera do aviso seguinte; o aviso só informa o início ('até a normalidade').",
+   "efeito": {
+    "situacao": "Paraíba do Sul"
+   }
+  },
+  {
+   "id": "lajes-controle-cheias-2024-01-12",
+   "tipo": "situacao_declarada",
+   "documento": "Próton 02500.002192/2024: aviso da Light Energia à CORSH, nos termos do Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)",
+   "data": "2024-01-15",
+   "sei": null,
+   "regras": [
+    "1382-PBSTAC-guandu"
+   ],
+   "vigencia": {
+    "inicio": "2024-01-12",
+    "fim": "2024-01-16"
+   },
+   "citacao": "Complexo de Lajes em operação de controle de cheias a partir de 12/01/2024, com suspensão do mínimo bombeado em Santa Cecília e máximo a jusante de Pereira Passos, conforme aviso da Light de 15/01/2024 (Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)). Período cadastrado: 12/01/2024 a 16/01/2024. Fim adotado: o mais tardio entre a data do e-mail e o último dia com bombeamento abaixo de 113,05 m³/s antes de três dias seguidos acima desse valor (dados diários do ONS), limitado à véspera do aviso seguinte; o aviso só informa o início ('até a normalidade').",
+   "efeito": {
+    "situacao": "Paraíba do Sul"
+   }
+  },
+  {
+   "id": "lajes-controle-cheias-2024-01-23",
+   "tipo": "situacao_declarada",
+   "documento": "Próton 02500.004199/2024: aviso da Light Energia à CORSH, nos termos do Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)",
+   "data": "2024-01-25",
+   "sei": null,
+   "regras": [
+    "1382-PBSTAC-guandu"
+   ],
+   "vigencia": {
+    "inicio": "2024-01-23",
+    "fim": "2024-02-01"
+   },
+   "citacao": "Complexo de Lajes em operação de controle de cheias a partir de 23/01/2024, com suspensão do mínimo bombeado em Santa Cecília e máximo a jusante de Pereira Passos, conforme aviso da Light de 25/01/2024 (Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)). Período cadastrado: 23/01/2024 a 01/02/2024. Fim adotado: o mais tardio entre a data do e-mail e o último dia com bombeamento abaixo de 113,05 m³/s antes de três dias seguidos acima desse valor (dados diários do ONS), limitado à véspera do aviso seguinte; o aviso só informa o início ('até a normalidade').",
+   "efeito": {
+    "situacao": "Paraíba do Sul"
+   }
+  },
+  {
+   "id": "lajes-controle-cheias-2024-02-21",
+   "tipo": "situacao_declarada",
+   "documento": "Próton 02500.010090/2024: aviso da Light Energia à CORSH, nos termos do Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)",
+   "data": "2024-02-22",
+   "sei": null,
+   "regras": [
+    "1382-PBSTAC-guandu"
+   ],
+   "vigencia": {
+    "inicio": "2024-02-21",
+    "fim": "2024-02-23"
+   },
+   "citacao": "Complexo de Lajes em operação de controle de cheias a partir de 21/02/2024, com suspensão do mínimo bombeado em Santa Cecília e máximo a jusante de Pereira Passos, conforme aviso da Light de 22/02/2024 (Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)). Período cadastrado: 21/02/2024 a 23/02/2024. Fim adotado: o mais tardio entre a data do e-mail e o último dia com bombeamento abaixo de 113,05 m³/s antes de três dias seguidos acima desse valor (dados diários do ONS), limitado à véspera do aviso seguinte; o aviso só informa o início ('até a normalidade').",
+   "efeito": {
+    "situacao": "Paraíba do Sul"
+   }
+  },
+  {
+   "id": "lajes-controle-cheias-2026-01-19",
+   "tipo": "situacao_declarada",
+   "documento": "E-mail da Light de 21/01/2026 (SEI 0150016): aviso da Light Energia à CORSH, nos termos do Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)",
+   "data": "2026-01-21",
+   "sei": "0150016",
+   "regras": [
+    "1382-PBSTAC-guandu"
+   ],
+   "vigencia": {
+    "inicio": "2026-01-19",
+    "fim": "2026-01-23"
+   },
+   "citacao": "Complexo de Lajes em operação de controle de cheias a partir de 19/01/2026, com suspensão do mínimo bombeado em Santa Cecília e máximo a jusante de Pereira Passos, conforme aviso da Light de 21/01/2026 (Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)). Período cadastrado: 19/01/2026 a 23/01/2026. Fim adotado: o mais tardio entre a data do e-mail e o último dia com bombeamento abaixo de 113,05 m³/s antes de três dias seguidos acima desse valor (dados diários do ONS), limitado à véspera do aviso seguinte; o aviso só informa o início ('até a normalidade').",
+   "efeito": {
+    "situacao": "Paraíba do Sul"
+   }
+  },
+  {
+   "id": "lajes-controle-cheias-2026-01-24",
+   "tipo": "situacao_declarada",
+   "documento": "E-mail da Light de 26/01/2026 (SEI 0151254): aviso da Light Energia à CORSH, nos termos do Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)",
+   "data": "2026-01-26",
+   "sei": "0151254",
+   "regras": [
+    "1382-PBSTAC-guandu"
+   ],
+   "vigencia": {
+    "inicio": "2026-01-24",
+    "fim": "2026-01-30"
+   },
+   "citacao": "Complexo de Lajes em operação de controle de cheias a partir de 24/01/2026, com suspensão do mínimo bombeado em Santa Cecília e máximo a jusante de Pereira Passos, conforme aviso da Light de 26/01/2026 (Ofício Circular nº 34/2022/SOE/ANA, de 13/04/2022 (Próton 02500.019113/2022-97)). Período cadastrado: 24/01/2026 a 30/01/2026. Fim adotado: o mais tardio entre a data do e-mail e o último dia com bombeamento abaixo de 113,05 m³/s antes de três dias seguidos acima desse valor (dados diários do ONS), limitado à véspera do aviso seguinte; o aviso só informa o início ('até a normalidade').",
+   "efeito": {
+    "situacao": "Paraíba do Sul"
+   }
   }
  ]
 }
