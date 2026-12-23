@@ -507,7 +507,7 @@ def pagina_sintese() -> Pagina:
 
 
 # mapa: 71 regras em 11 sistemas, com linhas de 24-26 px; a página cresce para o visual mostrar tudo sem rolagem
-ALTURA_MAPA = 2010
+ALTURA_MAPA = 2050
 
 
 def pagina_mapa() -> Pagina:
