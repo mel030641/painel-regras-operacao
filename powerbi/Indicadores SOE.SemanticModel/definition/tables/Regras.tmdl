@@ -6,6 +6,13 @@ table Regras
 		displayFolder: 2. Contagens
 		lineageTag: ef7580d4-f343-501e-b785-f49a9942c12e
 
+	column 'Escala temporal' = SWITCH(Regras[frequencia], "horaria", "Intradiária (horária)", "diaria", "Diária", "semanal", "Semana operativa", "mensal", "Mensal", "anual", "Anual", "periodo", "Período sazonal", Regras[frequencia])
+		dataType: string
+		lineageTag: 17f75e49-400d-5c51-8f44-651e99876f3b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 
 	/// Identificador da regra (src/regras.py)
 	column regra_id

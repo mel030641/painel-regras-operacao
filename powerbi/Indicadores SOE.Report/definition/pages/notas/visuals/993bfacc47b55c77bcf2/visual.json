@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "993bfacc47b55c77bcf2",
+  "position": {
+    "x": 16,
+    "y": 84,
+    "z": 3000,
+    "height": 620,
+    "width": 1248,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Notas metodológicas",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "fontWeight": "bold",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Fontes primárias: ONS Dados Abertos (dados hidrológicos diários e horários por reservatório), SAR/ANA (Sistema Cantareira), SAISP/DAEE (postos do PCJ), boletins diários da Sala de Situação/ANA e painéis Power BI da SOE (faixas operativas).",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Métrica de três níveis (Atende, Tolerância, Não atende) somente onde a resolução prevê tolerância; dois níveis nos demais casos. “Não se aplica” indica regra fora da condição de aplicação ou faixa em que a norma não fixa limite; “Sem dado” indica ausência do dado na fonte.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Regras de janela (semana operativa, mês e ano) só recebem Atende, Tolerância ou Não atende no fechamento da janela. Antes disso aparecem como “Em curso” e não entram no índice de conformidade. O volume anual é acumulado desde 1º de janeiro e avaliado no fechamento do ano (31/12).",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Índice de conformidade global (ICG) = (Atende + Tolerância) ÷ avaliações com resultado, no período e filtros selecionados.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• “Controle de Cheias”: dia coberto por situação de controle de cheias declarada pelo ONS ou pelo agente. O dia não entra no índice de conformidade. Registros identificados nos dados, como a ocupação do volume de espera (OVE) no RDH, só aparecem como observação.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Recortes rápidos de período (Último dia, 7 dias, 30 dias, Mês atual, Mês anterior, Ano, Ano anterior, Todo o histórico) contam a partir do último dado do ONS, como no painel web. O recorte e o período valem para todas as páginas.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "8pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Documentos",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "fontWeight": "bold",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Painel web",
+                    "url": "https://mel030641.github.io/painel-regras-operacao/",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F5FA8"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Manual do usuário",
+                    "url": "https://mel030641.github.io/painel-regras-operacao/manual.html",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F5FA8"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Extrato de acompanhamento (Excel)",
+                    "url": "https://mel030641.github.io/painel-regras-operacao/docs/acompanhamento_regras.xlsx",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F5FA8"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

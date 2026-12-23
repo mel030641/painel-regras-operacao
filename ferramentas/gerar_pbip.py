@@ -344,8 +344,13 @@ def gerar_modelo(base: Path) -> None:
         "",
     ]))
     t = d / "tables"
+    escala = ("\tcolumn 'Escala temporal' = SWITCH(Regras[frequencia], \"horaria\", \"Intradiária (horária)\", "
+              "\"diaria\", \"Diária\", \"semanal\", \"Semana operativa\", \"mensal\", \"Mensal\", \"anual\", \"Anual\", "
+              "\"periodo\", \"Período sazonal\", Regras[frequencia])\n"
+              f"\t\tdataType: string\n\t\tlineageTag: {gid('c', 'Regras', 'Escala temporal')}\n\t\tsummarizeBy: none\n\n"
+              "\t\tannotation SummarizationSetBy = Automatic\n\n")
     escrever(t / "Regras.tmdl", tabela_csv("Regras", "regras.csv", COLS_REGRAS,
-                                           medidas=medida("Nº de regras", "COUNTROWS(Regras)", "#,0", "2. Contagens")))
+                                           medidas=medida("Nº de regras", "COUNTROWS(Regras)", "#,0", "2. Contagens") + escala))
     escrever(t / "Serie.tmdl", tabela_csv("Serie", "serie.csv", COLS_SERIE, medidas=MEDIDAS,
                                           ocultas=("ordem_status", "conta_icg", "conforme")))
     escrever(t / "Eventos.tmdl", tabela_csv("Eventos", "eventos.csv", COLS_EVENTOS))
@@ -541,7 +546,7 @@ def tabela(p: Pagina, x, y, w, h, campos: list[tuple[dict, float, str]], rotulo:
 
 
 def pagina_sintese() -> Pagina:
-    p = Pagina("sintese", "Síntese", altura=900)
+    p = Pagina("sintese", "Síntese", altura=1330)
     cabecalho(p, "síntese do período")
     filtros_padrao(p)
     cards = [("ICG", "ICG"), ("Avaliações", "Avaliações (dias-regra)"), ("Cartão dias Não atende", "Dias em Não atende"),
@@ -550,13 +555,30 @@ def pagina_sintese() -> Pagina:
     w = (1248 - 4 * 12) / 5
     for i, (m, r) in enumerate(cards):
         cartao(p, 16 + i * (w + 12), Y_CONTEUDO, w, 84, "Serie", m, r, f"card{i}")
-    p.add("lineChart", 16, 256, 620, 360,
+    # barra do índice (como a barra empilhada do painel web): Atende, Tolerância e Não atende em proporção
+    p.add("hundredPercentStackedBarChart", 16, 254, 1248, 96,
+          query={"Series": {"projections": [proj(col("Status", "status"))]},
+                 "Y": {"projections": [proj(med("Serie", "Avaliações"))]}},
+          objects={"dataPoint": cores_status(), "legend": [{"properties": {"showTitle": lit(False), "position": lit("Top")}}],
+                   "categoryAxis": [{"properties": {"show": lit(False)}}],
+                   "valueAxis": [{"properties": {"show": lit(False)}}],
+                   "labels": [{"properties": {"show": lit(True)}}]},
+          container=titulo("Composição das avaliações (base do ICG)"), chave="icg_barra")
+    tabela(p, 16, 362, 620, 320, [(col("Faixas", "reservatorio"), 210, "Reservatório / sistema"), (col("Faixas", "faixa"), 150, "Faixa"),
+                                  (col("Faixas", "origem"), 110, "Origem"), (col("Faixas", "periodo"), 110, "Período")],
+           "Faixas operativas vigentes (não dependem do período nem dos filtros)", "faixas")
+    tabela(p, 648, 362, 616, 320, [(col("Regras", "Escala temporal"), 160, "Escala temporal"),
+                                   (med("Serie", "Regras avaliadas"), 66, "Regras"), (med("Serie", "Avaliações"), 80, "Avaliações"),
+                                   (med("Serie", "Dias Atende"), 68, "Atende"), (med("Serie", "Dias Tolerância"), 76, "Tolerância"),
+                                   (med("Serie", "Dias Não atende"), 76, "Não atende"), (med("Serie", "ICG"), 50, "ICG")],
+           "Conformidade por escala temporal", "escalas")
+    p.add("lineChart", 16, 694, 620, 360,
           query={"Category": {"projections": [proj(col("Calendario", "Início do mês"), True)]},
                  "Y": {"projections": [proj(med("Serie", "ICG"))]}},
           sort=[{"field": col("Calendario", "Início do mês"), "direction": "Ascending"}],
           container=titulo("ICG mensal"), chave="icg_mes")
     # 11 sistemas: altura suficiente para todas as barras sem rolagem
-    p.add("clusteredBarChart", 648, 256, 616, 360,
+    p.add("clusteredBarChart", 648, 694, 616, 360,
           query={"Category": {"projections": [proj(col("Regras", "sistema"), True)]},
                  "Y": {"projections": [proj(med("Serie", "Dias Não atende"))]}},
           sort=[{"field": med("Serie", "Dias Não atende"), "direction": "Descending"}],
@@ -564,14 +586,34 @@ def pagina_sintese() -> Pagina:
                    "categoryAxis": [{"properties": {"showAxisTitle": lit(False), "maxMarginFactor": lit(40)}}],
                    "valueAxis": [{"properties": {"showAxisTitle": lit(False)}}]},
           container=titulo("Dias em Não atende por sistema"), chave="nao_sistema")
-    # largura total: a legenda dos nove status cabe numa linha
-    p.add("columnChart", 16, 628, 1248, 256,
+    # largura total: a legenda dos status cabe numa linha
+    p.add("columnChart", 16, 1066, 1248, 248,
           query={"Category": {"projections": [proj(col("Calendario", "Ano"), True)]},
                  "Series": {"projections": [proj(col("Status", "status"))]},
                  "Y": {"projections": [proj(med("Serie", "Avaliações"))]}},
           sort=[{"field": col("Calendario", "Ano"), "direction": "Ascending"}],
           objects={"dataPoint": cores_status(), "legend": [{"properties": {"showTitle": lit(False)}}]},
           container=titulo("Avaliações por ano e status"), chave="aval_ano")
+    return p
+
+
+def pagina_regras() -> Pagina:
+    """Equivalente à aba Regras do painel web: situação mais recente de cada regra e conformidade no período."""
+    p = Pagina("regras", "Regras", altura=2500)
+    cabecalho(p, "situação de cada regra e conformidade no período")
+    x = filtros_tempo(p)
+    segmentador(p, x, Y_FILTROS, 230, 70, "Regras", "sistema", "Sistema hídrico", chave="sistema", sincronia="sistema")
+    segmentador(p, x + 242, Y_FILTROS, 250, 70, "Regras", "ultimo_status", "Situação mais recente", chave="ultimo")
+    segmentador(p, x + 504, Y_FILTROS, 1264 - (x + 504), 70, "Regras", "complementar", "Ato complementar (1 = sim)",
+                chave="compl")
+    campos = [(col("Regras", "sistema"), 104, "Sistema"), (col("Regras", "rotulo"), 390, "Ponto de controle / regra"),
+              (col("Regras", "Escala temporal"), 96, "Escala"), (col("Regras", "ultimo_data"), 80, "Data"),
+              (col("Regras", "ultimo_valor"), 70, "Valor apurado"), (col("Regras", "ultimo_limite"), 62, "Limite"),
+              (col("Regras", "ultimo_folga"), 58, "Folga"), (col("Regras", "unidade"), 56, "Unidade"),
+              (col("Regras", "ultimo_status"), 100, "Situação"), (med("Serie", "Dias Não atende"), 70, "Dias Não atende"),
+              (med("Serie", "Dias Tolerância"), 70, "Dias Tolerância"), (med("Serie", "ICG"), 60, "Conformidade")]
+    tabela(p, 16, Y_CONTEUDO, 1248, 2500 - Y_CONTEUDO - 16, campos, "Regras por sistema hídrico (situação mais recente e conformidade no período)",
+           "regras", sort=[{"field": col("Regras", "sistema"), "direction": "Ascending"}])
     return p
 
 
@@ -598,10 +640,12 @@ def pagina_ocorrencias() -> Pagina:
     p = Pagina("ocorrencias", "Ocorrências", altura=1000)
     cabecalho(p, "dias em Não atende (regras de acompanhamento fora)")
     filtros_padrao(p)
-    campos = [(col("Serie", "data"), 90, "Data"), (col("Regras", "sistema"), 104, "Sistema"), (col("Regras", "rotulo"), 300, "Regra"),
-              (col("Regras", "dispositivo"), 96, "Dispositivo"), (col("Serie", "valor"), 58, "Valor"),
-              (col("Serie", "limite"), 58, "Limite"), (col("Serie", "folga"), 58, "Folga"), (col("Regras", "unidade"), 66, "Unidade"),
-              (col("Serie", "faixa"), 44, "Faixa"), (col("Serie", "obs"), 346, "Observação")]
+    # mesmas colunas da aba Ocorrências do painel web, mais a observação do dia
+    campos = [(col("Serie", "data"), 86, "Data"), (col("Regras", "sistema"), 96, "Sistema"), (col("Regras", "ponto"), 140, "Ponto"),
+              (col("Regras", "norma"), 120, "Norma"), (col("Regras", "descricao"), 200, "Regra"),
+              (col("Regras", "parametro"), 90, "Parâmetro"), (col("Serie", "valor"), 58, "Valor"),
+              (col("Serie", "limite"), 58, "Limite"), (col("Serie", "folga"), 58, "Desvio"), (col("Regras", "unidade"), 62, "Unidade"),
+              (col("Serie", "obs"), 252, "Observação")]
     tabela(p, 16, Y_CONTEUDO, 1248, 1000 - Y_CONTEUDO - 16, campos, "Ocorrências de não atendimento", "tabela",
            sort=[{"field": col("Serie", "data"), "direction": "Descending"}],
            filtros=[filtro_in("Serie", "status", ["Não atende"], vid("f", "oc_status")),
@@ -631,6 +675,37 @@ def pagina_regra() -> Pagina:
                                    (col("Regras", "descricao"), 420, "Descrição"), (col("Regras", "frequencia"), 90, "Frequência"),
                                    (col("Regras", "unidade"), 70, "Unidade"), (col("Regras", "ultimo_status"), 140, "Último status"),
                                    (col("Regras", "ultimo_data"), 110, "Última data")], "Ficha da regra", "ficha")
+    return p
+
+
+NOTAS = [
+    "Fontes primárias: ONS Dados Abertos (dados hidrológicos diários e horários por reservatório), SAR/ANA (Sistema Cantareira), "
+    "SAISP/DAEE (postos do PCJ), boletins diários da Sala de Situação/ANA e painéis Power BI da SOE (faixas operativas).",
+    "Métrica de três níveis (Atende, Tolerância, Não atende) somente onde a resolução prevê tolerância; dois níveis nos demais casos. "
+    "“Não se aplica” indica regra fora da condição de aplicação ou faixa em que a norma não fixa limite; “Sem dado” indica ausência do dado na fonte.",
+    "Regras de janela (semana operativa, mês e ano) só recebem Atende, Tolerância ou Não atende no fechamento da janela. Antes disso aparecem "
+    "como “Em curso” e não entram no índice de conformidade. O volume anual é acumulado desde 1º de janeiro e avaliado no fechamento do ano (31/12).",
+    "Índice de conformidade global (ICG) = (Atende + Tolerância) ÷ avaliações com resultado, no período e filtros selecionados.",
+    "“Controle de Cheias”: dia coberto por situação de controle de cheias declarada pelo ONS ou pelo agente. O dia não entra no índice de "
+    "conformidade. Registros identificados nos dados, como a ocupação do volume de espera (OVE) no RDH, só aparecem como observação.",
+    "Recortes rápidos de período (Último dia, 7 dias, 30 dias, Mês atual, Mês anterior, Ano, Ano anterior, Todo o histórico) contam a partir "
+    "do último dado do ONS, como no painel web. O recorte e o período valem para todas as páginas.",
+]
+SITE = "https://mel030641.github.io/painel-regras-operacao/"
+DOCUMENTOS = [("Painel web", SITE), ("Manual do usuário", SITE + "manual.html"),
+              ("Extrato de acompanhamento (Excel)", SITE + "docs/acompanhamento_regras.xlsx")]
+
+
+def pagina_notas() -> Pagina:
+    p = Pagina("notas", "Notas e documentos", altura=720)
+    cabecalho(p, "notas metodológicas e documentos")
+    pars = [{"textRuns": [{"value": "Notas metodológicas", "textStyle": {"fontSize": "13pt", "fontWeight": "bold", "color": "#1F2A30"}}]}]
+    pars += [{"textRuns": [{"value": "• " + n, "textStyle": {"fontSize": "11pt", "color": "#1F2A30"}}]} for n in NOTAS]
+    pars += [{"textRuns": [{"value": " ", "textStyle": {"fontSize": "8pt"}}]},
+             {"textRuns": [{"value": "Documentos", "textStyle": {"fontSize": "13pt", "fontWeight": "bold", "color": "#1F2A30"}}]}]
+    pars += [{"textRuns": [{"value": "• " + nome, "url": url, "textStyle": {"fontSize": "11pt", "color": "#1F5FA8"}}]}
+             for nome, url in DOCUMENTOS]
+    p.add("textbox", 16, 84, 1248, 620, objects={"general": [{"properties": {"paragraphs": pars}}]}, chave="notas")
     return p
 
 
@@ -677,7 +752,7 @@ def gerar_relatorio(base: Path) -> None:
         "settings": {"useStylableVisualContainerHeader": True, "defaultFilterActionIsDataFilter": True,
                      "defaultDrillFilterOtherVisuals": True, "allowChangeFilterTypes": True, "useEnhancedTooltips": True},
     })
-    paginas = [pagina_sintese(), pagina_mapa(), pagina_ocorrencias(), pagina_regra()]
+    paginas = [pagina_sintese(), pagina_regras(), pagina_mapa(), pagina_ocorrencias(), pagina_regra(), pagina_notas()]
     escrever(d / "pages" / "pages.json", {"$schema": f"{SCHEMA}/item/report/definition/pagesMetadata/1.0.0/schema.json",
                                           "pageOrder": [p.nome for p in paginas], "activePageName": paginas[0].nome})
     for p in paginas:

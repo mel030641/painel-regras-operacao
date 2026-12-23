@@ -53,11 +53,41 @@
                       "Entity": "Regras"
                     }
                   },
-                  "Property": "rotulo"
+                  "Property": "ponto"
                 }
               },
-              "queryRef": "Regras.rotulo",
-              "nativeQueryRef": "rotulo",
+              "queryRef": "Regras.ponto",
+              "nativeQueryRef": "ponto",
+              "displayName": "Ponto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "norma"
+                }
+              },
+              "queryRef": "Regras.norma",
+              "nativeQueryRef": "norma",
+              "displayName": "Norma"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "descricao"
+                }
+              },
+              "queryRef": "Regras.descricao",
+              "nativeQueryRef": "descricao",
               "displayName": "Regra"
             },
             {
@@ -68,12 +98,12 @@
                       "Entity": "Regras"
                     }
                   },
-                  "Property": "dispositivo"
+                  "Property": "parametro"
                 }
               },
-              "queryRef": "Regras.dispositivo",
-              "nativeQueryRef": "dispositivo",
-              "displayName": "Dispositivo"
+              "queryRef": "Regras.parametro",
+              "nativeQueryRef": "parametro",
+              "displayName": "Parâmetro"
             },
             {
               "field": {
@@ -118,7 +148,7 @@
               },
               "queryRef": "Serie.folga",
               "nativeQueryRef": "folga",
-              "displayName": "Folga"
+              "displayName": "Desvio"
             },
             {
               "field": {
@@ -134,21 +164,6 @@
               "queryRef": "Regras.unidade",
               "nativeQueryRef": "unidade",
               "displayName": "Unidade"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Serie"
-                    }
-                  },
-                  "Property": "faixa"
-                }
-              },
-              "queryRef": "Serie.faixa",
-              "nativeQueryRef": "faixa",
-              "displayName": "Faixa"
             },
             {
               "field": {
@@ -194,7 +209,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "90.0D"
+                  "Value": "86.0D"
                 }
               }
             }
@@ -208,7 +223,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "104.0D"
+                  "Value": "96.0D"
                 }
               }
             }
@@ -222,13 +237,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "300.0D"
+                  "Value": "140.0D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Regras.rotulo"
+            "metadata": "Regras.ponto"
           }
         },
         {
@@ -236,13 +251,41 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "96.0D"
+                  "Value": "120.0D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Regras.dispositivo"
+            "metadata": "Regras.norma"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "200.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Regras.descricao"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Regras.parametro"
           }
         },
         {
@@ -292,7 +335,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "66.0D"
+                  "Value": "62.0D"
                 }
               }
             }
@@ -306,21 +349,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "44.0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Serie.faixa"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "346.0D"
+                  "Value": "252.0D"
                 }
               }
             }
