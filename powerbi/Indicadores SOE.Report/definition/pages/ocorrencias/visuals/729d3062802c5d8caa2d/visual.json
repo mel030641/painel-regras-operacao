@@ -3,7 +3,7 @@
   "name": "729d3062802c5d8caa2d",
   "position": {
     "x": 1024,
-    "y": 72,
+    "y": 76,
     "z": 6000,
     "height": 70,
     "width": 240,
@@ -42,6 +42,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

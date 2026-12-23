@@ -3,7 +3,7 @@
   "name": "7af11a72cf6a5bb9a76a",
   "position": {
     "x": 16,
-    "y": 72,
+    "y": 76,
     "z": 3000,
     "height": 70,
     "width": 400,
@@ -42,6 +42,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Between'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

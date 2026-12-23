@@ -42,7 +42,12 @@ O parâmetro `UrlDados` (Transformar dados > Gerenciar parâmetros) aponta para 
 1. **Síntese**: filtros de período, sistema, norma e status; cartões de ICG e contagens; ICG mensal; Não atende por sistema; avaliações por ano e status.
 2. **Mapa de conformidade**: visual próprio "Mapa de conformidade SOE" (regra × mês, cor do pior status do mês, regras agrupadas por sistema, legenda clicável). Abre filtrado a partir de 01/01/2025; para ver desde 2017, ajuste o filtro Período. O pacote fica em `Indicadores SOE.Report/CustomVisuals/` e a fonte em `ferramentas/visual_mapa_conformidade/`.
 3. **Ocorrências**: lista dos dias em Não atende (regras informativas fora), com valor, limite, folga e observação.
-4. **Detalhe da regra**: série diária do valor apurado e do limite, eventos cadastrados e ficha da regra. Escolha uma regra no filtro. Abre a partir de 01/01/2025, para o gráfico diário ficar legível; a série vai desde 2017 e aparece ao ajustar o filtro Período.
+4. **Detalhe da regra**: série diária do valor apurado e do limite, eventos cadastrados e ficha da regra. Escolha uma regra no filtro; o gráfico mostra a série inteira (desde 2017), que pode ser recortada no filtro Período.
+
+## Layout
+
+- As páginas usam "ajustar à largura" e têm altura própria (Síntese 900 px, Mapa 2.384 px, Ocorrências 1.000 px, Detalhe 830 px), para os visuais mostrarem todo o conteúdo sem barra de rolagem. A tabela de Ocorrências mantém a rolagem vertical, porque lista milhares de dias.
+- Tabelas com largura fixa por coluna e quebra de linha; o gerador para com erro se as colunas não couberem no visual.
 
 ## Manutenção
 

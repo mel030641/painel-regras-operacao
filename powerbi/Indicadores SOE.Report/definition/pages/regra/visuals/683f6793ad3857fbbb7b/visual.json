@@ -3,7 +3,7 @@
   "name": "683f6793ad3857fbbb7b",
   "position": {
     "x": 16,
-    "y": 72,
+    "y": 76,
     "z": 3000,
     "height": 70,
     "width": 400,
@@ -48,43 +48,14 @@
           }
         }
       ],
-      "general": [
+      "header": [
         {
           "properties": {
-            "filter": {
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "c",
-                    "Entity": "Calendario",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "Comparison": {
-                        "ComparisonKind": 2,
-                        "Left": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "c"
-                              }
-                            },
-                            "Property": "Data"
-                          }
-                        },
-                        "Right": {
-                          "Literal": {
-                            "Value": "datetime'2025-01-01T00:00:00'"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
               }
             }
           }
@@ -105,7 +76,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Período (abre em 01/01/2025)'"
+                  "Value": "'Período'"
                 }
               }
             }

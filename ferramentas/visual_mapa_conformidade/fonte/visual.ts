@@ -229,8 +229,9 @@ export class Visual implements IVisual {
         this.desenharLegenda(d);
 
         const larg = this.largura || 800;
-        const colRegra = Math.max(140, Math.min(340, Math.round(larg * 0.34)));
-        const celula = Math.max(36, Math.min(64, Math.floor((larg - colRegra - 18) / Math.max(1, d.meses.length))));
+        // coluna das regras na largura do rótulo mais longo (sem reticências), até metade do visual
+        const colRegra = Math.max(140, Math.min(Math.round(larg * 0.5), this.larguraRotulos(d) + 30));
+        const celula = Math.max(26, Math.min(64, Math.floor((larg - colRegra - 18) / Math.max(1, d.meses.length))));
 
         const tab = el("table", "mc-tabela");
         const cg = el("colgroup");
@@ -244,7 +245,13 @@ export class Visual implements IVisual {
         d.meses.forEach(m => {
             // célula estreita: "fev/26" no lugar de "fev/2026"
             const curto = celula < 56 ? m.rotulo.replace(/^([^\d\s/]{3})[^/]*\/(\d{2})(\d{2})$/, "$1/$3") : m.rotulo;
-            const h = el("th", "mc-mes", curto); h.title = m.rotulo; tr0.appendChild(h);
+            // célula muito estreita: mês em cima e ano embaixo ("fev" / "26"), sem cortar o texto
+            const h = el("th", "mc-mes" + (celula < 40 ? " mc-mes-2l" : ""));
+            if (celula < 40 && curto.includes("/")) {
+                const [a, b] = curto.split("/");
+                h.append(el("span", undefined, a), el("br"), el("span", undefined, b));
+            } else { h.textContent = curto; }
+            h.title = m.rotulo; tr0.appendChild(h);
         });
         th.appendChild(tr0); tab.appendChild(th);
 
@@ -293,6 +300,17 @@ export class Visual implements IVisual {
         this.rolagem.replaceChildren(tab);
         this.rolagem.scrollTop = topo; this.rolagem.scrollLeft = esq;
         this.aplicarDestaque();
+    }
+
+    private medidor: CanvasRenderingContext2D | null = null;
+    private larguraRotulos(d: Dados): number {
+        if (!this.medidor) { this.medidor = document.createElement("canvas").getContext("2d"); }
+        const m = this.medidor;
+        if (!m) { return 340; }
+        m.font = "12px 'Segoe UI', Arial, sans-serif";
+        let maior = 0;
+        for (const l of d.linhas) { maior = Math.max(maior, m.measureText(l.regra).width); }
+        return Math.ceil(maior);
     }
 
     private marca(e: Estado, resumo: boolean): HTMLDivElement {
