@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Serie.data",
-              "nativeQueryRef": "data"
+              "nativeQueryRef": "data",
+              "displayName": "Data"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Regras.sistema",
-              "nativeQueryRef": "sistema"
+              "nativeQueryRef": "sistema",
+              "displayName": "Sistema"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "Regras.rotulo",
-              "nativeQueryRef": "rotulo"
+              "nativeQueryRef": "rotulo",
+              "displayName": "Regra"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "Regras.dispositivo",
-              "nativeQueryRef": "dispositivo"
+              "nativeQueryRef": "dispositivo",
+              "displayName": "Dispositivo"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "Serie.valor",
-              "nativeQueryRef": "valor"
+              "nativeQueryRef": "valor",
+              "displayName": "Valor"
             },
             {
               "field": {
@@ -97,7 +102,8 @@
                 }
               },
               "queryRef": "Serie.limite",
-              "nativeQueryRef": "limite"
+              "nativeQueryRef": "limite",
+              "displayName": "Limite"
             },
             {
               "field": {
@@ -111,7 +117,8 @@
                 }
               },
               "queryRef": "Serie.folga",
-              "nativeQueryRef": "folga"
+              "nativeQueryRef": "folga",
+              "displayName": "Folga"
             },
             {
               "field": {
@@ -125,7 +132,8 @@
                 }
               },
               "queryRef": "Regras.unidade",
-              "nativeQueryRef": "unidade"
+              "nativeQueryRef": "unidade",
+              "displayName": "Unidade"
             },
             {
               "field": {
@@ -139,7 +147,8 @@
                 }
               },
               "queryRef": "Serie.faixa",
-              "nativeQueryRef": "faixa"
+              "nativeQueryRef": "faixa",
+              "displayName": "Faixa"
             },
             {
               "field": {
@@ -153,7 +162,8 @@
                 }
               },
               "queryRef": "Serie.obs",
-              "nativeQueryRef": "obs"
+              "nativeQueryRef": "obs",
+              "displayName": "Observação"
             }
           ]
         }
@@ -184,7 +194,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "76.0D"
+                  "Value": "90.0D"
                 }
               }
             }
@@ -212,7 +222,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "318.0D"
+                  "Value": "300.0D"
                 }
               }
             }
@@ -282,7 +292,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "52.0D"
+                  "Value": "66.0D"
                 }
               }
             }
@@ -310,7 +320,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "350.0D"
+                  "Value": "346.0D"
                 }
               }
             }

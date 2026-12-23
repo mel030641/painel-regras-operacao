@@ -23,11 +23,11 @@
                       "Entity": "Serie"
                     }
                   },
-                  "Property": "Dias Tolerância"
+                  "Property": "Cartão dias Tolerância"
                 }
               },
-              "queryRef": "Serie.Dias Tolerância",
-              "nativeQueryRef": "Dias Tolerância"
+              "queryRef": "Serie.Cartão dias Tolerância",
+              "nativeQueryRef": "Cartão dias Tolerância"
             }
           ]
         }

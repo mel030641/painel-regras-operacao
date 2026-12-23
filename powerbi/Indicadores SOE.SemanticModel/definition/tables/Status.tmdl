@@ -50,6 +50,6 @@ table Status
 	partition Status = calculated
 		mode: import
 		source =
-				DATATABLE("status", STRING, "ordem", INTEGER, "cor", STRING, "cor_fundo", STRING, "sigla", STRING, {{"Não atende", 1, "#C62F2F", "#F8DEDE", "✗"}, {"Tolerância", 2, "#B97800", "#FBEFD2", "!"}, {"Atende", 3, "#0C8A2E", "#DFF2E3", "✓"}, {"Controle de Cheias", 4, "#1F5FA8", "#DDE9F7", "CC"}, {"Em curso", 5, "#5B6B73", "#EEF2F4", "…"}, {"Parâmetro pendente", 6, "#8A969D", "#E9EDEF", "PP"}, {"Sem dado", 7, "#8A969D", "#F4F6F7", "SD"}, {"Não se aplica", 8, "#B4BEC3", "#FFFFFF", ""}, {"Outro", 9, "#B4BEC3", "#FFFFFF", "?"}})
+				DATATABLE("status", STRING, "ordem", INTEGER, "cor", STRING, "cor_fundo", STRING, "sigla", STRING, {{"Não atende", 1, "#C62F2F", "#F8DEDE", "✗"}, {"Tolerância", 2, "#B97800", "#FBEFD2", "!"}, {"Atende", 3, "#0C8A2E", "#DFF2E3", "✓"}, {"Controle de Cheias", 4, "#1F5FA8", "#DDE9F7", "CC"}, {"Em curso", 5, "#5B6B73", "#EEF2F4", "…"}, {"Parâmetro pendente", 6, "#7A6FA8", "#E9EDEF", "PP"}, {"Sem dado", 7, "#8A969D", "#F4F6F7", "SD"}, {"Não se aplica", 8, "#C9D1D5", "#FFFFFF", ""}, {"Outro", 9, "#B4BEC3", "#FFFFFF", "?"}})
 
 	annotation PBI_Id = 1e6d1ba86dc25b4bb644

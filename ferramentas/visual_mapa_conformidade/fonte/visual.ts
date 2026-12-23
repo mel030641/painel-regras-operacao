@@ -21,7 +21,7 @@ const ESTADOS: Estado[] = [
     { ordem: 3, nome: "Atende", cor: "#0C8A2E", texto: "#FFFFFF", sigla: "✓", vazio: false },
     { ordem: 4, nome: "Controle de Cheias", cor: "#1F5FA8", texto: "#FFFFFF", sigla: "CC", vazio: false },
     { ordem: 5, nome: "Em curso", cor: "#5B6B73", texto: "#FFFFFF", sigla: "…", vazio: false },
-    { ordem: 6, nome: "Parâmetro pendente", cor: "#8A969D", texto: "#FFFFFF", sigla: "PP", vazio: false },
+    { ordem: 6, nome: "Parâmetro pendente", cor: "#7A6FA8", texto: "#FFFFFF", sigla: "PP", vazio: false },
     { ordem: 7, nome: "Sem dado", cor: "#8A969D", texto: "#FFFFFF", sigla: "SD", vazio: false },
     { ordem: 8, nome: "Não se aplica", cor: "transparent", texto: "#5B6B73", sigla: "", vazio: true },
     { ordem: 9, nome: "Outro", cor: "transparent", texto: "#5B6B73", sigla: "?", vazio: true },

@@ -36,9 +36,9 @@ STATUS = [  # status, ordem, cor, cor de fundo, sigla
     ("Atende", 3, "#0C8A2E", "#DFF2E3", "✓"),
     ("Controle de Cheias", 4, "#1F5FA8", "#DDE9F7", "CC"),
     ("Em curso", 5, "#5B6B73", "#EEF2F4", "…"),
-    ("Parâmetro pendente", 6, "#8A969D", "#E9EDEF", "PP"),
+    ("Parâmetro pendente", 6, "#7A6FA8", "#E9EDEF", "PP"),
     ("Sem dado", 7, "#8A969D", "#F4F6F7", "SD"),
-    ("Não se aplica", 8, "#B4BEC3", "#FFFFFF", ""),
+    ("Não se aplica", 8, "#C9D1D5", "#FFFFFF", ""),
     ("Outro", 9, "#B4BEC3", "#FFFFFF", "?"),
 ]
 
@@ -150,6 +150,11 @@ MEDIDAS = "".join([
     medida("Regras avaliadas", "CALCULATE(DISTINCTCOUNT(Serie[regra_id]), Serie[conta_icg] = 1)", "#,0", "2. Contagens"),
     medida("Regras com não atendimento",
            'CALCULATE(DISTINCTCOUNT(Serie[regra_id]), Serie[status] = "Não atende", Serie[conta_icg] = 1)', "#,0", "2. Contagens"),
+    # cartões: zero no lugar de "(Em branco)" quando não há dias no recorte
+    medida("Cartão dias Não atende", "COALESCE([Dias Não atende], 0)", "#,0", "4. Cartões"),
+    medida("Cartão dias Tolerância", "COALESCE([Dias Tolerância], 0)", "#,0", "4. Cartões"),
+    medida("Cartão dias em Controle de Cheias", "COALESCE([Dias em Controle de Cheias], 0)", "#,0", "4. Cartões"),
+    medida("Cartão regras com Não atende", "COALESCE([Regras com não atendimento], 0)", "#,0", "4. Cartões"),
     medida("Pior status (ordem)", "MIN(Serie[ordem_status])", "0", "3. Mapa",
            "1 = Não atende, 2 = Tolerância, 3 = Atende, 4 = Controle de Cheias, 5 = Em curso, 6 = Parâmetro pendente, 7 = Sem dado, 8 = Não se aplica"),
     medida("Pior status", "VAR o = [Pior status (ordem)]\nRETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[status], 'Status'[ordem], o))",
@@ -330,10 +335,12 @@ def med(tabela: str, nome: str) -> dict:
     return {"Measure": {"Expression": {"SourceRef": {"Entity": tabela}}, "Property": nome}}
 
 
-def proj(campo: dict, ativo: bool | None = None, nome: str | None = None) -> dict:
+def proj(campo: dict, ativo: bool | None = None, nome: str | None = None, exibir: str | None = None) -> dict:
     k = "Column" if "Column" in campo else "Measure"
     ref = f"{campo[k]['Expression']['SourceRef']['Entity']}.{campo[k]['Property']}"
     p = {"field": campo, "queryRef": ref, "nativeQueryRef": nome or campo[k]["Property"]}
+    if exibir:  # cabeçalho legível no lugar do nome técnico da coluna
+        p["displayName"] = exibir
     if ativo is not None:
         p["active"] = ativo
     return p
@@ -347,6 +354,7 @@ class Pagina:
     def __init__(self, nome: str, exibicao: str, altura: int = 720):
         # altura > 720: a página cresce para baixo (exibição "ajustar à largura") e os visuais ficam sem rolagem
         self.nome, self.exibicao, self.altura, self.visuais, self.z = nome, exibicao, altura, [], 0
+        self.filtros: list[dict] = []
 
     def add(self, tipo: str, x, y, w, h, query=None, objects=None, container=None, filtros=None, sort=None, chave=""):
         self.z += 1000
@@ -408,7 +416,7 @@ def filtro_in(tabela: str, coluna: str, valores: list, nome: str) -> dict:
 
 def cores_status(tabela="Status", coluna="status") -> list:
     out = []
-    for s, _, cor, _, _ in STATUS[:5]:
+    for s, _, cor, _, _ in STATUS[:8]:  # cor fixa para cada status (sem herdar a paleta do tema)
         out.append({"properties": {"fill": {"solid": {"color": lit(cor)}}},
                     "selector": {"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": col(tabela, coluna),
                                                                       "Right": {"Literal": {"Value": f"'{s}'"}}}}}]}})
@@ -435,17 +443,28 @@ def filtros_padrao(p: Pagina, inicio=None):
     segmentador(p, 1024, Y_FILTROS, 240, 70, "Status", "status", "Status", chave="status")
 
 
-def tabela(p: Pagina, x, y, w, h, campos: list[tuple[dict, float]], rotulo: str, chave: str, sort=None, filtros=None):
+def filtro_desde(tabela_: str, coluna: str, inicio: str, nome: str) -> dict:
+    """Filtro de página "a partir de": o segmentador de intervalo da página passa a mostrar essa data como início."""
+    return {"name": nome, "field": col(tabela_, coluna), "type": "Advanced",
+            "filter": {"Version": 2, "From": [{"Name": "c", "Entity": tabela_, "Type": 0}],
+                       "Where": [{"Condition": {"Comparison": {
+                           "ComparisonKind": 2,
+                           "Left": {"Column": {"Expression": {"SourceRef": {"Source": "c"}}, "Property": coluna}},
+                           "Right": {"Literal": {"Value": f"datetime'{inicio}T00:00:00'"}}}}}]},
+            "howCreated": "User"}
+
+
+def tabela(p: Pagina, x, y, w, h, campos: list[tuple[dict, float, str]], rotulo: str, chave: str, sort=None, filtros=None):
     """Tabela com largura fixa por coluna e quebra de linha: o texto aparece inteiro, sem rolagem lateral."""
     larguras = []
-    for c, larg in campos:
+    for c, larg, _ in campos:
         k = "Column" if "Column" in c else "Measure"
         larguras.append({"properties": {"value": lit(float(larg))},
                          "selector": {"metadata": f"{c[k]['Expression']['SourceRef']['Entity']}.{c[k]['Property']}"}})
-    soma = sum(larg for _, larg in campos)
+    soma = sum(larg for _, larg, _ in campos)
     if soma > w - 24:
         sys.exit(f"[erro] colunas da tabela {chave} somam {soma} px, mais do que a largura {w} do visual")
-    p.add("tableEx", x, y, w, h, query={"Values": {"projections": [proj(c) for c, _ in campos]}},
+    p.add("tableEx", x, y, w, h, query={"Values": {"projections": [proj(c, exibir=n) for c, _, n in campos]}},
           objects={"columnWidth": larguras,
                    "values": [{"properties": {"wordWrap": lit(True)}}],
                    "columnHeaders": [{"properties": {"wordWrap": lit(True)}}]},
@@ -456,8 +475,9 @@ def pagina_sintese() -> Pagina:
     p = Pagina("sintese", "Síntese", altura=900)
     cabecalho(p, "síntese do período")
     filtros_padrao(p)
-    cards = [("ICG", "ICG"), ("Avaliações", "Avaliações (dias-regra)"), ("Dias Não atende", "Dias em Não atende"),
-             ("Regras com não atendimento", "Regras com Não atende"), ("Dias em Controle de Cheias", "Dias em Controle de Cheias")]
+    cards = [("ICG", "ICG"), ("Avaliações", "Avaliações (dias-regra)"), ("Cartão dias Não atende", "Dias em Não atende"),
+             ("Cartão regras com Não atende", "Regras com Não atende"),
+             ("Cartão dias em Controle de Cheias", "Dias em Controle de Cheias")]
     w = (1248 - 4 * 12) / 5
     for i, (m, r) in enumerate(cards):
         cartao(p, 16 + i * (w + 12), Y_CONTEUDO, w, 84, "Serie", m, r, f"card{i}")
@@ -487,13 +507,14 @@ def pagina_sintese() -> Pagina:
 
 
 # mapa: 71 regras em 11 sistemas, com linhas de 24-26 px; a página cresce para o visual mostrar tudo sem rolagem
-ALTURA_MAPA = 2210
+ALTURA_MAPA = 2010
 
 
 def pagina_mapa() -> Pagina:
     p = Pagina("mapa", "Mapa de conformidade", altura=Y_CONTEUDO + ALTURA_MAPA + 16)
     cabecalho(p, "pior status do mês por regra (✗ Não atende · ! Tolerância · ✓ Atende · CC Controle de Cheias)")
-    filtros_padrao(p, inicio="2025-01-01")
+    filtros_padrao(p)
+    p.filtros.append(filtro_desde("Calendario", "Data", "2025-01-01", vid("f", "mapa_desde")))
     p.add(GUID_MAPA, 16, Y_CONTEUDO, 1248, ALTURA_MAPA,
           query={"sistema": {"projections": [proj(col("Regras", "sistema"))]},
                  "regra": {"projections": [proj(col("Regras", "rotulo"))]},
@@ -509,9 +530,10 @@ def pagina_ocorrencias() -> Pagina:
     p = Pagina("ocorrencias", "Ocorrências", altura=1000)
     cabecalho(p, "dias em Não atende (regras de acompanhamento fora)")
     filtros_padrao(p)
-    campos = [(col("Serie", "data"), 76), (col("Regras", "sistema"), 104), (col("Regras", "rotulo"), 318),
-              (col("Regras", "dispositivo"), 96), (col("Serie", "valor"), 58), (col("Serie", "limite"), 58),
-              (col("Serie", "folga"), 58), (col("Regras", "unidade"), 52), (col("Serie", "faixa"), 44), (col("Serie", "obs"), 350)]
+    campos = [(col("Serie", "data"), 90, "Data"), (col("Regras", "sistema"), 104, "Sistema"), (col("Regras", "rotulo"), 300, "Regra"),
+              (col("Regras", "dispositivo"), 96, "Dispositivo"), (col("Serie", "valor"), 58, "Valor"),
+              (col("Serie", "limite"), 58, "Limite"), (col("Serie", "folga"), 58, "Folga"), (col("Regras", "unidade"), 66, "Unidade"),
+              (col("Serie", "faixa"), 44, "Faixa"), (col("Serie", "obs"), 346, "Observação")]
     tabela(p, 16, Y_CONTEUDO, 1248, 1000 - Y_CONTEUDO - 16, campos, "Ocorrências de não atendimento", "tabela",
            sort=[{"field": col("Serie", "data"), "direction": "Descending"}],
            filtros=[filtro_in("Serie", "status", ["Não atende"], vid("f", "oc_status")),
@@ -524,21 +546,23 @@ def pagina_regra() -> Pagina:
     cabecalho(p, "série diária, limite e eventos de uma regra")
     segmentador(p, 16, Y_FILTROS, 400, 70, "Calendario", "Data", "Período", "Between", "periodo")
     segmentador(p, 432, Y_FILTROS, 832, 70, "Regras", "rotulo", "Regra (escolha uma)", chave="regra", unico=True)
-    for i, (m, r) in enumerate([("ICG", "ICG da regra"), ("Dias Não atende", "Dias em Não atende"),
-                                ("Dias Tolerância", "Dias em Tolerância"), ("Dias em Controle de Cheias", "Dias em Controle de Cheias")]):
+    for i, (m, r) in enumerate([("ICG", "ICG da regra"), ("Cartão dias Não atende", "Dias em Não atende"),
+                                ("Cartão dias Tolerância", "Dias em Tolerância"),
+                                ("Cartão dias em Controle de Cheias", "Dias em Controle de Cheias")]):
         cartao(p, 16 + i * 318, Y_CONTEUDO, 306, 80, "Serie", m, r, f"card{i}")
     p.add("lineChart", 16, 250, 1248, 300,
           query={"Category": {"projections": [proj(col("Calendario", "Data"), True)]},
                  "Y": {"projections": [proj(med("Serie", "Valor médio")), proj(med("Serie", "Limite médio"))]}},
           sort=[{"field": col("Calendario", "Data"), "direction": "Ascending"}],
           container=titulo("Valor apurado e limite"), chave="serie")
-    tabela(p, 16, 562, 1248, 130, [(col("Eventos", "inicio"), 90), (col("Eventos", "fim"), 90), (col("Eventos", "tipo"), 170),
-                                   (col("Eventos", "estado"), 200), (col("Eventos", "obs"), 660)],
+    tabela(p, 16, 562, 1248, 130, [(col("Eventos", "inicio"), 90, "Início"), (col("Eventos", "fim"), 90, "Fim"),
+                                   (col("Eventos", "tipo"), 170, "Tipo"), (col("Eventos", "estado"), 200, "Estado"),
+                                   (col("Eventos", "obs"), 660, "Observação")],
            "Eventos cadastrados (controle de cheias, situações declaradas)", "eventos")
-    tabela(p, 16, 704, 1248, 110, [(col("Regras", "norma"), 200), (col("Regras", "dispositivo"), 170),
-                                   (col("Regras", "descricao"), 420), (col("Regras", "frequencia"), 90),
-                                   (col("Regras", "unidade"), 70), (col("Regras", "ultimo_status"), 140),
-                                   (col("Regras", "ultimo_data"), 110)], "Ficha da regra", "ficha")
+    tabela(p, 16, 704, 1248, 110, [(col("Regras", "norma"), 200, "Norma"), (col("Regras", "dispositivo"), 170, "Dispositivo"),
+                                   (col("Regras", "descricao"), 420, "Descrição"), (col("Regras", "frequencia"), 90, "Frequência"),
+                                   (col("Regras", "unidade"), 70, "Unidade"), (col("Regras", "ultimo_status"), 140, "Último status"),
+                                   (col("Regras", "ultimo_data"), 110, "Última data")], "Ficha da regra", "ficha")
     return p
 
 
@@ -591,7 +615,8 @@ def gerar_relatorio(base: Path) -> None:
     for p in paginas:
         escrever(d / "pages" / p.nome / "page.json", {
             "$schema": f"{SCHEMA}/item/report/definition/page/2.1.0/schema.json", "name": p.nome, "displayName": p.exibicao,
-            "displayOption": "FitToWidth", "height": p.altura, "width": 1280})
+            "displayOption": "FitToWidth", "height": p.altura, "width": 1280,
+            **({"filterConfig": {"filters": p.filtros}} if p.filtros else {})})
         for v in p.visuais:
             escrever(d / "pages" / p.nome / "visuals" / v["name"] / "visual.json", v)
 

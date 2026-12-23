@@ -23,11 +23,11 @@
                       "Entity": "Serie"
                     }
                   },
-                  "Property": "Dias em Controle de Cheias"
+                  "Property": "Cartão dias em Controle de Cheias"
                 }
               },
-              "queryRef": "Serie.Dias em Controle de Cheias",
-              "nativeQueryRef": "Dias em Controle de Cheias"
+              "queryRef": "Serie.Cartão dias em Controle de Cheias",
+              "nativeQueryRef": "Cartão dias em Controle de Cheias"
             }
           ]
         }

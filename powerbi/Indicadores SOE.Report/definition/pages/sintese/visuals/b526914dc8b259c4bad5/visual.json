@@ -23,11 +23,11 @@
                       "Entity": "Serie"
                     }
                   },
-                  "Property": "Dias Não atende"
+                  "Property": "Cartão dias Não atende"
                 }
               },
-              "queryRef": "Serie.Dias Não atende",
-              "nativeQueryRef": "Dias Não atende"
+              "queryRef": "Serie.Cartão dias Não atende",
+              "nativeQueryRef": "Cartão dias Não atende"
             }
           ]
         }

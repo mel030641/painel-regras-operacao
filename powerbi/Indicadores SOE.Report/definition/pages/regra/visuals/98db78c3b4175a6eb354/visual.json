@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Regras.norma",
-              "nativeQueryRef": "norma"
+              "nativeQueryRef": "norma",
+              "displayName": "Norma"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Regras.dispositivo",
-              "nativeQueryRef": "dispositivo"
+              "nativeQueryRef": "dispositivo",
+              "displayName": "Dispositivo"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "Regras.descricao",
-              "nativeQueryRef": "descricao"
+              "nativeQueryRef": "descricao",
+              "displayName": "Descrição"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "Regras.frequencia",
-              "nativeQueryRef": "frequencia"
+              "nativeQueryRef": "frequencia",
+              "displayName": "Frequência"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "Regras.unidade",
-              "nativeQueryRef": "unidade"
+              "nativeQueryRef": "unidade",
+              "displayName": "Unidade"
             },
             {
               "field": {
@@ -97,7 +102,8 @@
                 }
               },
               "queryRef": "Regras.ultimo_status",
-              "nativeQueryRef": "ultimo_status"
+              "nativeQueryRef": "ultimo_status",
+              "displayName": "Último status"
             },
             {
               "field": {
@@ -111,7 +117,8 @@
                 }
               },
               "queryRef": "Regras.ultimo_data",
-              "nativeQueryRef": "ultimo_data"
+              "nativeQueryRef": "ultimo_data",
+              "displayName": "Última data"
             }
           ]
         }

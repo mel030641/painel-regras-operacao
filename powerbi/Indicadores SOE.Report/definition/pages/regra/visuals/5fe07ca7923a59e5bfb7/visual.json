@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Eventos.inicio",
-              "nativeQueryRef": "inicio"
+              "nativeQueryRef": "inicio",
+              "displayName": "Início"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Eventos.fim",
-              "nativeQueryRef": "fim"
+              "nativeQueryRef": "fim",
+              "displayName": "Fim"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "Eventos.tipo",
-              "nativeQueryRef": "tipo"
+              "nativeQueryRef": "tipo",
+              "displayName": "Tipo"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "Eventos.estado",
-              "nativeQueryRef": "estado"
+              "nativeQueryRef": "estado",
+              "displayName": "Estado"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "Eventos.obs",
-              "nativeQueryRef": "obs"
+              "nativeQueryRef": "obs",
+              "displayName": "Observação"
             }
           ]
         }

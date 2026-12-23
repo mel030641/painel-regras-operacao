@@ -23,11 +23,11 @@
                       "Entity": "Serie"
                     }
                   },
-                  "Property": "Regras com não atendimento"
+                  "Property": "Cartão regras com Não atende"
                 }
               },
-              "queryRef": "Serie.Regras com não atendimento",
-              "nativeQueryRef": "Regras com não atendimento"
+              "queryRef": "Serie.Cartão regras com Não atende",
+              "nativeQueryRef": "Cartão regras com Não atende"
             }
           ]
         }
