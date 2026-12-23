@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "1fe5ec9265a55fa78bb0",
+  "name": "4803cee6f8115e6e8baf",
   "position": {
     "x": 16,
     "y": 154,
@@ -10,7 +10,7 @@
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "mapaConformidadeSOE14B5FC589411478FB33947FF4A37363C",
+    "visualType": "mapaSOE01",
     "query": {
       "queryState": {
         "sistema": {

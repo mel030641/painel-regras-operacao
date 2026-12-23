@@ -44,12 +44,12 @@
       ]
     },
     {
-      "name": "mapaConformidadeSOE14B5FC589411478FB33947FF4A37363C",
+      "name": "mapaSOE01",
       "type": "CustomVisual",
       "items": [
         {
-          "name": "mapaConformidadeSOE14B5FC589411478FB33947FF4A37363C.pbiviz.json",
-          "path": "mapaConformidadeSOE14B5FC589411478FB33947FF4A37363C.pbiviz.json",
+          "name": "mapaSOE01.pbiviz.json",
+          "path": "mapaSOE01.pbiviz.json",
           "type": "CustomVisualMetadata"
         }
       ]

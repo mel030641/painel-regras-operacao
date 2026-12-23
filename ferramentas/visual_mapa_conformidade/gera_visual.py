@@ -3,7 +3,8 @@
 Método da skill powerbi-ana (references/visual-proprio.md): o projeto do kit fica em %USERPROFILE%\\pbiviz\\mapaConformidadeSOE
 (criado com `npx --no-install pbiviz new mapaConformidadeSOE`); a fonte e o pacote ficam nesta pasta.
 A cada rodada: copia fonte\\ para o projeto, soma 1 ao terceiro número da versão, roda `pbiviz package` e copia o
-pacote para dist\\. O guid do visual fica fixo.
+pacote para dist\\. O guid do visual fica fixo em "mapaSOE01" (curto, para o caminho dentro do .pbip
+não passar de 260 caracteres no OneDrive).
 
     python -X utf8 gera_visual.py
 """
@@ -29,6 +30,7 @@ pj = json.loads((V / "pbiviz.json").read_text(encoding="utf-8"))
 n = [int(x) for x in pj["visual"]["version"].split(".")]
 n[2] += 1
 pj["visual"].update({
+    "guid": "mapaSOE01",
     "displayName": "Mapa de conformidade SOE",
     "description": "Matriz de calor regra x mês com a cor do pior status do mês (Indicadores SOE/CORSH).",
     "version": ".".join(map(str, n)),

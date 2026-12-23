@@ -27,7 +27,7 @@ VISUAL_SCHEMA = f"{SCHEMA}/item/report/definition/visualContainer/2.8.0/schema.j
 VERSAO_TEMA = {"visual": "1.8.97", "report": "2.0.97", "page": "1.3.97"}
 RECURSOS = Path(__file__).resolve().parent / "pbip_recursos"
 # Visual próprio do mapa (fonte em ferramentas/visual_mapa_conformidade; pacote gerado pelo kit pbiviz no notebook)
-GUID_MAPA = "mapaConformidadeSOE14B5FC589411478FB33947FF4A37363C"
+GUID_MAPA = "mapaSOE01"  # curto: o caminho no OneDrive passa de 260 caracteres com o guid longo
 
 # Status do painel (mesmas cores do painel web, tema claro)
 STATUS = [  # status, ordem, cor, cor de fundo, sigla

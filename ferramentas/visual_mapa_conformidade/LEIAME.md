@@ -9,7 +9,9 @@ nenhum relatório.
 - `fonte\visual.ts`, `fonte\visual.less`, `fonte\capabilities.json`: o código do visual.
 - `gera_visual.py`: copia a fonte para o projeto do kit (`%USERPROFILE%\pbiviz\mapaConformidadeSOE`), soma 1 à versão,
   empacota e copia o pacote para `dist\`.
-- `dist\mapaConformidadeSOE14B5FC589411478FB33947FF4A37363C.1.0.4.0.pbiviz`: o pacote atual.
+- `dist\mapaSOE01.1.0.5.0.pbiviz`: o pacote atual. O guid passou a ser `mapaSOE01` em 23/12/2026: com o guid
+  antigo (`mapaConformidadeSOE14B5FC589411478FB33947FF4A37363C`, pacote 1.0.4.0 ainda em `dist\`), o caminho do
+  visual dentro do .pbip no OneDrive chegava a 318 caracteres e o Power BI Desktop não abria o projeto.
 - `teste_sintetico.py` e `teste_sintetico.png`: teste do desenho fora do Power BI, com linhas fictícias.
 
 ## Campos
