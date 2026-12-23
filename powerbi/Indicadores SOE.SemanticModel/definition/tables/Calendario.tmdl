@@ -1,0 +1,85 @@
+table Calendario
+	lineageTag: 0a5dad9c-8be9-5f00-bc9f-13c5e4f1ae99
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isNameInferred
+		formatString: dd/mm/yyyy
+		isKey
+		lineageTag: f6de225e-c4c9-54e2-913c-97252702d10c
+		summarizeBy: none
+		sourceColumn: [Data]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		isNameInferred
+		formatString: 0
+		lineageTag: 78d99fa6-e1d4-5ae1-9f53-bf51210c72e6
+		summarizeBy: none
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês nº'
+		dataType: int64
+		isNameInferred
+		formatString: 0
+		isHidden
+		lineageTag: a62c98d5-8084-564c-a777-5838facecc5a
+		summarizeBy: none
+		sourceColumn: [Mês nº]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês'
+		dataType: string
+		isNameInferred
+		lineageTag: 39e53447-b99f-5dca-af54-83b2eb0387f2
+		summarizeBy: none
+		sourceColumn: [Mês]
+		sortByColumn: 'Ano-mês'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano-mês'
+		dataType: int64
+		isNameInferred
+		formatString: 0
+		isHidden
+		lineageTag: d0e380e8-d69d-5f8d-a2b4-0598333264fa
+		summarizeBy: none
+		sourceColumn: [Ano-mês]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início do mês'
+		dataType: dateTime
+		isNameInferred
+		formatString: mm/yyyy
+		lineageTag: 6bb43c32-6292-5afc-b5ce-e6a70438496f
+		summarizeBy: none
+		sourceColumn: [Início do mês]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				VAR i = MIN(Serie[data])
+				VAR f = MAX(Serie[data])
+				RETURN
+				    ADDCOLUMNS(
+				        SELECTCOLUMNS(CALENDAR(i, f), "Data", [Date]),
+				        "Ano", YEAR([Data]),
+				        "Mês nº", MONTH([Data]),
+				        "Mês", FORMAT([Data], "mmm/yyyy"),
+				        "Ano-mês", YEAR([Data]) * 100 + MONTH([Data]),
+				        "Início do mês", DATE(YEAR([Data]), MONTH([Data]), 1)
+				    )

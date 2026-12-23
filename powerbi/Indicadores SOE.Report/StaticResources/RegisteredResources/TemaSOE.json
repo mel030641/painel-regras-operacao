@@ -1,0 +1,31 @@
+{
+  "name": "Tema SOE",
+  "dataColors": [
+    "#1F6F8B",
+    "#C62F2F",
+    "#B97800",
+    "#0C8A2E",
+    "#1F5FA8",
+    "#5B6B73",
+    "#8A969D",
+    "#4FB8C9"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2A30",
+  "tableAccent": "#1F6F8B",
+  "good": "#0C8A2E",
+  "neutral": "#B97800",
+  "bad": "#C62F2F",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#1F2A30"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#3A474E"
+    }
+  }
+}

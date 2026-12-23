@@ -1,0 +1,52 @@
+# Painel Power BI – Indicadores SOE (1ª versão)
+
+Projeto Power BI no formato PBIP (modelo semântico em TMDL e relatório em PBIR), gerado por `ferramentas/gerar_pbip.py`.
+Os dados vêm das tabelas CSV que `src/exportar_powerbi.py` publica no GitHub Pages a cada atualização do painel
+(`https://mel030641.github.io/painel-regras-operacao/powerbi/`). O cálculo dos status é o mesmo do painel web: o Power BI só lê o resultado.
+
+## Como abrir
+
+1. Power BI Desktop atualizado (o formato PBIR é o padrão nas versões recentes; se o Desktop pedir, habilite em
+   Arquivo > Opções > Recursos de visualização: "Formato de projeto do Power BI (.pbip)", "Armazenar modelo semântico no formato TMDL" e "Armazenar relatórios no formato PBIR").
+2. Arquivo > Abrir > `Indicadores SOE.pbip`.
+3. Página Inicial > Atualizar. A fonte é Web, acesso anônimo (o site é público).
+4. Para publicar no serviço: Página Inicial > Publicar. A atualização agendada não precisa de gateway (fonte Web pública).
+
+O parâmetro `UrlDados` (Transformar dados > Gerenciar parâmetros) aponta para a pasta dos CSV.
+
+## Tabelas
+
+| Tabela | Origem | Conteúdo |
+|---|---|---|
+| Regras | regras.csv | uma linha por regra: sistema, ponto, norma, dispositivo, rótulo, frequência, unidade, último status |
+| Serie | serie.csv | uma linha por regra e dia: status, valor, limite, folga, faixa, observação; contém as medidas |
+| Status | calculada (DAX) | ordem, cor e sigla de cada status (mesmas cores do painel web) |
+| Calendario | calculada (DAX) | datas do período da série, mês e ano |
+| Eventos | eventos.csv | situações de controle de cheias e demais eventos cadastrados, por regra |
+| Faixas | faixas.csv | faixa operativa vigente por reservatório no último dia calculado |
+| Metadados | metadados.csv | data do cálculo e último dado do ONS |
+
+## Medidas principais
+
+| Medida | Definição |
+|---|---|
+| ICG | (Atende + Tolerância) ÷ (Atende + Tolerância + Não atende), somado sobre dias-regra, sem peso. Controle de Cheias, Em curso, Sem dado, Não se aplica, Parâmetro pendente e regras informativas ficam fora (mesmo critério do painel web). |
+| Avaliações | dias-regra que entram no ICG |
+| Dias Não atende / Tolerância / Atende | contagens por status, só dias que entram no ICG |
+| Dias em Controle de Cheias | dias-regra cobertos por situação declarada pelo ONS |
+| Regras com não atendimento | regras distintas com ao menos um dia em Não atende no contexto |
+| Pior status, Sigla do status, Cor do status | usados no mapa multitemporal (pior status do mês) |
+
+## Páginas
+
+1. **Síntese**: filtros de período, sistema, norma e status; cartões de ICG e contagens; ICG mensal; Não atende por sistema; avaliações por ano e status.
+2. **Mapa de conformidade**: matriz regra × mês com o pior status do mês (cor de fundo pela medida `Cor de fundo do status`).
+3. **Ocorrências**: lista dos dias em Não atende (regras informativas fora), com valor, limite, folga e observação.
+4. **Detalhe da regra**: série diária do valor apurado e do limite, eventos cadastrados e ficha da regra.
+
+## Manutenção
+
+- Não edite à mão os arquivos gerados: altere `ferramentas/gerar_pbip.py` e rode `python ferramentas/gerar_pbip.py`.
+  Ajustes de layout feitos no Desktop são sobrescritos na próxima geração, a menos que sejam levados para o script.
+- Visuais personalizados (.pbiviz) entram no relatório pelo Desktop (Visualizações > Obter mais visuais > Importar de um arquivo)
+  e ficam em `Indicadores SOE.Report/CustomVisuals/`.

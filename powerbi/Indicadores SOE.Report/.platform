@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Indicadores SOE"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2e63c1ee-8998-5f1f-8e5d-1a19c84eedea"
+  }
+}
