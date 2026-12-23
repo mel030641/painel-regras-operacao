@@ -10,7 +10,7 @@ Os dados vêm das tabelas CSV que `src/exportar_powerbi.py` publica no GitHub Pa
    Arquivo > Opções > Recursos de visualização: "Formato de projeto do Power BI (.pbip)", "Armazenar modelo semântico no formato TMDL" e "Armazenar relatórios no formato PBIR").
 2. Arquivo > Abrir > `Indicadores SOE.pbip`.
 3. Página Inicial > Atualizar. A fonte é Web, acesso anônimo (o site é público).
-4. Para publicar no serviço: Página Inicial > Publicar. A atualização agendada não precisa de gateway (fonte Web pública).
+4. **Não publicar no serviço por enquanto.** Esta versão é de teste local no Desktop. Quando for publicar, combinar antes com a CORSH o workspace e o nome. Não usar o nome `teste_monitoramento_rios`, que é o modelo do painel em produção no workspace SOE_CORSH. A fonte é Web pública, então a atualização agendada não precisaria de gateway.
 
 O parâmetro `UrlDados` (Transformar dados > Gerenciar parâmetros) aponta para a pasta dos CSV.
 
