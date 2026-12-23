@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "98db78c3b4175a6eb354",
+  "position": {
+    "x": 648,
+    "y": 538,
+    "z": 11000,
+    "height": 168,
+    "width": 616,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "norma"
+                }
+              },
+              "queryRef": "Regras.norma",
+              "nativeQueryRef": "norma"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "dispositivo"
+                }
+              },
+              "queryRef": "Regras.dispositivo",
+              "nativeQueryRef": "dispositivo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "descricao"
+                }
+              },
+              "queryRef": "Regras.descricao",
+              "nativeQueryRef": "descricao"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "frequencia"
+                }
+              },
+              "queryRef": "Regras.frequencia",
+              "nativeQueryRef": "frequencia"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "unidade"
+                }
+              },
+              "queryRef": "Regras.unidade",
+              "nativeQueryRef": "unidade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "ultimo_status"
+                }
+              },
+              "queryRef": "Regras.ultimo_status",
+              "nativeQueryRef": "ultimo_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "ultimo_data"
+                }
+              },
+              "queryRef": "Regras.ultimo_data",
+              "nativeQueryRef": "ultimo_data"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ficha da regra'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

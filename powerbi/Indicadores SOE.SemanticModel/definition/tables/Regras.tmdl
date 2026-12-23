@@ -1,0 +1,232 @@
+table Regras
+	lineageTag: b212f74c-d0ef-5dc6-bdf5-1062cebfa3f6
+
+	measure 'Nº de regras' = COUNTROWS(Regras)
+		formatString: #,0
+		displayFolder: 2. Contagens
+		lineageTag: ef7580d4-f343-501e-b785-f49a9942c12e
+
+
+	/// Identificador da regra (src/regras.py)
+	column regra_id
+		dataType: string
+		lineageTag: 91028dda-95d4-5b47-b5d1-814ac83c8096
+		summarizeBy: none
+		sourceColumn: regra_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sistema
+		dataType: string
+		lineageTag: 9c1b8b81-d9b6-5163-b585-9b5b94740bc3
+		summarizeBy: none
+		sourceColumn: sistema
+
+		annotation SummarizationSetBy = Automatic
+
+	column ponto
+		dataType: string
+		lineageTag: 7021888a-508c-5505-862a-d997af13100c
+		summarizeBy: none
+		sourceColumn: ponto
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo
+		dataType: string
+		lineageTag: 4336044f-21b7-5df5-822d-02ff6b0c9592
+		summarizeBy: none
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column norma
+		dataType: string
+		lineageTag: 73776f25-76d9-530c-a7f1-e61901d74445
+		summarizeBy: none
+		sourceColumn: norma
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispositivo
+		dataType: string
+		lineageTag: 3af7b84c-b1aa-5cbe-92d6-ef2bae93568d
+		summarizeBy: none
+		sourceColumn: dispositivo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rótulo legível da regra
+	column rotulo
+		dataType: string
+		lineageTag: ab1d0d77-b187-50c2-82ef-15062cf8917b
+		summarizeBy: none
+		sourceColumn: rotulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column descricao
+		dataType: string
+		lineageTag: 4d3ee6a2-796b-58e6-8fdf-b1bd54cdb039
+		summarizeBy: none
+		sourceColumn: descricao
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequencia
+		dataType: string
+		lineageTag: 91c92733-2fd6-590c-8bdd-b24f6253dd17
+		summarizeBy: none
+		sourceColumn: frequencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: cf799870-1583-5021-b753-675cc97d44dd
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidade
+		dataType: string
+		lineageTag: 42acc1d3-2769-5404-8060-1edf8cacecd0
+		summarizeBy: none
+		sourceColumn: unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column parametro
+		dataType: string
+		lineageTag: d647aac2-89fc-5248-b45b-0ec22a3945bf
+		summarizeBy: none
+		sourceColumn: parametro
+
+		annotation SummarizationSetBy = Automatic
+
+	column tolerancia
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1fb07053-4e4b-5a36-ad00-413e2678408a
+		summarizeBy: none
+		sourceColumn: tolerancia
+
+		annotation SummarizationSetBy = Automatic
+
+	column tolerancia_pp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0837e9a7-3869-5cdc-a4d0-05062707262f
+		summarizeBy: none
+		sourceColumn: tolerancia_pp
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 = regra de acompanhamento, fora do ICG
+	column informativa
+		dataType: int64
+		formatString: 0
+		lineageTag: 999ac00c-c511-5137-b461-36a26c0b1508
+		summarizeBy: none
+		sourceColumn: informativa
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 = depende de ato complementar
+	column complementar
+		dataType: int64
+		formatString: 0
+		lineageTag: f1746edb-96dc-51a0-a3de-095df6fa8ec2
+		summarizeBy: none
+		sourceColumn: complementar
+
+		annotation SummarizationSetBy = Automatic
+
+	column vigencia_inicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 05ababc8-65e5-5396-9491-ff570179398f
+		summarizeBy: none
+		sourceColumn: vigencia_inicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column vigencia_fim
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 65474a84-ab38-540b-b8c8-6dd701fb5f43
+		summarizeBy: none
+		sourceColumn: vigencia_fim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ultimo_data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 2d86994b-04bb-578c-9bb5-0bf20f50ff78
+		summarizeBy: none
+		sourceColumn: ultimo_data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ultimo_status
+		dataType: string
+		lineageTag: f70a0a8e-d551-5e07-a406-964b6b6fd820
+		summarizeBy: none
+		sourceColumn: ultimo_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultimo_valor
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5aed4570-0c99-59f7-b158-2343e04100bd
+		summarizeBy: none
+		sourceColumn: ultimo_valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultimo_limite
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3955f3e7-46f7-589f-9e17-f6707894c5af
+		summarizeBy: none
+		sourceColumn: ultimo_limite
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultimo_folga
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 553cd479-a4a5-501e-a39f-d7ebe536ce70
+		summarizeBy: none
+		sourceColumn: ultimo_folga
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultimo_obs
+		dataType: string
+		lineageTag: c64869dd-c62c-55a6-ac91-993c6faba769
+		summarizeBy: none
+		sourceColumn: ultimo_obs
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Regras = m
+		mode: import
+		source =
+				let
+					Fonte = Csv.Document(Web.Contents(UrlDados, [RelativePath = "regras.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+					Tipos = Table.TransformColumnTypes(Cabecalho, {{"regra_id", type text}, {"sistema", type text}, {"ponto", type text}, {"grupo", type text}, {"norma", type text}, {"dispositivo", type text}, {"rotulo", type text}, {"descricao", type text}, {"frequencia", type text}, {"tipo", type text}, {"unidade", type text}, {"parametro", type text}, {"tolerancia", type number}, {"tolerancia_pp", type number}, {"informativa", Int64.Type}, {"complementar", Int64.Type}, {"vigencia_inicio", type date}, {"vigencia_fim", type date}, {"ultimo_data", type date}, {"ultimo_status", type text}, {"ultimo_valor", type number}, {"ultimo_limite", type number}, {"ultimo_folga", type number}, {"ultimo_obs", type text}}, "en-US")
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

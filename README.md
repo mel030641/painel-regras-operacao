@@ -42,6 +42,8 @@ src/boletins_ana.py        coleta diária das faixas nos boletins oficiais da AN
 src/boletins_parsers.py    leitura do texto dos boletins (pdftotext)
 src/faixas_powerbi.py      lê as faixas dos painéis Power BI e grava config/faixas.json (histórico); CSV de conferência opcional (--csv)
 src/publicar.py            monta o site (_site/index.html + painel.json)
+src/exportar_powerbi.py     tabelas CSV do painel Power BI (_site/powerbi/*.csv)
+powerbi/                   projeto Power BI (Indicadores SOE.pbip), gerado por ferramentas/gerar_pbip.py; ver powerbi/LEIAME.md
 web/painel.html            interface do painel
 config/faixas.json         faixas publicadas (boletim ANA ou Power BI), por reservatório e período
 config/atos_complementares.json cadastro único dos atos complementares (outorgas, comunicados, ofícios, valores mensais, situações declaradas)
@@ -65,6 +67,7 @@ Ficam fora de `src/` porque não fazem parte da atualização diária. Foram usa
 | `ferramentas/faixas_boletins.py` | Importou para `config/faixas.json` o histórico de faixas dos boletins diários desde out/2017. |
 | `data/historico/santa_ines_planilha_out2026.csv` | Planilha manual de Santa Inês usada na carga inicial, antes da coleta pela API Sabesp. |
 | `data/historico/santa_ines.csv` | Série manual de Santa Inês (out/2026) que o cálculo lia antes da coleta pela API Sabesp; nenhuma regra a usa mais. |
+| `ferramentas/gerar_pbip.py` | Gera o projeto Power BI em `powerbi/` (modelo TMDL e relatório PBIR). Rodar de novo quando mudar o modelo, as medidas ou o layout. |
 
 ## Executar localmente
 

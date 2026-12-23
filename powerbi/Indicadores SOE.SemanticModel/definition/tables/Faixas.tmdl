@@ -1,0 +1,72 @@
+table Faixas
+	lineageTag: 9ccf850c-525b-59d4-b273-99ec330d9656
+
+	column reservatorio
+		dataType: string
+		lineageTag: 365ece66-6585-505d-a233-166230b2166a
+		summarizeBy: none
+		sourceColumn: reservatorio
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo
+		dataType: string
+		lineageTag: cd73420d-c489-547f-9fcd-c1eb2960c42b
+		summarizeBy: none
+		sourceColumn: periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa
+		dataType: string
+		lineageTag: afca70a7-74f3-56df-b89f-2c810d63d496
+		summarizeBy: none
+		sourceColumn: faixa
+
+		annotation SummarizationSetBy = Automatic
+
+	column indice_faixa
+		dataType: int64
+		formatString: 0
+		lineageTag: 22ab1285-d027-52e9-9fae-89c96e9d7464
+		summarizeBy: none
+		sourceColumn: indice_faixa
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem
+		dataType: string
+		lineageTag: cb03927a-7dd4-5640-a6c3-1b88158caf70
+		summarizeBy: none
+		sourceColumn: origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column vu_referencia
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3fc5d2f5-115a-583d-8a74-64d851bcee01
+		summarizeBy: none
+		sourceColumn: vu_referencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: a841669c-67a0-5a85-a945-80dfc4c0fcc3
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Faixas = m
+		mode: import
+		source =
+				let
+					Fonte = Csv.Document(Web.Contents(UrlDados, [RelativePath = "faixas.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+					Tipos = Table.TransformColumnTypes(Cabecalho, {{"reservatorio", type text}, {"periodo", type text}, {"faixa", type text}, {"indice_faixa", Int64.Type}, {"origem", type text}, {"vu_referencia", type number}, {"url", type text}}, "en-US")
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

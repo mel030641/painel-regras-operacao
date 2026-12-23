@@ -1,0 +1,6 @@
+/// Endereço da pasta com os CSV do painel (GitHub Pages). Para testar com arquivos locais, troque pelo endereço de um servidor local.
+expression UrlDados =
+		"https://mel030641.github.io/painel-regras-operacao/powerbi/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: f9fdb44b-a9f4-50ed-ac5d-c2ddaadc01cd
+
+	annotation PBI_ResultType = Text

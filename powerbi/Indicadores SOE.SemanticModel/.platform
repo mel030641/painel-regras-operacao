@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Indicadores SOE"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5c3b394b-f80e-5f17-91fb-b0277f3725cb"
+  }
+}

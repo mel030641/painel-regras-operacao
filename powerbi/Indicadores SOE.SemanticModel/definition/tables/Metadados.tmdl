@@ -1,0 +1,57 @@
+table Metadados
+	lineageTag: 917d4775-e299-5305-8b06-5940fa453333
+
+	column gerado_em
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 82f08ab0-dc64-5905-94c0-997800efcaf1
+		summarizeBy: none
+		sourceColumn: gerado_em
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo_inicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ec9b9586-2f53-5d0e-9738-df3b87b28d6c
+		summarizeBy: none
+		sourceColumn: periodo_inicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column periodo_fim
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: e42b1cdc-e30c-5f4d-b037-94d6b97d05ab
+		summarizeBy: none
+		sourceColumn: periodo_fim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ultimo_dado_ons
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b60aa51e-741f-5d0e-be31-6f2f5cf41dd8
+		summarizeBy: none
+		sourceColumn: ultimo_dado_ons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Metadados = m
+		mode: import
+		source =
+				let
+					Fonte = Csv.Document(Web.Contents(UrlDados, [RelativePath = "metadados.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+					Tipos = Table.TransformColumnTypes(Cabecalho, {{"periodo_inicio", type date}, {"periodo_fim", type date}, {"ultimo_dado_ons", type date}}, "en-US"),
+					DataHora = Table.TransformColumns(Tipos, {{"gerado_em", each if _ = null or _ = "" then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.FromText(_), -3)), type datetime}})
+				in
+					DataHora
+
+	annotation PBI_ResultType = Table

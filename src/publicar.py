@@ -2,7 +2,8 @@
 publicar.py - Monta o site estático do painel (GitHub Pages) a partir de web/painel.html e do resultado do cálculo.
 
 Uso: python src/publicar.py [painel.json] [pasta_site]
-Padrão: data/painel.json -> _site/index.html, _site/painel.json, _site/manual.html, _site/cadastro.html e _site/docs/*.xlsx
+Padrão: data/painel.json -> _site/index.html, _site/painel.json, _site/manual.html, _site/cadastro.html, _site/docs/*.xlsx
+        e _site/powerbi/*.csv (tabelas do painel Power BI)
 Dependências: biblioteca padrão; openpyxl para as planilhas (sem ele, o site sai sem a pasta docs).
 """
 from __future__ import annotations
@@ -43,14 +44,17 @@ def main():
     manual = manual.replace("{{N_REGRAS}}", str(len(regras)))
     (site / "manual.html").write_text(manual, encoding="utf-8")
     shutil.copyfile(RAIZ / "web" / "cadastro.html", site / "cadastro.html")  # formulário de cadastro de atos complementares
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     try:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
         import documentos
     except ImportError as e:
         print(f"[aviso] planilhas não geradas ({e}); instale openpyxl (requirements.txt)")
     else:
         sys.argv = [sys.argv[0], str(painel), str(site)]
         documentos.main()
+    import exportar_powerbi  # tabelas CSV lidas pelo projeto Power BI (powerbi/Indicadores SOE.pbip)
+    sys.argv = [sys.argv[0], str(painel), str(site)]
+    exportar_powerbi.main()
     print(f"[ok] site em {site} ({(site / 'painel.json').stat().st_size / 1e6:.1f} MB de dados)")
 
 

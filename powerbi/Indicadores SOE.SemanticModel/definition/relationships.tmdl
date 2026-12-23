@@ -1,0 +1,15 @@
+relationship b2e1cf1e-6299-5122-8529-1d10a04415a4
+	fromColumn: Serie.regra_id
+	toColumn: Regras.regra_id
+
+relationship 5642cf20-5672-5ae3-98d5-7eaf927a9475
+	fromColumn: Serie.data
+	toColumn: Calendario.Data
+
+relationship c639c1b5-c5c1-572b-ad4f-8f664fd88e53
+	fromColumn: Serie.status
+	toColumn: Status.status
+
+relationship 0ad3432e-0a85-571a-854b-66721cdae981
+	fromColumn: Eventos.regra_id
+	toColumn: Regras.regra_id

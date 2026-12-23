@@ -1,0 +1,76 @@
+table Eventos
+	lineageTag: c174a9b0-844a-5bff-bcc7-c7cf244cd955
+
+	column evento_id
+		dataType: string
+		lineageTag: 04f77164-19dd-5fcc-a8b5-3504b2790aaf
+		summarizeBy: none
+		sourceColumn: evento_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 5071cfa5-bc03-5e52-8e8e-b57e52651682
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column regra_id
+		dataType: string
+		lineageTag: ebfffaad-7215-5f90-8bbf-bfb0a193c008
+		summarizeBy: none
+		sourceColumn: regra_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column inicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b273a525-2468-5617-a65f-7f410a6e3d6e
+		summarizeBy: none
+		sourceColumn: inicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fim
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5eded8a6-af49-53b2-94d2-77bc8ce63e3f
+		summarizeBy: none
+		sourceColumn: fim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column estado
+		dataType: string
+		lineageTag: 4f8a74ca-9f77-5090-8ba1-3f02b38acc7e
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column obs
+		dataType: string
+		lineageTag: 1e6329c3-eddd-5bfe-9164-f74d61a2e27d
+		summarizeBy: none
+		sourceColumn: obs
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Eventos = m
+		mode: import
+		source =
+				let
+					Fonte = Csv.Document(Web.Contents(UrlDados, [RelativePath = "eventos.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+					Tipos = Table.TransformColumnTypes(Cabecalho, {{"evento_id", type text}, {"tipo", type text}, {"regra_id", type text}, {"inicio", type date}, {"fim", type date}, {"estado", type text}, {"obs", type text}}, "en-US")
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

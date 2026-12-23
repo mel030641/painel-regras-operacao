@@ -1,0 +1,560 @@
+"""
+gerar_pbip.py - Gera o projeto Power BI (formato PBIP: modelo semântico em TMDL e relatório em PBIR) do painel de regras.
+
+O projeto lê as tabelas CSV que src/exportar_powerbi.py publica no GitHub Pages (pasta powerbi/ do site). Para abrir:
+Power BI Desktop (versão com PBIP e PBIR habilitados) > Arquivo > Abrir > powerbi/Indicadores SOE.pbip > Atualizar.
+
+Uso: python ferramentas/gerar_pbip.py [pasta_destino]          (padrão: powerbi/)
+Dependências: biblioteca padrão. Rodar de novo sobrescreve o projeto gerado (não edite à mão o que este script gera;
+ajustes de layout feitos no Power BI Desktop devem ser trazidos para cá ou o script deixa de ser a fonte).
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+import uuid
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+NOME = "Indicadores SOE"
+URL_DADOS = "https://mel030641.github.io/painel-regras-operacao/powerbi/"
+NS = uuid.UUID("6f1c2a52-3c1e-4c1e-9a55-50e0a0a0a501")
+
+SCHEMA = "https://developer.microsoft.com/json-schemas/fabric"
+VISUAL_SCHEMA = f"{SCHEMA}/item/report/definition/visualContainer/2.8.0/schema.json"
+VERSAO_TEMA = {"visual": "1.8.97", "report": "2.0.97", "page": "1.3.97"}
+
+# Status do painel (mesmas cores do painel web, tema claro)
+STATUS = [  # status, ordem, cor, cor de fundo, sigla
+    ("Não atende", 1, "#C62F2F", "#F8DEDE", "✗"),
+    ("Tolerância", 2, "#B97800", "#FBEFD2", "!"),
+    ("Atende", 3, "#0C8A2E", "#DFF2E3", "✓"),
+    ("Controle de Cheias", 4, "#1F5FA8", "#DDE9F7", "CC"),
+    ("Em curso", 5, "#5B6B73", "#EEF2F4", "…"),
+    ("Parâmetro pendente", 6, "#8A969D", "#E9EDEF", "PP"),
+    ("Sem dado", 7, "#8A969D", "#F4F6F7", "SD"),
+    ("Não se aplica", 8, "#B4BEC3", "#FFFFFF", ""),
+    ("Outro", 9, "#B4BEC3", "#FFFFFF", "?"),
+]
+
+
+def gid(*partes: str) -> str:
+    return str(uuid.uuid5(NS, "|".join(partes)))
+
+
+def vid(*partes: str) -> str:
+    return uuid.uuid5(NS, "|".join(partes)).hex[:20]
+
+
+def escrever(p: Path, conteudo) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(conteudo, (dict, list)):
+        conteudo = json.dumps(conteudo, ensure_ascii=False, indent=2) + "\n"
+    p.write_text(conteudo, encoding="utf-8", newline="\n")
+
+
+# ----------------------------------------------------------------------------------------------- modelo (TMDL)
+
+def q(nome: str) -> str:
+    """Nome TMDL: entre aspas simples quando tem caractere fora de [A-Za-z0-9_]."""
+    return nome if nome.replace("_", "a").isalnum() and nome.isascii() else "'" + nome.replace("'", "''") + "'"
+
+
+TIPOS = {"text": ("string", "type text"), "int": ("int64", "Int64.Type"), "num": ("double", "type number"),
+         "date": ("dateTime", "type date"), "datetime": ("dateTime", "type datetime")}
+
+
+def tabela_csv(nome: str, arquivo: str, colunas: list[tuple], medidas: str = "", ocultas=()) -> str:
+    """colunas: (nome_coluna, tipo, descrição opcional)."""
+    linhas = [f"table {q(nome)}", f"\tlineageTag: {gid('t', nome)}", ""]
+    if medidas:
+        linhas.append(medidas)
+    for c in colunas:
+        col, tipo = c[0], c[1]
+        dt, _ = TIPOS[tipo]
+        if len(c) > 2 and c[2]:
+            linhas.append(f"\t/// {c[2]}")
+        linhas += [f"\tcolumn {q(col)}", f"\t\tdataType: {dt}"]
+        if col in ocultas:
+            linhas.append("\t\tisHidden")
+        if tipo == "date":
+            linhas.append("\t\tformatString: dd/mm/yyyy")
+        elif tipo == "datetime":
+            linhas.append("\t\tformatString: dd/mm/yyyy hh:nn")
+        elif tipo == "num":
+            linhas.append("\t\tformatString: #,0.00")
+        elif tipo == "int":
+            linhas.append("\t\tformatString: 0")
+        linhas += [f"\t\tlineageTag: {gid('c', nome, col)}", "\t\tsummarizeBy: none", f"\t\tsourceColumn: {col}", "",
+                   "\t\tannotation SummarizationSetBy = Automatic", ""]
+        if tipo == "date":
+            linhas += ["\t\tannotation UnderlyingDateTimeDataType = Date", ""]
+    tipos_m = ", ".join(f'{{"{c[0]}", {TIPOS[c[1]][1]}}}' for c in colunas if c[1] != "datetime")
+    extra = ""
+    dts = [c[0] for c in colunas if c[1] == "datetime"]
+    if dts:
+        extra = ("\n\t\t\t\t\tDataHora = Table.TransformColumns(Tipos, {"
+                 + ", ".join(f'{{"{c}", each if _ = null or _ = "" then null else DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.FromText(_), -3)), type datetime}}' for c in dts)
+                 + "})")
+    ultimo = "DataHora" if dts else "Tipos"
+    linhas += [
+        f"\tpartition {q(nome)} = m",
+        "\t\tmode: import",
+        "\t\tsource =",
+        "\t\t\t\tlet",
+        f'\t\t\t\t\tFonte = Csv.Document(Web.Contents(UrlDados, [RelativePath = "{arquivo}"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),',
+        "\t\t\t\t\tCabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),",
+        f"\t\t\t\t\tTipos = Table.TransformColumnTypes(Cabecalho, {{{tipos_m}}}, \"en-US\"){',' if dts else ''}{extra}",
+        "\t\t\t\tin",
+        f"\t\t\t\t\t{ultimo}",
+        "",
+        "\tannotation PBI_ResultType = Table",
+        "",
+    ]
+    return "\n".join(linhas)
+
+
+def medida(nome: str, expr: str, fmt: str | None = None, pasta: str | None = None, desc: str | None = None) -> str:
+    out = []
+    if desc:
+        out.append(f"\t/// {desc}")
+    if "\n" in expr:
+        corpo = "\n".join("\t\t\t" + ln for ln in expr.strip().split("\n"))
+        out.append(f"\tmeasure {q(nome)} =\n{corpo}")
+    else:
+        out.append(f"\tmeasure {q(nome)} = {expr}")
+    if fmt:
+        out.append(f"\t\tformatString: {fmt}")
+    if pasta:
+        out.append(f"\t\tdisplayFolder: {pasta}")
+    out += [f"\t\tlineageTag: {gid('m', nome)}", ""]
+    return "\n".join(out) + "\n"
+
+
+MEDIDAS = "".join([
+    medida("Avaliações", "SUM(Serie[conta_icg])", "#,0", "1. ICG",
+           "Dias-regra avaliados (Atende, Tolerância ou Não atende), sem regras informativas"),
+    medida("Conformes", "SUM(Serie[conforme])", "#,0", "1. ICG", "Dias-regra em Atende ou Tolerância"),
+    medida("ICG", "DIVIDE([Conformes], [Avaliações])", "0.0%", "1. ICG",
+           "Índice de conformidade geral: (Atende + Tolerância) / (Atende + Tolerância + Não atende), somado sobre dias-regra, sem peso"),
+    medida("Dias Atende", 'CALCULATE([Avaliações], Serie[status] = "Atende")', "#,0", "2. Contagens"),
+    medida("Dias Tolerância", 'CALCULATE([Avaliações], Serie[status] = "Tolerância")', "#,0", "2. Contagens"),
+    medida("Dias Não atende", 'CALCULATE([Avaliações], Serie[status] = "Não atende")', "#,0", "2. Contagens"),
+    medida("Dias em Controle de Cheias", 'CALCULATE(COUNTROWS(Serie), Serie[status] = "Controle de Cheias")', "#,0", "2. Contagens",
+           "Dias-regra cobertos por situação de controle de cheias declarada pelo ONS (fora do ICG)"),
+    medida("Regras avaliadas", "CALCULATE(DISTINCTCOUNT(Serie[regra_id]), Serie[conta_icg] = 1)", "#,0", "2. Contagens"),
+    medida("Regras com não atendimento",
+           'CALCULATE(DISTINCTCOUNT(Serie[regra_id]), Serie[status] = "Não atende", Serie[conta_icg] = 1)', "#,0", "2. Contagens"),
+    medida("Pior status (ordem)", "MIN(Serie[ordem_status])", "0", "3. Mapa",
+           "1 = Não atende, 2 = Tolerância, 3 = Atende, 4 = Controle de Cheias, 5 = Em curso, 6 = Parâmetro pendente, 7 = Sem dado, 8 = Não se aplica"),
+    medida("Pior status", "VAR o = [Pior status (ordem)]\nRETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[status], Status[ordem], o))",
+           None, "3. Mapa"),
+    medida("Sigla do status", "VAR o = [Pior status (ordem)]\nRETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[sigla], Status[ordem], o))",
+           None, "3. Mapa"),
+    medida("Cor do status", "VAR o = [Pior status (ordem)]\nRETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[cor], Status[ordem], o))",
+           None, "3. Mapa"),
+    medida("Cor de fundo do status",
+           "VAR o = [Pior status (ordem)]\nRETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[cor_fundo], Status[ordem], o))", None, "3. Mapa"),
+    medida("Valor", "AVERAGE(Serie[valor])", "#,0.00", "4. Série", "Valor apurado (média no período selecionado)"),
+    medida("Limite", "AVERAGE(Serie[limite])", "#,0.00", "4. Série", "Limite da regra (média no período selecionado)"),
+    medida("Folga", "AVERAGE(Serie[folga])", "#,0.00", "4. Série"),
+    medida("Atualizado em",
+           'VAR g = MAX(Metadados[gerado_em])\nRETURN "Cálculo de " & FORMAT(g, "dd/mm/yyyy hh:nn") & " · ONS até " & FORMAT(MAX(Metadados[ultimo_dado_ons]), "dd/mm/yyyy")',
+           None, "5. Informações"),
+])
+
+COLS_REGRAS = [("regra_id", "text", "Identificador da regra (src/regras.py)"), ("sistema", "text"), ("ponto", "text"),
+               ("grupo", "text"), ("norma", "text"), ("dispositivo", "text"), ("rotulo", "text", "Rótulo legível da regra"),
+               ("descricao", "text"), ("frequencia", "text"), ("tipo", "text"), ("unidade", "text"), ("parametro", "text"),
+               ("tolerancia", "num"), ("tolerancia_pp", "num"), ("informativa", "int", "1 = regra de acompanhamento, fora do ICG"),
+               ("complementar", "int", "1 = depende de ato complementar"), ("vigencia_inicio", "date"), ("vigencia_fim", "date"),
+               ("ultimo_data", "date"), ("ultimo_status", "text"), ("ultimo_valor", "num"), ("ultimo_limite", "num"),
+               ("ultimo_folga", "num"), ("ultimo_obs", "text")]
+COLS_SERIE = [("regra_id", "text"), ("data", "date"), ("status", "text"), ("ordem_status", "int"),
+              ("conta_icg", "int", "1 quando o dia entra no ICG"), ("conforme", "int", "1 quando Atende ou Tolerância e entra no ICG"),
+              ("valor", "num"), ("limite", "num"), ("folga", "num"), ("pct", "num"), ("faixa", "text"),
+              ("origem_faixa", "text"), ("parcial", "text"), ("obs", "text")]
+COLS_EVENTOS = [("evento_id", "text"), ("tipo", "text"), ("regra_id", "text"), ("inicio", "date"), ("fim", "date"),
+                ("estado", "text"), ("obs", "text")]
+COLS_FAIXAS = [("reservatorio", "text"), ("periodo", "text"), ("faixa", "text"), ("indice_faixa", "int"), ("origem", "text"),
+               ("vu_referencia", "num"), ("url", "text")]
+COLS_META = [("gerado_em", "datetime"), ("periodo_inicio", "date"), ("periodo_fim", "date"), ("ultimo_dado_ons", "date")]
+
+
+def tabela_status() -> str:
+    linhas = ", ".join(f'{{"{s}", {o}, "{c}", "{cf}", "{sg}"}}' for s, o, c, cf, sg in STATUS)
+    cols = [("status", "string"), ("ordem", "int64"), ("cor", "string"), ("cor_fundo", "string"), ("sigla", "string")]
+    out = [f"table Status", f"\tlineageTag: {gid('t', 'Status')}", ""]
+    for c, dt in cols:
+        out += [f"\tcolumn {c}", f"\t\tdataType: {dt}", "\t\tisNameInferred", f"\t\tlineageTag: {gid('c', 'Status', c)}",
+                "\t\tsummarizeBy: none", f"\t\tsourceColumn: [{c}]"]
+        if c == "status":
+            out.append("\t\tsortByColumn: ordem")
+        out += ["", "\t\tannotation SummarizationSetBy = Automatic", ""]
+    out += ["\tpartition Status = calculated", "\t\tmode: import", "\t\tsource =",
+            '\t\t\t\tDATATABLE("status", STRING, "ordem", INTEGER, "cor", STRING, "cor_fundo", STRING, "sigla", STRING, {'
+            + linhas + "})", "", "\tannotation PBI_Id = " + vid("Status"), ""]
+    return "\n".join(out)
+
+
+def tabela_calendario() -> str:
+    cols = [("Data", "dateTime", "dd/mm/yyyy", None), ("Ano", "int64", "0", None), ("Mês nº", "int64", "0", None),
+            ("Mês", "string", None, "Ano-mês"), ("Ano-mês", "int64", "0", None), ("Início do mês", "dateTime", "mm/yyyy", None)]
+    out = ["table Calendario", f"\tlineageTag: {gid('t', 'Calendario')}", "\tdataCategory: Time", ""]
+    for c, dt, fmt, sortby in cols:
+        out += [f"\tcolumn {q(c)}", f"\t\tdataType: {dt}", "\t\tisNameInferred"]
+        if fmt:
+            out.append(f"\t\tformatString: {fmt}")
+        if c == "Data":
+            out.append("\t\tisKey")
+        if c in ("Mês nº", "Ano-mês"):
+            out.append("\t\tisHidden")
+        out += [f"\t\tlineageTag: {gid('c', 'Calendario', c)}", "\t\tsummarizeBy: none", f"\t\tsourceColumn: [{c}]"]
+        if sortby:
+            out.append(f"\t\tsortByColumn: {q(sortby)}")
+        out += ["", "\t\tannotation SummarizationSetBy = Automatic", ""]
+        if dt == "dateTime":
+            out += ["\t\tannotation UnderlyingDateTimeDataType = Date", ""]
+    expr = """VAR i = MIN(Serie[data])
+VAR f = MAX(Serie[data])
+RETURN
+    ADDCOLUMNS(
+        SELECTCOLUMNS(CALENDAR(i, f), "Data", [Date]),
+        "Ano", YEAR([Data]),
+        "Mês nº", MONTH([Data]),
+        "Mês", FORMAT([Data], "mmm/yyyy"),
+        "Ano-mês", YEAR([Data]) * 100 + MONTH([Data]),
+        "Início do mês", DATE(YEAR([Data]), MONTH([Data]), 1)
+    )"""
+    out += ["\tpartition Calendario = calculated", "\t\tmode: import", "\t\tsource =",
+            "\n".join("\t\t\t\t" + ln for ln in expr.split("\n")), ""]
+    return "\n".join(out)
+
+
+def gerar_modelo(base: Path) -> None:
+    sm = base / f"{NOME}.SemanticModel"
+    escrever(sm / ".platform", {"$schema": f"{SCHEMA}/gitIntegration/platformProperties/2.0.0/schema.json",
+                                "metadata": {"type": "SemanticModel", "displayName": NOME},
+                                "config": {"version": "2.0", "logicalId": gid("semanticmodel")}})
+    escrever(sm / "definition.pbism", {"$schema": f"{SCHEMA}/item/semanticModel/definitionProperties/1.0.0/schema.json",
+                                       "version": "4.2", "settings": {}})
+    d = sm / "definition"
+    escrever(d / "database.tmdl", "database\n\tcompatibilityLevel: 1601\n\n")
+    tabelas = ["Regras", "Serie", "Status", "Calendario", "Eventos", "Faixas", "Metadados"]
+    escrever(d / "model.tmdl", "\n".join([
+        "model Model",
+        "\tculture: pt-BR",
+        "\tdefaultPowerBIDataSourceVersion: powerBI_V3",
+        "\tdiscourageImplicitMeasures",
+        "\tsourceQueryCulture: pt-BR",
+        "\tdataAccessOptions",
+        "\t\tlegacyRedirects",
+        "\t\treturnErrorValuesAsNull",
+        "",
+        "annotation __PBI_TimeIntelligenceEnabled = 0",
+        "",
+        'annotation PBI_QueryOrder = ["UrlDados","Regras","Serie","Eventos","Faixas","Metadados"]',
+        "",
+        'annotation PBI_ProTooling = ["DevMode"]',
+        "",
+        *[f"ref table {t}" for t in tabelas],
+        "",
+        "ref cultureInfo pt-BR",
+        "",
+    ]))
+    escrever(d / "cultures" / "pt-BR.tmdl", "cultureInfo pt-BR\n\n")
+    escrever(d / "expressions.tmdl", "\n".join([
+        "/// Endereço da pasta com os CSV do painel (GitHub Pages). Para testar com arquivos locais, troque pelo endereço de um servidor local.",
+        "expression UrlDados =",
+        f'\t\t"{URL_DADOS}" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]',
+        f"\tlineageTag: {gid('e', 'UrlDados')}",
+        "",
+        "\tannotation PBI_ResultType = Text",
+        "",
+    ]))
+    t = d / "tables"
+    escrever(t / "Regras.tmdl", tabela_csv("Regras", "regras.csv", COLS_REGRAS,
+                                           medidas=medida("Nº de regras", "COUNTROWS(Regras)", "#,0", "2. Contagens")))
+    escrever(t / "Serie.tmdl", tabela_csv("Serie", "serie.csv", COLS_SERIE, medidas=MEDIDAS,
+                                          ocultas=("ordem_status", "conta_icg", "conforme")))
+    escrever(t / "Eventos.tmdl", tabela_csv("Eventos", "eventos.csv", COLS_EVENTOS))
+    escrever(t / "Faixas.tmdl", tabela_csv("Faixas", "faixas.csv", COLS_FAIXAS))
+    escrever(t / "Metadados.tmdl", tabela_csv("Metadados", "metadados.csv", COLS_META))
+    escrever(t / "Status.tmdl", tabela_status())
+    escrever(t / "Calendario.tmdl", tabela_calendario())
+    rel = [("Serie", "regra_id", "Regras", "regra_id", True), ("Serie", "data", "Calendario", "Data", True),
+           ("Serie", "status", "Status", "status", True), ("Eventos", "regra_id", "Regras", "regra_id", True)]
+    linhas = []
+    for a, ca, b, cb, ativo in rel:
+        linhas += [f"relationship {gid('r', a, ca, b, cb)}"]
+        if not ativo:
+            linhas.append("\tisActive: false")
+        linhas += [f"\tfromColumn: {a}.{q(ca)}", f"\ttoColumn: {b}.{q(cb)}", ""]
+    escrever(d / "relationships.tmdl", "\n".join(linhas))
+
+
+# ----------------------------------------------------------------------------------------------- relatório (PBIR)
+
+def lit(v) -> dict:
+    if isinstance(v, bool):
+        s = "true" if v else "false"
+    elif isinstance(v, int):
+        s = f"{v}L"
+    elif isinstance(v, float):
+        s = f"{v}D"
+    else:
+        s = "'" + str(v).replace("'", "''") + "'"
+    return {"expr": {"Literal": {"Value": s}}}
+
+
+def col(tabela: str, coluna: str) -> dict:
+    return {"Column": {"Expression": {"SourceRef": {"Entity": tabela}}, "Property": coluna}}
+
+
+def med(tabela: str, nome: str) -> dict:
+    return {"Measure": {"Expression": {"SourceRef": {"Entity": tabela}}, "Property": nome}}
+
+
+def proj(campo: dict, ativo: bool | None = None, nome: str | None = None) -> dict:
+    k = "Column" if "Column" in campo else "Measure"
+    ref = f"{campo[k]['Expression']['SourceRef']['Entity']}.{campo[k]['Property']}"
+    p = {"field": campo, "queryRef": ref, "nativeQueryRef": nome or campo[k]["Property"]}
+    if ativo is not None:
+        p["active"] = ativo
+    return p
+
+
+def titulo(texto: str) -> dict:
+    return {"title": [{"properties": {"show": lit(True), "text": lit(texto)}}]}
+
+
+class Pagina:
+    def __init__(self, nome: str, exibicao: str):
+        self.nome, self.exibicao, self.visuais, self.z = nome, exibicao, [], 0
+
+    def add(self, tipo: str, x, y, w, h, query=None, objects=None, container=None, filtros=None, sort=None, chave=""):
+        self.z += 1000
+        v = {"visualType": tipo}
+        if query:
+            v["query"] = {"queryState": query}
+            if sort:
+                v["query"]["sortDefinition"] = {"sort": sort, "isDefaultSort": True}
+        if objects:
+            v["objects"] = objects
+        if container:
+            v["visualContainerObjects"] = container
+        v["drillFilterOtherVisuals"] = True
+        nome = vid(self.nome, tipo, chave or str(self.z))
+        d = {"$schema": VISUAL_SCHEMA, "name": nome,
+             "position": {"x": x, "y": y, "z": self.z, "height": h, "width": w, "tabOrder": self.z}, "visual": v}
+        if filtros:
+            d["filterConfig"] = {"filters": filtros}
+        self.visuais.append(d)
+
+
+def texto(p: Pagina, x, y, w, h, linhas: list[tuple[str, str, bool]], chave: str):
+    pars = [{"textRuns": [{"value": t, "textStyle": {"fontSize": tam, **({"fontWeight": "bold"} if neg else {}), "color": "#1F2A30"}}]}
+            for t, tam, neg in linhas]
+    p.add("textbox", x, y, w, h, objects={"general": [{"properties": {"paragraphs": pars}}]}, chave=chave)
+
+
+def cartao(p: Pagina, x, y, w, h, tabela, medida_, rotulo, chave):
+    p.add("card", x, y, w, h, query={"Values": {"projections": [proj(med(tabela, medida_))]}},
+          objects={"labels": [{"properties": {"fontSize": lit(26.0)}}],
+                   "categoryLabels": [{"properties": {"show": lit(True)}}]},
+          container=titulo(rotulo) | {"background": [{"properties": {"show": lit(True)}}]}, chave=chave)
+
+
+def segmentador(p: Pagina, x, y, w, h, tabela, coluna, rotulo, modo="Dropdown", chave="", filtro_inicio=None):
+    objs = {"data": [{"properties": {"mode": lit(modo)}}]}
+    if filtro_inicio:
+        objs["general"] = [{"properties": {"filter": {"filter": {
+            "Version": 2, "From": [{"Name": "c", "Entity": tabela, "Type": 0}],
+            "Where": [{"Condition": {"Comparison": {"ComparisonKind": 2,
+                                                    "Left": {"Column": {"Expression": {"SourceRef": {"Source": "c"}}, "Property": coluna}},
+                                                    "Right": {"Literal": {"Value": f"datetime'{filtro_inicio}T00:00:00'"}}}}}]}}}}]
+    p.add("slicer", x, y, w, h, query={"Values": {"projections": [proj(col(tabela, coluna), True)]}},
+          objects=objs, container=titulo(rotulo), chave=chave)
+
+
+def filtro_in(tabela: str, coluna: str, valores: list, nome: str) -> dict:
+    return {"name": nome, "field": col(tabela, coluna), "type": "Categorical",
+            "filter": {"Version": 2, "From": [{"Name": "t", "Entity": tabela, "Type": 0}],
+                       "Where": [{"Condition": {"In": {
+                           "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": coluna}}],
+                           "Values": [[lit(v)["expr"]] for v in valores]}}}]},
+            "howCreated": "User"}
+
+
+def cores_status(tabela="Status", coluna="status") -> list:
+    out = []
+    for s, _, cor, _, _ in STATUS[:5]:
+        out.append({"properties": {"fill": {"solid": {"color": lit(cor)}}},
+                    "selector": {"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": col(tabela, coluna),
+                                                                      "Right": {"Literal": {"Value": f"'{s}'"}}}}}]}})
+    return out
+
+
+def cabecalho(p: Pagina, subtitulo: str):
+    texto(p, 16, 8, 820, 56, [("Conformidade das regras de operação de reservatórios", "18pt", True),
+                              (f"SOE/ANA · {subtitulo}", "11pt", False)], "titulo")
+    p.add("card", 900, 12, 364, 44, query={"Values": {"projections": [proj(med("Serie", "Atualizado em"))]}},
+          objects={"labels": [{"properties": {"fontSize": lit(10.0), "color": {"solid": {"color": lit("#5B6B73")}}}}],
+                   "categoryLabels": [{"properties": {"show": lit(False)}}]}, chave="atualizado")
+
+
+def filtros_padrao(p: Pagina, inicio=None):
+    segmentador(p, 16, 72, 400, 70, "Calendario", "Data", "Período", "Between", "periodo", inicio)
+    segmentador(p, 432, 72, 260, 70, "Regras", "sistema", "Sistema hídrico", chave="sistema")
+    segmentador(p, 708, 72, 300, 70, "Regras", "norma", "Norma", chave="norma")
+    segmentador(p, 1024, 72, 240, 70, "Status", "status", "Status", chave="status")
+
+
+def pagina_sintese() -> Pagina:
+    p = Pagina("sintese", "Síntese")
+    cabecalho(p, "síntese do período")
+    filtros_padrao(p)
+    cards = [("ICG", "ICG"), ("Avaliações", "Avaliações (dias-regra)"), ("Dias Não atende", "Dias em Não atende"),
+             ("Regras com não atendimento", "Regras com Não atende"), ("Dias em Controle de Cheias", "Dias em Controle de Cheias")]
+    w = (1248 - 4 * 12) / 5
+    for i, (m, r) in enumerate(cards):
+        cartao(p, 16 + i * (w + 12), 154, w, 100, "Serie", m, r, f"card{i}")
+    p.add("lineChart", 16, 266, 620, 440,
+          query={"Category": {"projections": [proj(col("Calendario", "Início do mês"), True)]},
+                 "Y": {"projections": [proj(med("Serie", "ICG"))]}},
+          sort=[{"field": col("Calendario", "Início do mês"), "direction": "Ascending"}],
+          container=titulo("ICG mensal"), chave="icg_mes")
+    p.add("clusteredBarChart", 648, 266, 616, 210,
+          query={"Category": {"projections": [proj(col("Regras", "sistema"), True)]},
+                 "Y": {"projections": [proj(med("Serie", "Dias Não atende"))]}},
+          sort=[{"field": med("Serie", "Dias Não atende"), "direction": "Descending"}],
+          objects={"dataPoint": [{"properties": {"fill": {"solid": {"color": lit("#C62F2F")}}}}]},
+          container=titulo("Dias em Não atende por sistema"), chave="nao_sistema")
+    p.add("columnChart", 648, 488, 616, 218,
+          query={"Category": {"projections": [proj(col("Calendario", "Ano"), True)]},
+                 "Series": {"projections": [proj(col("Status", "status"))]},
+                 "Y": {"projections": [proj(med("Serie", "Avaliações"))]}},
+          sort=[{"field": col("Calendario", "Ano"), "direction": "Ascending"}],
+          objects={"dataPoint": cores_status()},
+          container=titulo("Avaliações por ano e status"), chave="aval_ano")
+    return p
+
+
+def pagina_mapa() -> Pagina:
+    p = Pagina("mapa", "Mapa de conformidade")
+    cabecalho(p, "pior status do mês por regra (✗ Não atende · ! Tolerância · ✓ Atende · CC Controle de Cheias)")
+    filtros_padrao(p, inicio="2025-01-01")
+    seletor = {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": "Serie.Sigla do status"}
+    p.add("pivotTable", 16, 154, 1248, 552,
+          query={"Rows": {"projections": [proj(col("Regras", "sistema"), True), proj(col("Regras", "rotulo"), True)]},
+                 "Columns": {"projections": [proj(col("Calendario", "Mês"), True)]},
+                 "Values": {"projections": [proj(med("Serie", "Sigla do status"))]}},
+          objects={"values": [{"properties": {"backColor": {"solid": {"color": {"expr": med("Serie", "Cor de fundo do status")}}},
+                                              "fontColor": {"solid": {"color": {"expr": med("Serie", "Cor do status")}}}},
+                               "selector": seletor}],
+                   "rowHeaders": [{"properties": {"wordWrap": lit(False)}}],
+                   "subTotals": [{"properties": {"rowSubtotals": lit(False), "columnSubtotals": lit(False)}}],
+                   "columnWidth": [{"properties": {"value": lit(36.0)}, "selector": seletor}]},
+          container=titulo("Mapa multitemporal (mês × regra)"), chave="mapa")
+    return p
+
+
+def pagina_ocorrencias() -> Pagina:
+    p = Pagina("ocorrencias", "Ocorrências")
+    cabecalho(p, "dias em Não atende (regras de acompanhamento fora)")
+    filtros_padrao(p)
+    campos = [col("Serie", "data"), col("Regras", "sistema"), col("Regras", "rotulo"), col("Regras", "dispositivo"),
+              col("Serie", "valor"), col("Serie", "limite"), col("Serie", "folga"), col("Regras", "unidade"),
+              col("Serie", "faixa"), col("Serie", "obs")]
+    p.add("tableEx", 16, 154, 1248, 552,
+          query={"Values": {"projections": [proj(c) for c in campos]}},
+          sort=[{"field": col("Serie", "data"), "direction": "Descending"}],
+          filtros=[filtro_in("Serie", "status", ["Não atende"], vid("f", "oc_status")),
+                   filtro_in("Regras", "informativa", [0], vid("f", "oc_inf"))],
+          container=titulo("Ocorrências de não atendimento"), chave="tabela")
+    return p
+
+
+def pagina_regra() -> Pagina:
+    p = Pagina("regra", "Detalhe da regra")
+    cabecalho(p, "série diária, limite e eventos de uma regra")
+    segmentador(p, 16, 72, 400, 70, "Calendario", "Data", "Período", "Between", "periodo", "2025-01-01")
+    segmentador(p, 432, 72, 832, 70, "Regras", "rotulo", "Regra (escolha uma)", chave="regra")
+    for i, (m, r) in enumerate([("ICG", "ICG da regra"), ("Dias Não atende", "Dias em Não atende"),
+                                ("Dias Tolerância", "Dias em Tolerância"), ("Dias em Controle de Cheias", "Dias em Controle de Cheias")]):
+        cartao(p, 16 + i * 318, 154, 306, 90, "Serie", m, r, f"card{i}")
+    p.add("lineChart", 16, 256, 1248, 270,
+          query={"Category": {"projections": [proj(col("Calendario", "Data"), True)]},
+                 "Y": {"projections": [proj(med("Serie", "Valor")), proj(med("Serie", "Limite"))]}},
+          sort=[{"field": col("Calendario", "Data"), "direction": "Ascending"}],
+          container=titulo("Valor apurado e limite"), chave="serie")
+    campos = [col("Eventos", "inicio"), col("Eventos", "fim"), col("Eventos", "tipo"), col("Eventos", "estado"),
+              col("Eventos", "obs")]
+    p.add("tableEx", 16, 538, 620, 168, query={"Values": {"projections": [proj(c) for c in campos]}},
+          container=titulo("Eventos cadastrados (controle de cheias, situações declaradas)"), chave="eventos")
+    campos = [col("Regras", "norma"), col("Regras", "dispositivo"), col("Regras", "descricao"), col("Regras", "frequencia"),
+              col("Regras", "unidade"), col("Regras", "ultimo_status"), col("Regras", "ultimo_data")]
+    p.add("tableEx", 648, 538, 616, 168, query={"Values": {"projections": [proj(c) for c in campos]}},
+          container=titulo("Ficha da regra"), chave="ficha")
+    return p
+
+
+def tema() -> dict:
+    return {"name": "Tema SOE", "dataColors": ["#1F6F8B", "#C62F2F", "#B97800", "#0C8A2E", "#1F5FA8", "#5B6B73", "#8A969D", "#4FB8C9"],
+            "background": "#FFFFFF", "foreground": "#1F2A30", "tableAccent": "#1F6F8B", "good": "#0C8A2E", "neutral": "#B97800",
+            "bad": "#C62F2F", "textClasses": {"title": {"fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#1F2A30"},
+                                               "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#3A474E"}}}
+
+
+def gerar_relatorio(base: Path) -> None:
+    rp = base / f"{NOME}.Report"
+    escrever(rp / ".platform", {"$schema": f"{SCHEMA}/gitIntegration/platformProperties/2.0.0/schema.json",
+                                "metadata": {"type": "Report", "displayName": NOME},
+                                "config": {"version": "2.0", "logicalId": gid("report")}})
+    escrever(rp / "definition.pbir", {"$schema": f"{SCHEMA}/item/report/definitionProperties/2.0.0/schema.json", "version": "4.0",
+                                      "datasetReference": {"byPath": {"path": f"../{NOME}.SemanticModel"}}})
+    d = rp / "definition"
+    escrever(d / "version.json", {"$schema": f"{SCHEMA}/item/report/definition/versionMetadata/1.0.0/schema.json", "version": "2.0.0"})
+    tema_base = Path(__file__).resolve().parent / "pbip_recursos" / "CY24SU10.json"
+    escrever(rp / "StaticResources" / "SharedResources" / "BaseThemes" / "CY24SU10.json", tema_base.read_text(encoding="utf-8"))
+    escrever(rp / "StaticResources" / "RegisteredResources" / "TemaSOE.json", tema())
+    escrever(d / "report.json", {
+        "$schema": f"{SCHEMA}/item/report/definition/report/3.2.0/schema.json",
+        "themeCollection": {"baseTheme": {"name": "CY24SU10", "reportVersionAtImport": VERSAO_TEMA, "type": "SharedResources"},
+                            "customTheme": {"name": "TemaSOE.json", "reportVersionAtImport": VERSAO_TEMA, "type": "RegisteredResources"}},
+        "resourcePackages": [
+            {"name": "SharedResources", "type": "SharedResources",
+             "items": [{"name": "CY24SU10", "path": "BaseThemes/CY24SU10.json", "type": "BaseTheme"}]},
+            {"name": "RegisteredResources", "type": "RegisteredResources",
+             "items": [{"name": "TemaSOE.json", "path": "TemaSOE.json", "type": "CustomTheme"}]}],
+        "settings": {"useStylableVisualContainerHeader": True, "defaultFilterActionIsDataFilter": True,
+                     "defaultDrillFilterOtherVisuals": True, "allowChangeFilterTypes": True, "useEnhancedTooltips": True},
+    })
+    paginas = [pagina_sintese(), pagina_mapa(), pagina_ocorrencias(), pagina_regra()]
+    escrever(d / "pages" / "pages.json", {"$schema": f"{SCHEMA}/item/report/definition/pagesMetadata/1.0.0/schema.json",
+                                          "pageOrder": [p.nome for p in paginas], "activePageName": paginas[0].nome})
+    for p in paginas:
+        escrever(d / "pages" / p.nome / "page.json", {
+            "$schema": f"{SCHEMA}/item/report/definition/page/2.1.0/schema.json", "name": p.nome, "displayName": p.exibicao,
+            "displayOption": "FitToPage", "height": 720, "width": 1280})
+        for v in p.visuais:
+            escrever(d / "pages" / p.nome / "visuals" / v["name"] / "visual.json", v)
+
+
+def main():
+    base = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "powerbi"
+    for sub in (f"{NOME}.SemanticModel/definition", f"{NOME}.Report/definition"):
+        if (base / sub).exists():
+            shutil.rmtree(base / sub)  # regenera do zero: visuais e tabelas removidos do script somem do projeto
+    escrever(base / f"{NOME}.pbip", {"$schema": f"{SCHEMA}/pbip/pbipProperties/1.0.0/schema.json", "version": "1.0",
+                                     "artifacts": [{"report": {"path": f"{NOME}.Report"}}], "settings": {"enableAutoRecovery": True}})
+    escrever(base / ".gitignore", "**/.pbi/localSettings.json\n**/.pbi/cache.abf\n")
+    gerar_modelo(base)
+    gerar_relatorio(base)
+    n = sum(1 for _ in base.rglob("*") if _.is_file())
+    print(f"[ok] projeto Power BI em {base} ({n} arquivos)")
+
+
+if __name__ == "__main__":
+    main()
