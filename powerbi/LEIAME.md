@@ -40,9 +40,9 @@ O parâmetro `UrlDados` (Transformar dados > Gerenciar parâmetros) aponta para 
 ## Páginas
 
 1. **Síntese**: filtros de período, sistema, norma e status; cartões de ICG e contagens; ICG mensal; Não atende por sistema; avaliações por ano e status.
-2. **Mapa de conformidade**: visual próprio "Mapa de conformidade SOE" (regra × mês, cor do pior status do mês, regras agrupadas por sistema, legenda clicável). O pacote fica em `Indicadores SOE.Report/CustomVisuals/` e a fonte em `ferramentas/visual_mapa_conformidade/`.
+2. **Mapa de conformidade**: visual próprio "Mapa de conformidade SOE" (regra × mês, cor do pior status do mês, regras agrupadas por sistema, legenda clicável). Abre filtrado a partir de 01/01/2025; para ver desde 2017, ajuste o filtro Período. O pacote fica em `Indicadores SOE.Report/CustomVisuals/` e a fonte em `ferramentas/visual_mapa_conformidade/`.
 3. **Ocorrências**: lista dos dias em Não atende (regras informativas fora), com valor, limite, folga e observação.
-4. **Detalhe da regra**: série diária do valor apurado e do limite, eventos cadastrados e ficha da regra.
+4. **Detalhe da regra**: série diária do valor apurado e do limite, eventos cadastrados e ficha da regra. Escolha uma regra no filtro. Abre a partir de 01/01/2025, para o gráfico diário ficar legível; a série vai desde 2017 e aparece ao ajustar o filtro Período.
 
 ## Manutenção
 

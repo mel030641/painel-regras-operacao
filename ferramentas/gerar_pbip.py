@@ -421,7 +421,9 @@ def cabecalho(p: Pagina, subtitulo: str):
 
 
 def filtros_padrao(p: Pagina, inicio=None):
-    segmentador(p, 16, 72, 400, 70, "Calendario", "Data", "Período", "Between", "periodo", inicio)
+    # com início padrão, o título avisa: o filtro inicial não é o período inteiro da série
+    rotulo = f"Período (abre em {inicio[8:]}/{inicio[5:7]}/{inicio[:4]})" if inicio else "Período"
+    segmentador(p, 16, 72, 400, 70, "Calendario", "Data", rotulo, "Between", "periodo", inicio)
     segmentador(p, 432, 72, 260, 70, "Regras", "sistema", "Sistema hídrico", chave="sistema")
     segmentador(p, 708, 72, 300, 70, "Regras", "norma", "Norma", chave="norma")
     segmentador(p, 1024, 72, 240, 70, "Status", "status", "Status", chave="status")
@@ -491,7 +493,7 @@ def pagina_ocorrencias() -> Pagina:
 def pagina_regra() -> Pagina:
     p = Pagina("regra", "Detalhe da regra")
     cabecalho(p, "série diária, limite e eventos de uma regra")
-    segmentador(p, 16, 72, 400, 70, "Calendario", "Data", "Período", "Between", "periodo", "2025-01-01")
+    segmentador(p, 16, 72, 400, 70, "Calendario", "Data", "Período (abre em 01/01/2025)", "Between", "periodo", "2025-01-01")
     segmentador(p, 432, 72, 832, 70, "Regras", "rotulo", "Regra (escolha uma)", chave="regra", unico=True)
     for i, (m, r) in enumerate([("ICG", "ICG da regra"), ("Dias Não atende", "Dias em Não atende"),
                                 ("Dias Tolerância", "Dias em Tolerância"), ("Dias em Controle de Cheias", "Dias em Controle de Cheias")]):
