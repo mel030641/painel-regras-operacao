@@ -152,17 +152,17 @@ MEDIDAS = "".join([
            'CALCULATE(DISTINCTCOUNT(Serie[regra_id]), Serie[status] = "Não atende", Serie[conta_icg] = 1)', "#,0", "2. Contagens"),
     medida("Pior status (ordem)", "MIN(Serie[ordem_status])", "0", "3. Mapa",
            "1 = Não atende, 2 = Tolerância, 3 = Atende, 4 = Controle de Cheias, 5 = Em curso, 6 = Parâmetro pendente, 7 = Sem dado, 8 = Não se aplica"),
-    medida("Pior status", "VAR o = [Pior status (ordem)]\nRETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[status], Status[ordem], o))",
+    medida("Pior status", "VAR o = [Pior status (ordem)]\nRETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[status], 'Status'[ordem], o))",
            None, "3. Mapa"),
-    medida("Sigla do status", "VAR o = [Pior status (ordem)]\nRETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[sigla], Status[ordem], o))",
+    medida("Sigla do status", "VAR o = [Pior status (ordem)]\nRETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[sigla], 'Status'[ordem], o))",
            None, "3. Mapa"),
-    medida("Cor do status", "VAR o = [Pior status (ordem)]\nRETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[cor], Status[ordem], o))",
+    medida("Cor do status", "VAR o = [Pior status (ordem)]\nRETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[cor], 'Status'[ordem], o))",
            None, "3. Mapa"),
     medida("Cor de fundo do status",
-           "VAR o = [Pior status (ordem)]\nRETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[cor_fundo], Status[ordem], o))", None, "3. Mapa"),
-    medida("Valor", "AVERAGE(Serie[valor])", "#,0.00", "4. Série", "Valor apurado (média no período selecionado)"),
-    medida("Limite", "AVERAGE(Serie[limite])", "#,0.00", "4. Série", "Limite da regra (média no período selecionado)"),
-    medida("Folga", "AVERAGE(Serie[folga])", "#,0.00", "4. Série"),
+           "VAR o = [Pior status (ordem)]\nRETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[cor_fundo], 'Status'[ordem], o))", None, "3. Mapa"),
+    medida("Valor médio", "AVERAGE(Serie[valor])", "#,0.00", "4. Série", "Valor apurado (média no período selecionado)"),
+    medida("Limite médio", "AVERAGE(Serie[limite])", "#,0.00", "4. Série", "Limite da regra (média no período selecionado)"),
+    medida("Folga média", "AVERAGE(Serie[folga])", "#,0.00", "4. Série"),
     medida("Atualizado em",
            'VAR g = MAX(Metadados[gerado_em])\nRETURN "Cálculo de " & FORMAT(g, "dd/mm/yyyy hh:nn") & " · ONS até " & FORMAT(MAX(Metadados[ultimo_dado_ons]), "dd/mm/yyyy")',
            None, "5. Informações"),
@@ -236,7 +236,17 @@ RETURN
     return "\n".join(out)
 
 
+def conferir_nomes() -> None:
+    """O Power BI recusa medida com o mesmo nome (sem diferenciar maiúsculas) de uma coluna da tabela."""
+    import re
+    medidas = {m.lower() for m in re.findall(r"\tmeasure '?([^'=]+?)'? =", MEDIDAS)}
+    conflito = medidas & {c[0].lower() for c in COLS_SERIE}
+    if conflito:
+        sys.exit(f"[erro] medidas com nome de coluna da tabela Serie: {sorted(conflito)}")
+
+
 def gerar_modelo(base: Path) -> None:
+    conferir_nomes()
     sm = base / f"{NOME}.SemanticModel"
     escrever(sm / ".platform", {"$schema": f"{SCHEMA}/gitIntegration/platformProperties/2.0.0/schema.json",
                                 "metadata": {"type": "SemanticModel", "displayName": NOME},
@@ -370,8 +380,10 @@ def cartao(p: Pagina, x, y, w, h, tabela, medida_, rotulo, chave):
           container=titulo(rotulo) | {"background": [{"properties": {"show": lit(True)}}]}, chave=chave)
 
 
-def segmentador(p: Pagina, x, y, w, h, tabela, coluna, rotulo, modo="Dropdown", chave="", filtro_inicio=None):
+def segmentador(p: Pagina, x, y, w, h, tabela, coluna, rotulo, modo="Dropdown", chave="", filtro_inicio=None, unico=False):
     objs = {"data": [{"properties": {"mode": lit(modo)}}]}
+    if unico:  # seleção obrigatória de um único item
+        objs["selection"] = [{"properties": {"singleSelect": lit(True), "strictSingleSelect": lit(True)}}]
     if filtro_inicio:
         objs["general"] = [{"properties": {"filter": {"filter": {
             "Version": 2, "From": [{"Name": "c", "Entity": tabela, "Type": 0}],
@@ -480,13 +492,13 @@ def pagina_regra() -> Pagina:
     p = Pagina("regra", "Detalhe da regra")
     cabecalho(p, "série diária, limite e eventos de uma regra")
     segmentador(p, 16, 72, 400, 70, "Calendario", "Data", "Período", "Between", "periodo", "2025-01-01")
-    segmentador(p, 432, 72, 832, 70, "Regras", "rotulo", "Regra (escolha uma)", chave="regra")
+    segmentador(p, 432, 72, 832, 70, "Regras", "rotulo", "Regra (escolha uma)", chave="regra", unico=True)
     for i, (m, r) in enumerate([("ICG", "ICG da regra"), ("Dias Não atende", "Dias em Não atende"),
                                 ("Dias Tolerância", "Dias em Tolerância"), ("Dias em Controle de Cheias", "Dias em Controle de Cheias")]):
         cartao(p, 16 + i * 318, 154, 306, 90, "Serie", m, r, f"card{i}")
     p.add("lineChart", 16, 256, 1248, 270,
           query={"Category": {"projections": [proj(col("Calendario", "Data"), True)]},
-                 "Y": {"projections": [proj(med("Serie", "Valor")), proj(med("Serie", "Limite"))]}},
+                 "Y": {"projections": [proj(med("Serie", "Valor médio")), proj(med("Serie", "Limite médio"))]}},
           sort=[{"field": col("Calendario", "Data"), "direction": "Ascending"}],
           container=titulo("Valor apurado e limite"), chave="serie")
     campos = [col("Eventos", "inicio"), col("Eventos", "fim"), col("Eventos", "tipo"), col("Eventos", "estado"),

@@ -42,11 +42,11 @@
                       "Entity": "Serie"
                     }
                   },
-                  "Property": "Valor"
+                  "Property": "Valor médio"
                 }
               },
-              "queryRef": "Serie.Valor",
-              "nativeQueryRef": "Valor"
+              "queryRef": "Serie.Valor médio",
+              "nativeQueryRef": "Valor médio"
             },
             {
               "field": {
@@ -56,11 +56,11 @@
                       "Entity": "Serie"
                     }
                   },
-                  "Property": "Limite"
+                  "Property": "Limite médio"
                 }
               },
-              "queryRef": "Serie.Limite",
-              "nativeQueryRef": "Limite"
+              "queryRef": "Serie.Limite médio",
+              "nativeQueryRef": "Limite médio"
             }
           ]
         }

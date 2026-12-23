@@ -58,44 +58,44 @@ table Serie
 
 	measure 'Pior status' =
 			VAR o = [Pior status (ordem)]
-			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[status], Status[ordem], o))
+			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[status], 'Status'[ordem], o))
 		displayFolder: 3. Mapa
 		lineageTag: 9ccf0695-7bcc-5d97-95bd-cb50725b68e1
 
 	measure 'Sigla do status' =
 			VAR o = [Pior status (ordem)]
-			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[sigla], Status[ordem], o))
+			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[sigla], 'Status'[ordem], o))
 		displayFolder: 3. Mapa
 		lineageTag: 344d2407-02fe-545f-bbc7-a2fa0082407c
 
 	measure 'Cor do status' =
 			VAR o = [Pior status (ordem)]
-			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[cor], Status[ordem], o))
+			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[cor], 'Status'[ordem], o))
 		displayFolder: 3. Mapa
 		lineageTag: e56f3d38-4a6a-5d9b-81a4-dcfa53568699
 
 	measure 'Cor de fundo do status' =
 			VAR o = [Pior status (ordem)]
-			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[cor_fundo], Status[ordem], o))
+			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[cor_fundo], 'Status'[ordem], o))
 		displayFolder: 3. Mapa
 		lineageTag: 5f28dcf7-8f34-5577-9eae-31e01685dde2
 
 	/// Valor apurado (média no período selecionado)
-	measure Valor = AVERAGE(Serie[valor])
+	measure 'Valor médio' = AVERAGE(Serie[valor])
 		formatString: #,0.00
 		displayFolder: 4. Série
-		lineageTag: 1a5e9119-b67d-527f-9774-706e4907dfbf
+		lineageTag: 92c84f2e-6cdf-5e6e-809f-6d06bda3a25f
 
 	/// Limite da regra (média no período selecionado)
-	measure Limite = AVERAGE(Serie[limite])
+	measure 'Limite médio' = AVERAGE(Serie[limite])
 		formatString: #,0.00
 		displayFolder: 4. Série
-		lineageTag: b88bb8cd-1fab-50f7-bab8-3394067c0e41
+		lineageTag: 8055e636-645c-5e75-8569-142acc9f4782
 
-	measure Folga = AVERAGE(Serie[folga])
+	measure 'Folga média' = AVERAGE(Serie[folga])
 		formatString: #,0.00
 		displayFolder: 4. Série
-		lineageTag: 9742fa5e-667d-553c-9891-8776ca1d0481
+		lineageTag: c62445d3-aa51-5e8d-b71e-a819033e8199
 
 	measure 'Atualizado em' =
 			VAR g = MAX(Metadados[gerado_em])
