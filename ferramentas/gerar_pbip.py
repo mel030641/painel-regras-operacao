@@ -241,6 +241,57 @@ RETURN
     return "\n".join(out)
 
 
+# recortes rápidos do painel web (web/painel.html, aplicarPreset): data de referência = último dado do ONS
+RECORTES = ["Último dia", "7 dias", "30 dias", "Mês atual", "Mês anterior", "Ano", "Ano anterior", "Todo o histórico"]
+RECORTE_PADRAO = "Ano"
+
+
+def tabela_recorte() -> str:
+    """Uma linha por (recorte, dia). Liga em Calendario[Data] com filtro nos dois sentidos: escolher um recorte filtra as datas.
+    Usa Serie e Metadados (e não Calendario) para não criar dependência circular com a relação."""
+    cols = [("Recorte", "string", None, "Ordem", False), ("Ordem", "int64", "0", None, True), ("Data", "dateTime", "dd/mm/yyyy", None, True)]
+    out = ["table Recorte", f"\tlineageTag: {gid('t', 'Recorte')}", ""]
+    for c, dt, fmt, sortby, oculta in cols:
+        out += [f"\tcolumn {q(c)}", f"\t\tdataType: {dt}", "\t\tisNameInferred"]
+        if fmt:
+            out.append(f"\t\tformatString: {fmt}")
+        if oculta:
+            out.append("\t\tisHidden")
+        out += [f"\t\tlineageTag: {gid('c', 'Recorte', c)}", "\t\tsummarizeBy: none", f"\t\tsourceColumn: [{c}]"]
+        if sortby:
+            out.append(f"\t\tsortByColumn: {q(sortby)}")
+        out += ["", "\t\tannotation SummarizationSetBy = Automatic", ""]
+        if dt == "dateTime":
+            out += ["\t\tannotation UnderlyingDateTimeDataType = Date", ""]
+    expr = """VAR i0 = MIN(Serie[data])
+VAR ref = COALESCE(MAX(Metadados[ultimo_dado_ons]), MAX(Serie[data]))
+VAR iniMes = DATE(YEAR(ref), MONTH(ref), 1)
+VAR fimMesAnt = iniMes - 1
+VAR iniMesAnt = DATE(YEAR(fimMesAnt), MONTH(fimMesAnt), 1)
+VAR a = YEAR(ref)
+VAR recortes =
+    UNION(
+        ROW("Recorte", "Último dia", "Ordem", 1, "Ini", ref, "Fim", ref),
+        ROW("Recorte", "7 dias", "Ordem", 2, "Ini", ref - 6, "Fim", ref),
+        ROW("Recorte", "30 dias", "Ordem", 3, "Ini", ref - 29, "Fim", ref),
+        ROW("Recorte", "Mês atual", "Ordem", 4, "Ini", iniMes, "Fim", ref),
+        ROW("Recorte", "Mês anterior", "Ordem", 5, "Ini", iniMesAnt, "Fim", fimMesAnt),
+        ROW("Recorte", "Ano", "Ordem", 6, "Ini", DATE(a, 1, 1), "Fim", ref),
+        ROW("Recorte", "Ano anterior", "Ordem", 7, "Ini", DATE(a - 1, 1, 1), "Fim", DATE(a - 1, 12, 31)),
+        ROW("Recorte", "Todo o histórico", "Ordem", 8, "Ini", i0, "Fim", ref)
+    )
+RETURN
+    SELECTCOLUMNS(
+        GENERATE(recortes, CALENDAR(MAX(i0, [Ini]), MAX(i0, [Fim]))),
+        "Recorte", [Recorte],
+        "Ordem", [Ordem],
+        "Data", [Date]
+    )"""
+    out += ["\tpartition Recorte = calculated", "\t\tmode: import", "\t\tsource =",
+            "\n".join("\t\t\t\t" + ln for ln in expr.split("\n")), ""]
+    return "\n".join(out)
+
+
 def conferir_nomes() -> None:
     """O Power BI recusa medida com o mesmo nome (sem diferenciar maiúsculas) de uma coluna da tabela."""
     import re
@@ -260,7 +311,7 @@ def gerar_modelo(base: Path) -> None:
                                        "version": "4.2", "settings": {}})
     d = sm / "definition"
     escrever(d / "database.tmdl", "database\n\tcompatibilityLevel: 1601\n\n")
-    tabelas = ["Regras", "Serie", "Status", "Calendario", "Eventos", "Faixas", "Metadados"]
+    tabelas = ["Regras", "Serie", "Status", "Calendario", "Recorte", "Eventos", "Faixas", "Metadados"]
     escrever(d / "model.tmdl", "\n".join([
         "model Model",
         "\tculture: pt-BR",
@@ -302,13 +353,16 @@ def gerar_modelo(base: Path) -> None:
     escrever(t / "Metadados.tmdl", tabela_csv("Metadados", "metadados.csv", COLS_META))
     escrever(t / "Status.tmdl", tabela_status())
     escrever(t / "Calendario.tmdl", tabela_calendario())
-    rel = [("Serie", "regra_id", "Regras", "regra_id", True), ("Serie", "data", "Calendario", "Data", True),
+    escrever(t / "Recorte.tmdl", tabela_recorte())
+    rel = [("Recorte", "Data", "Calendario", "Data", "ambos"),("Serie", "regra_id", "Regras", "regra_id", True), ("Serie", "data", "Calendario", "Data", True),
            ("Serie", "status", "Status", "status", True), ("Eventos", "regra_id", "Regras", "regra_id", True)]
     linhas = []
     for a, ca, b, cb, ativo in rel:
         linhas += [f"relationship {gid('r', a, ca, b, cb)}"]
         if not ativo:
             linhas.append("\tisActive: false")
+        if ativo == "ambos":  # o recorte escolhido filtra o calendário
+            linhas.append("\tcrossFilteringBehavior: bothDirections")
         linhas += [f"\tfromColumn: {a}.{q(ca)}", f"\ttoColumn: {b}.{q(cb)}", ""]
     escrever(d / "relationships.tmdl", "\n".join(linhas))
 
@@ -356,7 +410,7 @@ class Pagina:
         self.nome, self.exibicao, self.altura, self.visuais, self.z = nome, exibicao, altura, [], 0
         self.filtros: list[dict] = []
 
-    def add(self, tipo: str, x, y, w, h, query=None, objects=None, container=None, filtros=None, sort=None, chave=""):
+    def add(self, tipo: str, x, y, w, h, query=None, objects=None, container=None, filtros=None, sort=None, chave="", sincronia=None):
         self.z += 1000
         v = {"visualType": tipo}
         if query:
@@ -367,6 +421,8 @@ class Pagina:
             v["objects"] = objects
         if container:
             v["visualContainerObjects"] = container
+        if sincronia:  # segmentadores com o mesmo grupo mantêm a mesma seleção em todas as páginas
+            v["syncGroup"] = {"groupName": sincronia, "fieldChanges": True, "filterChanges": True}
         v["drillFilterOtherVisuals"] = True
         nome = vid(self.nome, tipo, chave or str(self.z))
         d = {"$schema": VISUAL_SCHEMA, "name": nome,
@@ -389,7 +445,8 @@ def cartao(p: Pagina, x, y, w, h, tabela, medida_, rotulo, chave):
           container=titulo(rotulo) | {"background": [{"properties": {"show": lit(True)}}]}, chave=chave)
 
 
-def segmentador(p: Pagina, x, y, w, h, tabela, coluna, rotulo, modo="Dropdown", chave="", filtro_inicio=None, unico=False):
+def segmentador(p: Pagina, x, y, w, h, tabela, coluna, rotulo, modo="Dropdown", chave="", filtro_inicio=None, unico=False,
+                sincronia=None, valor_inicial=None):
     objs = {"data": [{"properties": {"mode": lit(modo)}}], "header": [{"properties": {"show": lit(False)}}]}
     if unico:  # seleção obrigatória de um único item
         objs["selection"] = [{"properties": {"singleSelect": lit(True), "strictSingleSelect": lit(True)}}]
@@ -401,8 +458,14 @@ def segmentador(p: Pagina, x, y, w, h, tabela, coluna, rotulo, modo="Dropdown", 
                                         "Right": {"Literal": {"Value": f"datetime'{filtro_inicio}T00:00:00'"}}}},
                 "Right": {"Comparison": {"ComparisonKind": 3, "Left": {"Column": {"Expression": {"SourceRef": {"Source": "c"}}, "Property": coluna}},
                                          "Right": {"Literal": {"Value": "datetime'2100-01-01T00:00:00'"}}}}}}}]}}}}]
+    if valor_inicial is not None:
+        objs["general"] = [{"properties": {"filter": {"filter": {
+            "Version": 2, "From": [{"Name": "c", "Entity": tabela, "Type": 0}],
+            "Where": [{"Condition": {"In": {
+                "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "c"}}, "Property": coluna}}],
+                "Values": [[lit(valor_inicial)["expr"]]]}}}]}}}}]
     p.add("slicer", x, y, w, h, query={"Values": {"projections": [proj(col(tabela, coluna), True)]}},
-          objects=objs, container=titulo(rotulo), chave=chave)
+          objects=objs, container=titulo(rotulo), chave=chave, sincronia=sincronia)
 
 
 def filtro_in(tabela: str, coluna: str, valores: list, nome: str) -> dict:
@@ -434,13 +497,19 @@ def cabecalho(p: Pagina, subtitulo: str):
                    "categoryLabels": [{"properties": {"show": lit(False)}}]}, chave="atualizado")
 
 
-def filtros_padrao(p: Pagina, inicio=None):
-    # com início padrão, o título avisa: o filtro inicial não é o período inteiro da série
-    rotulo = f"Período (abre em {inicio[8:]}/{inicio[5:7]}/{inicio[:4]})" if inicio else "Período"
-    segmentador(p, 16, Y_FILTROS, 400, 70, "Calendario", "Data", rotulo, "Between", "periodo", inicio)
-    segmentador(p, 432, Y_FILTROS, 260, 70, "Regras", "sistema", "Sistema hídrico", chave="sistema")
-    segmentador(p, 708, Y_FILTROS, 300, 70, "Regras", "norma", "Norma", chave="norma")
-    segmentador(p, 1024, Y_FILTROS, 240, 70, "Status", "status", "Status", chave="status")
+def filtros_tempo(p: Pagina, largura_periodo=330):
+    """Recorte rápido (como os botões do painel web) e intervalo de datas; os dois ficam sincronizados entre as páginas."""
+    segmentador(p, 16, Y_FILTROS, 180, 70, "Recorte", "Recorte", "Recorte", chave="recorte", unico=True,
+                sincronia="recorte", valor_inicial=RECORTE_PADRAO)
+    segmentador(p, 208, Y_FILTROS, largura_periodo, 70, "Calendario", "Data", "Período", "Between", "periodo", sincronia="periodo")
+    return 208 + largura_periodo + 12
+
+
+def filtros_padrao(p: Pagina):
+    x = filtros_tempo(p)
+    segmentador(p, x, Y_FILTROS, 230, 70, "Regras", "sistema", "Sistema hídrico", chave="sistema", sincronia="sistema")
+    segmentador(p, x + 242, Y_FILTROS, 250, 70, "Regras", "norma", "Norma", chave="norma", sincronia="norma")
+    segmentador(p, x + 504, Y_FILTROS, 1264 - (x + 504), 70, "Status", "status", "Status", chave="status")
 
 
 def filtro_desde(tabela_: str, coluna: str, inicio: str, nome: str) -> dict:
@@ -514,7 +583,6 @@ def pagina_mapa() -> Pagina:
     p = Pagina("mapa", "Mapa de conformidade", altura=Y_CONTEUDO + ALTURA_MAPA + 16)
     cabecalho(p, "pior status do mês por regra (✗ Não atende · ! Tolerância · ✓ Atende · CC Controle de Cheias)")
     filtros_padrao(p)
-    p.filtros.append(filtro_desde("Calendario", "Data", "2025-01-01", vid("f", "mapa_desde")))
     p.add(GUID_MAPA, 16, Y_CONTEUDO, 1248, ALTURA_MAPA,
           query={"sistema": {"projections": [proj(col("Regras", "sistema"))]},
                  "regra": {"projections": [proj(col("Regras", "rotulo"))]},
@@ -544,8 +612,8 @@ def pagina_ocorrencias() -> Pagina:
 def pagina_regra() -> Pagina:
     p = Pagina("regra", "Detalhe da regra", altura=830)
     cabecalho(p, "série diária, limite e eventos de uma regra")
-    segmentador(p, 16, Y_FILTROS, 400, 70, "Calendario", "Data", "Período", "Between", "periodo")
-    segmentador(p, 432, Y_FILTROS, 832, 70, "Regras", "rotulo", "Regra (escolha uma)", chave="regra", unico=True)
+    x = filtros_tempo(p)
+    segmentador(p, x, Y_FILTROS, 1264 - x, 70, "Regras", "rotulo", "Regra (escolha uma)", chave="regra", unico=True)
     for i, (m, r) in enumerate([("ICG", "ICG da regra"), ("Cartão dias Não atende", "Dias em Não atende"),
                                 ("Cartão dias Tolerância", "Dias em Tolerância"),
                                 ("Cartão dias em Controle de Cheias", "Dias em Controle de Cheias")]):

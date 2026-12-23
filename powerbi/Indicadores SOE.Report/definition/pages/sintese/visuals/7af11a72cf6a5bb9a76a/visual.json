@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "7af11a72cf6a5bb9a76a",
   "position": {
-    "x": 16,
+    "x": 208,
     "y": 76,
-    "z": 3000,
+    "z": 4000,
     "height": 70,
-    "width": 400,
-    "tabOrder": 3000
+    "width": 330,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
@@ -83,6 +83,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "periodo",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   }

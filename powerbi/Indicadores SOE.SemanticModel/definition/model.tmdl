@@ -17,6 +17,7 @@ ref table Regras
 ref table Serie
 ref table Status
 ref table Calendario
+ref table Recorte
 ref table Eventos
 ref table Faixas
 ref table Metadados

@@ -1,3 +1,8 @@
+relationship 90e2437c-743c-5c6e-ac16-13349b9e338c
+	crossFilteringBehavior: bothDirections
+	fromColumn: Recorte.Data
+	toColumn: Calendario.Data
+
 relationship b2e1cf1e-6299-5122-8529-1d10a04415a4
 	fromColumn: Serie.regra_id
 	toColumn: Regras.regra_id
