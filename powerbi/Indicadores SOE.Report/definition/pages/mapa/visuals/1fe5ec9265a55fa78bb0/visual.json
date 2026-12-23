@@ -1,0 +1,160 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "1fe5ec9265a55fa78bb0",
+  "position": {
+    "x": 16,
+    "y": 154,
+    "z": 7000,
+    "height": 552,
+    "width": 1248,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "mapaConformidadeSOE14B5FC589411478FB33947FF4A37363C",
+    "query": {
+      "queryState": {
+        "sistema": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "sistema"
+                }
+              },
+              "queryRef": "Regras.sistema",
+              "nativeQueryRef": "sistema"
+            }
+          ]
+        },
+        "regra": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "rotulo"
+                }
+              },
+              "queryRef": "Regras.rotulo",
+              "nativeQueryRef": "rotulo"
+            }
+          ]
+        },
+        "mes": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Início do mês"
+                }
+              },
+              "queryRef": "Calendario.Início do mês",
+              "nativeQueryRef": "Início do mês"
+            }
+          ]
+        },
+        "status": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Pior status (ordem)"
+                }
+              },
+              "queryRef": "Serie.Pior status (ordem)",
+              "nativeQueryRef": "Pior status (ordem)"
+            }
+          ]
+        },
+        "dicas": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Pior status"
+                }
+              },
+              "queryRef": "Serie.Pior status",
+              "nativeQueryRef": "Pior status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Avaliações"
+                }
+              },
+              "queryRef": "Serie.Avaliações",
+              "nativeQueryRef": "Avaliações"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Dias Não atende"
+                }
+              },
+              "queryRef": "Serie.Dias Não atende",
+              "nativeQueryRef": "Dias Não atende"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Mapa multitemporal (mês × regra)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+    "dataRoles": [
+        { "displayName": "Sistema", "name": "sistema", "kind": "Grouping", "description": "Opcional. Agrupa as regras por sistema hídrico." },
+        { "displayName": "Regra", "name": "regra", "kind": "Grouping", "description": "Uma linha da matriz por regra." },
+        { "displayName": "Mês", "name": "mes", "kind": "Grouping", "description": "Uma coluna por mês. Data, número aaaamm ou texto como jan/2026." },
+        { "displayName": "Pior status (ordem)", "name": "status", "kind": "Measure", "description": "Inteiro de 1 a 9: 1 Não atende, 2 Tolerância, 3 Atende, 4 Controle de Cheias, 5 Em curso, 6 Parâmetro pendente, 7 Sem dado, 8 Não se aplica, 9 Outro." },
+        { "displayName": "Dicas de ferramenta", "name": "dicas", "kind": "Measure", "description": "Valores extras mostrados ao passar o mouse sobre a célula." }
+    ],
+    "dataViewMappings": [
+        {
+            "conditions": [
+                { "sistema": { "max": 1 }, "regra": { "max": 1 }, "mes": { "max": 1 }, "status": { "max": 1 } }
+            ],
+            "table": {
+                "rows": {
+                    "select": [
+                        { "for": { "in": "sistema" } },
+                        { "for": { "in": "regra" } },
+                        { "for": { "in": "mes" } },
+                        { "for": { "in": "status" } },
+                        { "for": { "in": "dicas" } }
+                    ],
+                    "dataReductionAlgorithm": { "top": { "count": 30000 } }
+                }
+            }
+        }
+    ],
+    "objects": {},
+    "tooltips": { "supportedTypes": { "default": true, "canvas": true }, "roles": ["dicas"] },
+    "privileges": []
+}

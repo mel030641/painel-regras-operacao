@@ -40,7 +40,7 @@ O parâmetro `UrlDados` (Transformar dados > Gerenciar parâmetros) aponta para 
 ## Páginas
 
 1. **Síntese**: filtros de período, sistema, norma e status; cartões de ICG e contagens; ICG mensal; Não atende por sistema; avaliações por ano e status.
-2. **Mapa de conformidade**: matriz regra × mês com o pior status do mês (cor de fundo pela medida `Cor de fundo do status`).
+2. **Mapa de conformidade**: visual próprio "Mapa de conformidade SOE" (regra × mês, cor do pior status do mês, regras agrupadas por sistema, legenda clicável). O pacote fica em `Indicadores SOE.Report/CustomVisuals/` e a fonte em `ferramentas/visual_mapa_conformidade/`.
 3. **Ocorrências**: lista dos dias em Não atende (regras informativas fora), com valor, limite, folga e observação.
 4. **Detalhe da regra**: série diária do valor apurado e do limite, eventos cadastrados e ficha da regra.
 
@@ -48,5 +48,6 @@ O parâmetro `UrlDados` (Transformar dados > Gerenciar parâmetros) aponta para 
 
 - Não edite à mão os arquivos gerados: altere `ferramentas/gerar_pbip.py` e rode `python ferramentas/gerar_pbip.py`.
   Ajustes de layout feitos no Desktop são sobrescritos na próxima geração, a menos que sejam levados para o script.
-- Visuais personalizados (.pbiviz) entram no relatório pelo Desktop (Visualizações > Obter mais visuais > Importar de um arquivo)
+- Para atualizar o visual do mapa: gere o .pbiviz no notebook (`ferramentas/visual_mapa_conformidade/gera_visual.py`), copie-o para `ferramentas/pbip_recursos/` (o gerador usa a versão mais recente) e rode `python ferramentas/gerar_pbip.py`.
+- Outros visuais personalizados (.pbiviz) entram no relatório pelo Desktop (Visualizações > Obter mais visuais > Importar de um arquivo)
   e ficam em `Indicadores SOE.Report/CustomVisuals/`.

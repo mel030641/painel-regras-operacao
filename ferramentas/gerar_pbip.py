@@ -14,6 +14,7 @@ import json
 import shutil
 import sys
 import uuid
+import zipfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -24,6 +25,9 @@ NS = uuid.UUID("6f1c2a52-3c1e-4c1e-9a55-50e0a0a0a501")
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric"
 VISUAL_SCHEMA = f"{SCHEMA}/item/report/definition/visualContainer/2.8.0/schema.json"
 VERSAO_TEMA = {"visual": "1.8.97", "report": "2.0.97", "page": "1.3.97"}
+RECURSOS = Path(__file__).resolve().parent / "pbip_recursos"
+# Visual próprio do mapa (fonte em ferramentas/visual_mapa_conformidade; pacote gerado pelo kit pbiviz no notebook)
+GUID_MAPA = "mapaConformidadeSOE14B5FC589411478FB33947FF4A37363C"
 
 # Status do painel (mesmas cores do painel web, tema claro)
 STATUS = [  # status, ordem, cor, cor de fundo, sigla
@@ -445,18 +449,14 @@ def pagina_mapa() -> Pagina:
     p = Pagina("mapa", "Mapa de conformidade")
     cabecalho(p, "pior status do mês por regra (✗ Não atende · ! Tolerância · ✓ Atende · CC Controle de Cheias)")
     filtros_padrao(p, inicio="2025-01-01")
-    seletor = {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": "Serie.Sigla do status"}
-    p.add("pivotTable", 16, 154, 1248, 552,
-          query={"Rows": {"projections": [proj(col("Regras", "sistema"), True), proj(col("Regras", "rotulo"), True)]},
-                 "Columns": {"projections": [proj(col("Calendario", "Mês"), True)]},
-                 "Values": {"projections": [proj(med("Serie", "Sigla do status"))]}},
-          objects={"values": [{"properties": {"backColor": {"solid": {"color": {"expr": med("Serie", "Cor de fundo do status")}}},
-                                              "fontColor": {"solid": {"color": {"expr": med("Serie", "Cor do status")}}}},
-                               "selector": seletor}],
-                   "rowHeaders": [{"properties": {"wordWrap": lit(False)}}],
-                   "subTotals": [{"properties": {"rowSubtotals": lit(False), "columnSubtotals": lit(False)}}],
-                   "columnWidth": [{"properties": {"value": lit(36.0)}, "selector": seletor}]},
-          container=titulo("Mapa multitemporal (mês × regra)"), chave="mapa")
+    p.add(GUID_MAPA, 16, 154, 1248, 552,
+          query={"sistema": {"projections": [proj(col("Regras", "sistema"))]},
+                 "regra": {"projections": [proj(col("Regras", "rotulo"))]},
+                 "mes": {"projections": [proj(col("Calendario", "Início do mês"))]},
+                 "status": {"projections": [proj(med("Serie", "Pior status (ordem)"))]},
+                 "dicas": {"projections": [proj(med("Serie", "Pior status")), proj(med("Serie", "Avaliações")),
+                                           proj(med("Serie", "Dias Não atende"))]}},
+          container=titulo("Mapa multitemporal (mês × regra)"), chave="mapa_visual")
     return p
 
 
@@ -516,7 +516,17 @@ def gerar_relatorio(base: Path) -> None:
                                       "datasetReference": {"byPath": {"path": f"../{NOME}.SemanticModel"}}})
     d = rp / "definition"
     escrever(d / "version.json", {"$schema": f"{SCHEMA}/item/report/definition/versionMetadata/1.0.0/schema.json", "version": "2.0.0"})
-    tema_base = Path(__file__).resolve().parent / "pbip_recursos" / "CY24SU10.json"
+    tema_base = RECURSOS / "CY24SU10.json"
+    # visual próprio: o .pbiviz é um zip com package.json e resources/<guid>.pbiviz.json, gravados como estão
+    pacotes = sorted(RECURSOS.glob(f"{GUID_MAPA}.*.pbiviz"))
+    if not pacotes:
+        sys.exit(f"[erro] pacote do visual {GUID_MAPA} não encontrado em {RECURSOS}")
+    with zipfile.ZipFile(pacotes[-1]) as z:
+        for nome in z.namelist():
+            if not nome.endswith("/"):
+                destino = rp / "CustomVisuals" / GUID_MAPA / nome
+                destino.parent.mkdir(parents=True, exist_ok=True)
+                destino.write_bytes(z.read(nome))
     escrever(rp / "StaticResources" / "SharedResources" / "BaseThemes" / "CY24SU10.json", tema_base.read_text(encoding="utf-8"))
     escrever(rp / "StaticResources" / "RegisteredResources" / "TemaSOE.json", tema())
     escrever(d / "report.json", {
@@ -527,7 +537,9 @@ def gerar_relatorio(base: Path) -> None:
             {"name": "SharedResources", "type": "SharedResources",
              "items": [{"name": "CY24SU10", "path": "BaseThemes/CY24SU10.json", "type": "BaseTheme"}]},
             {"name": "RegisteredResources", "type": "RegisteredResources",
-             "items": [{"name": "TemaSOE.json", "path": "TemaSOE.json", "type": "CustomTheme"}]}],
+             "items": [{"name": "TemaSOE.json", "path": "TemaSOE.json", "type": "CustomTheme"}]},
+            {"name": GUID_MAPA, "type": "CustomVisual",
+             "items": [{"name": f"{GUID_MAPA}.pbiviz.json", "path": f"{GUID_MAPA}.pbiviz.json", "type": "CustomVisualMetadata"}]}],
         "settings": {"useStylableVisualContainerHeader": True, "defaultFilterActionIsDataFilter": True,
                      "defaultDrillFilterOtherVisuals": True, "allowChangeFilterTypes": True, "useEnhancedTooltips": True},
     })
@@ -544,7 +556,7 @@ def gerar_relatorio(base: Path) -> None:
 
 def main():
     base = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "powerbi"
-    for sub in (f"{NOME}.SemanticModel/definition", f"{NOME}.Report/definition"):
+    for sub in (f"{NOME}.SemanticModel/definition", f"{NOME}.Report/definition", f"{NOME}.Report/CustomVisuals"):
         if (base / sub).exists():
             shutil.rmtree(base / sub)  # regenera do zero: visuais e tabelas removidos do script somem do projeto
     escrever(base / f"{NOME}.pbip", {"$schema": f"{SCHEMA}/pbip/pbipProperties/1.0.0/schema.json", "version": "1.0",

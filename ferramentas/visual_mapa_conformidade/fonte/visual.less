@@ -1,0 +1,75 @@
+.mc {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    font-family: "Segoe UI", wf_segoe-ui_normal, Arial, sans-serif;
+    font-size: 12px; color: #1F2A30; background: #FFFFFF;
+}
+.mc-legenda {
+    display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center;
+    padding: 4px 4px 6px; border-bottom: 1px solid #E3E8EB;
+}
+.mc-item, .mc-limpa {
+    display: inline-flex; align-items: center; gap: 5px;
+    border: 1px solid transparent; border-radius: 4px; background: none;
+    padding: 2px 6px 2px 2px; font: inherit; color: inherit; cursor: pointer;
+}
+.mc-item:hover, .mc-limpa:hover { border-color: #C9D2D7; }
+.mc-item[aria-pressed="true"] { border-color: #1F2A30; background: #F1F4F6; }
+.mc-item-zero { opacity: .5; }
+.mc-item .mc-bloco { width: 22px; height: 18px; font-size: 11px; }
+.mc-item-n { color: #5B6B73; font-variant-numeric: tabular-nums; }
+.mc-limpa { padding: 2px 8px; color: #1F5FA8; text-decoration: underline; }
+
+.mc-rolagem { flex: 1 1 auto; overflow: auto; position: relative; }
+.mc-tabela { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.mc-tabela th, .mc-tabela td { padding: 0; }
+
+.mc-canto, .mc-mes {
+    position: sticky; top: 0; z-index: 2; background: #FFFFFF;
+    border-bottom: 1px solid #C9D2D7; height: 26px; font-weight: 600;
+}
+.mc-canto { left: 0; z-index: 3; text-align: left; padding-left: 6px; color: #5B6B73; }
+.mc-mes {
+    font-size: 11px; color: #3E4C53; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.mc-regra, .mc-grupo-nome {
+    position: sticky; left: 0; z-index: 1; background: #FFFFFF;
+    text-align: left; font-weight: 400;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    border-right: 1px solid #E3E8EB;
+}
+.mc-regra { padding: 0 6px 0 18px; height: 24px; }
+.mc-linha:hover .mc-regra, .mc-linha:hover td { background: #F4F7F8; }
+
+.mc-grupo-nome { background: #F1F4F6; height: 26px; padding-left: 2px; }
+.mc-grupo td { background: #F1F4F6; border-top: 1px solid #DDE3E6; }
+.mc-grupo th { border-top: 1px solid #DDE3E6; }
+.mc-abre {
+    border: none; background: none; font: inherit; font-weight: 600; color: #1F2A30;
+    cursor: pointer; padding: 2px 4px;
+}
+.mc-conta { color: #5B6B73; font-size: 11px; }
+
+.mc-cel, .mc-resumo { text-align: center; vertical-align: middle; }
+.mc-bloco {
+    display: flex; align-items: center; justify-content: center;
+    height: 20px; margin: 1px; border-radius: 3px;
+    font-size: 12px; font-weight: 700; line-height: 1;
+    transition: opacity .12s;
+}
+.mc-bloco-resumo { height: 16px; margin: 2px 4px; font-size: 10px; opacity: .85; }
+.mc-vazio { box-shadow: inset 0 0 0 1px #C9D2D7; font-weight: 400; }
+.mc-apagado { opacity: .12; }
+
+.mc-aviso { padding: 16px; color: #5B6B73; font-size: 13px; }
+
+.mc-dica {
+    display: none; position: absolute; z-index: 10; pointer-events: none;
+    background: #FFFFFF; border: 1px solid #C9D2D7; border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15); padding: 6px 8px; max-width: 360px;
+}
+.mc-dica-linha { display: flex; gap: 10px; justify-content: space-between; line-height: 1.5; }
+.mc-dica-nome { color: #5B6B73; }
+.mc-dica-valor { font-weight: 600; text-align: right; }
