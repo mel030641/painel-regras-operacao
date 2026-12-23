@@ -25,6 +25,9 @@ O parâmetro `UrlDados` (Transformar dados > Gerenciar parâmetros) aponta para 
 | Recorte | calculada (DAX) | recortes rápidos de período do painel web (Último dia, 7 dias, 30 dias, Mês atual, Mês anterior, Ano, Ano anterior, Todo o histórico), contados do último dado do ONS; filtra Calendario nos dois sentidos |
 | Eventos | eventos.csv | situações de controle de cheias e demais eventos cadastrados, por regra |
 | Faixas | faixas.csv | faixa operativa vigente por reservatório no último dia calculado |
+| Atos | atos.csv | atos complementares (outorga, comunicado, ofício, curva, valor mensal), um por regra |
+| AtosCobertura | atos_cobertura.csv | cobertura mensal de cada regra pelo cadastro de atos (ato, lacuna, sem) |
+| AtosRegra | atos_regra.csv | ato vigente no último dia calculado e próximo ato esperado, por regra |
 | Metadados | metadados.csv | data do cálculo e último dado do ONS |
 
 ## Medidas principais
@@ -46,8 +49,9 @@ Todas as páginas têm, no topo, o **Recorte** (como os botões de período do p
 2. **Regras**: uma linha por regra com a situação mais recente (data, valor apurado, limite, folga, situação) e os dias em Não atende, em Tolerância e a conformidade no período. Filtros de situação mais recente e de ato complementar.
 3. **Mapa de conformidade**: visual próprio "Mapa de conformidade SOE" (regra × mês, cor do pior status do mês, regras agrupadas por sistema, legenda clicável). O pacote fica em `Indicadores SOE.Report/CustomVisuals/` e a fonte em `ferramentas/visual_mapa_conformidade/`.
 4. **Ocorrências**: dias em Não atende (regras informativas fora), com as colunas da aba Ocorrências do painel web e a observação do dia.
-5. **Detalhe da regra**: série diária do valor apurado e do limite, eventos cadastrados e ficha da regra. Escolha uma regra no filtro.
-6. **Notas e documentos**: notas metodológicas do painel web e links para o painel web, o manual e o extrato em Excel.
+5. **Atos complementares**: situação por regra (ato vigente, meses sem ato no período, próximo ato esperado), calendário de cobertura regra × mês e lista de atos, como a aba do painel web. As três tabelas de atos ficam vazias até a primeira atualização do painel web depois da mesclagem, que passa a publicar os CSV.
+6. **Detalhe da regra**: série diária do valor apurado e do limite, eventos cadastrados e ficha da regra. Escolha uma regra no filtro.
+7. **Notas e documentos**: notas metodológicas do painel web e links para o painel web, o manual e o extrato em Excel.
 
 ## Layout
 

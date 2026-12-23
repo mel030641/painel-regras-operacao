@@ -69,8 +69,9 @@ TIPOS = {"text": ("string", "type text"), "int": ("int64", "Int64.Type"), "num":
          "date": ("dateTime", "type date"), "datetime": ("dateTime", "type datetime")}
 
 
-def tabela_csv(nome: str, arquivo: str, colunas: list[tuple], medidas: str = "", ocultas=()) -> str:
-    """colunas: (nome_coluna, tipo, descrição opcional)."""
+def tabela_csv(nome: str, arquivo: str, colunas: list[tuple], medidas: str = "", ocultas=(), tolerante=False) -> str:
+    """colunas: (nome_coluna, tipo, descrição opcional).
+    tolerante: arquivo novo que pode ainda não estar publicado; sem o arquivo (ou sem alguma coluna) a tabela fica vazia."""
     linhas = [f"table {q(nome)}", f"\tlineageTag: {gid('t', nome)}", ""]
     if medidas:
         linhas.append(medidas)
@@ -107,8 +108,12 @@ def tabela_csv(nome: str, arquivo: str, colunas: list[tuple], medidas: str = "",
         "\t\tmode: import",
         "\t\tsource =",
         "\t\t\t\tlet",
-        f'\t\t\t\t\tFonte = Csv.Document(Web.Contents(UrlDados, [RelativePath = "{arquivo}"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),',
-        "\t\t\t\t\tCabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),",
+        *([f'\t\t\t\t\tFonte = Csv.Document(Web.Contents(UrlDados, [RelativePath = "{arquivo}"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),',
+           "\t\t\t\t\tCabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),"] if not tolerante else [
+          "\t\t\t\t\tLido = try Table.Buffer(Table.PromoteHeaders(Csv.Document(Web.Contents(UrlDados, "
+          f'[RelativePath = "{arquivo}"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])) '
+          f"otherwise #table({{{', '.join(chr(34) + c[0] + chr(34) for c in colunas)}}}, {{}}),",
+          f"\t\t\t\t\tCabecalho = Table.SelectColumns(Lido, {{{', '.join(chr(34) + c[0] + chr(34) for c in colunas)}}}, MissingField.UseNull),"]),
         f"\t\t\t\t\tTipos = Table.TransformColumnTypes(Cabecalho, {{{tipos_m}}}, \"en-US\"){',' if dts else ''}{extra}",
         "\t\t\t\tin",
         f"\t\t\t\t\t{ultimo}",
@@ -188,6 +193,11 @@ COLS_EVENTOS = [("evento_id", "text"), ("tipo", "text"), ("regra_id", "text"), (
                 ("estado", "text"), ("obs", "text")]
 COLS_FAIXAS = [("reservatorio", "text"), ("periodo", "text"), ("faixa", "text"), ("indice_faixa", "int"), ("origem", "text"),
                ("vu_referencia", "num"), ("url", "text")]
+COLS_ATOS = [("ato_id", "text"), ("tipo", "text"), ("documento", "text"), ("data", "date"), ("sei", "text"), ("regra_id", "text"),
+             ("vigencia_inicio", "date"), ("vigencia_fim", "date"), ("efeito", "text"), ("citacao", "text")]
+COLS_COBERTURA = [("regra_id", "text"), ("mes", "date"), ("cobertura", "text", "ato = há ato vigente; lacuna = falta o ato; sem = mês não exige ato")]
+COLS_ATOS_REGRA = [("regra_id", "text"), ("ato_vigente", "text"), ("proximo_status", "text"), ("proximo_prazo", "date"),
+                   ("proximo_alvo", "text"), ("proximo_fonte", "text"), ("proximo_periodicidade", "text")]
 COLS_META = [("gerado_em", "datetime"), ("periodo_inicio", "date"), ("periodo_fim", "date"), ("ultimo_dado_ons", "date")]
 
 
@@ -311,7 +321,7 @@ def gerar_modelo(base: Path) -> None:
                                        "version": "4.2", "settings": {}})
     d = sm / "definition"
     escrever(d / "database.tmdl", "database\n\tcompatibilityLevel: 1601\n\n")
-    tabelas = ["Regras", "Serie", "Status", "Calendario", "Recorte", "Eventos", "Faixas", "Metadados"]
+    tabelas = ["Regras", "Serie", "Status", "Calendario", "Recorte", "Eventos", "Faixas", "Atos", "AtosCobertura", "AtosRegra", "Metadados"]
     escrever(d / "model.tmdl", "\n".join([
         "model Model",
         "\tculture: pt-BR",
@@ -324,7 +334,7 @@ def gerar_modelo(base: Path) -> None:
         "",
         "annotation __PBI_TimeIntelligenceEnabled = 0",
         "",
-        'annotation PBI_QueryOrder = ["UrlDados","Regras","Serie","Eventos","Faixas","Metadados"]',
+        'annotation PBI_QueryOrder = ["UrlDados","Regras","Serie","Eventos","Faixas","Atos","AtosCobertura","AtosRegra","Metadados"]',
         "",
         'annotation PBI_ProTooling = ["DevMode"]',
         "",
@@ -356,11 +366,23 @@ def gerar_modelo(base: Path) -> None:
     escrever(t / "Eventos.tmdl", tabela_csv("Eventos", "eventos.csv", COLS_EVENTOS))
     escrever(t / "Faixas.tmdl", tabela_csv("Faixas", "faixas.csv", COLS_FAIXAS))
     escrever(t / "Metadados.tmdl", tabela_csv("Metadados", "metadados.csv", COLS_META))
+    rotulo_st = ('SWITCH(SELECTEDVALUE(AtosRegra[proximo_status]), "em_dia", "Em dia", "aguardando", "Aguardando", "atrasado", "Atrasado", '
+                 '"eventual", "Eventual", "sem", "Sem ato esperado", SELECTEDVALUE(AtosRegra[proximo_status]))')
+    escrever(t / "Atos.tmdl", tabela_csv("Atos", "atos.csv", COLS_ATOS, tolerante=True,
+                                         medidas=medida("Nº de atos", "DISTINCTCOUNT(Atos[ato_id])", "#,0", "5. Atos")))
+    escrever(t / "AtosCobertura.tmdl", tabela_csv("AtosCobertura", "atos_cobertura.csv", COLS_COBERTURA, tolerante=True, medidas=(
+        medida("Cobertura do mês", 'VAR c = MAX(AtosCobertura[cobertura])\nRETURN SWITCH(c, "lacuna", "✗", "ato", "✓", "sem", "·")',
+               None, "5. Atos", "✓ ato vigente no mês; ✗ lacuna (dia em Parâmetro pendente); · mês sem exigência de ato")
+        + medida("Meses sem ato", 'CALCULATE(COUNTROWS(AtosCobertura), AtosCobertura[cobertura] = "lacuna")', "#,0", "5. Atos"))))
+    escrever(t / "AtosRegra.tmdl", tabela_csv("AtosRegra", "atos_regra.csv", COLS_ATOS_REGRA, tolerante=True,
+                                              medidas=medida("Próximo ato (situação)", rotulo_st, None, "5. Atos")))
     escrever(t / "Status.tmdl", tabela_status())
     escrever(t / "Calendario.tmdl", tabela_calendario())
     escrever(t / "Recorte.tmdl", tabela_recorte())
     rel = [("Recorte", "Data", "Calendario", "Data", "ambos"),("Serie", "regra_id", "Regras", "regra_id", True), ("Serie", "data", "Calendario", "Data", True),
-           ("Serie", "status", "Status", "status", True), ("Eventos", "regra_id", "Regras", "regra_id", True)]
+           ("Serie", "status", "Status", "status", True), ("Eventos", "regra_id", "Regras", "regra_id", True),
+           ("Atos", "regra_id", "Regras", "regra_id", True), ("AtosCobertura", "regra_id", "Regras", "regra_id", True),
+           ("AtosCobertura", "mes", "Calendario", "Data", True), ("AtosRegra", "regra_id", "Regras", "regra_id", True)]
     linhas = []
     for a, ca, b, cb, ativo in rel:
         linhas += [f"relationship {gid('r', a, ca, b, cb)}"]
@@ -678,6 +700,37 @@ def pagina_regra() -> Pagina:
     return p
 
 
+def pagina_atos() -> Pagina:
+    """Equivalente à aba Atos complementares do painel web (situação por regra, calendário de cobertura e lista de atos)."""
+    p = Pagina("atos", "Atos complementares", altura=2100)
+    cabecalho(p, "atos fora da resolução que fixam ou alteram o limite de uma regra")
+    x = filtros_tempo(p)
+    segmentador(p, x, Y_FILTROS, 230, 70, "Regras", "sistema", "Sistema hídrico", chave="sistema", sincronia="sistema")
+    segmentador(p, x + 242, Y_FILTROS, 250, 70, "Atos", "tipo", "Tipo de ato", chave="tipo")
+    segmentador(p, x + 504, Y_FILTROS, 1264 - (x + 504), 70, "Regras", "rotulo", "Regra", chave="regra")
+    tabela(p, 16, Y_CONTEUDO, 1248, 520, [
+        (col("Regras", "rotulo"), 330, "Ponto / regra"), (col("Regras", "norma"), 150, "Norma"),
+        (col("AtosRegra", "ato_vigente"), 300, "Ato vigente no último dia calculado"),
+        (med("AtosCobertura", "Meses sem ato"), 80, "Meses sem ato no período"),
+        (med("AtosRegra", "Próximo ato (situação)"), 100, "Próximo ato"), (col("AtosRegra", "proximo_prazo"), 80, "Prazo"),
+        (col("AtosRegra", "proximo_alvo"), 170, "Esperado")], "Situação por regra", "situacao")
+    # calendário: regra × mês com ✓ (ato), ✗ (lacuna) e · (não exige)
+    p.add("pivotTable", 16, 690, 1248, 640,
+          query={"Rows": {"projections": [proj(col("Regras", "rotulo"), True, exibir="Regra")]},
+                 "Columns": {"projections": [proj(col("Calendario", "Início do mês"), True, exibir="Mês")]},
+                 "Values": {"projections": [proj(med("AtosCobertura", "Cobertura do mês"), exibir="Cobertura")]}},
+          objects={"columnHeaders": [{"properties": {"wordWrap": lit(True)}}],
+                   "rowHeaders": [{"properties": {"wordWrap": lit(True)}}],
+                   "subTotals": [{"properties": {"rowSubtotals": lit(False), "columnSubtotals": lit(False)}}]},
+          container=titulo("Calendário de cobertura (✓ ato vigente · ✗ falta o ato · · mês sem exigência)"), chave="calendario")
+    tabela(p, 16, 1342, 1248, 742, [
+        (col("Atos", "documento"), 200, "Documento"), (col("Atos", "data"), 76, "Data"), (col("Atos", "sei"), 90, "Nº SEI"),
+        (col("Atos", "tipo"), 90, "Tipo"), (col("Atos", "vigencia_inicio"), 76, "Vigência de"), (col("Atos", "vigencia_fim"), 76, "até"),
+        (col("Regras", "rotulo"), 210, "Regra"), (col("Atos", "efeito"), 160, "Efeito"), (col("Atos", "citacao"), 240, "Citação exibida no painel")],
+           "Lista de atos", "lista", sort=[{"field": col("Atos", "data"), "direction": "Descending"}])
+    return p
+
+
 NOTAS = [
     "Fontes primárias: ONS Dados Abertos (dados hidrológicos diários e horários por reservatório), SAR/ANA (Sistema Cantareira), "
     "SAISP/DAEE (postos do PCJ), boletins diários da Sala de Situação/ANA e painéis Power BI da SOE (faixas operativas).",
@@ -752,7 +805,7 @@ def gerar_relatorio(base: Path) -> None:
         "settings": {"useStylableVisualContainerHeader": True, "defaultFilterActionIsDataFilter": True,
                      "defaultDrillFilterOtherVisuals": True, "allowChangeFilterTypes": True, "useEnhancedTooltips": True},
     })
-    paginas = [pagina_sintese(), pagina_regras(), pagina_mapa(), pagina_ocorrencias(), pagina_regra(), pagina_notas()]
+    paginas = [pagina_sintese(), pagina_regras(), pagina_mapa(), pagina_ocorrencias(), pagina_atos(), pagina_regra(), pagina_notas()]
     escrever(d / "pages" / "pages.json", {"$schema": f"{SCHEMA}/item/report/definition/pagesMetadata/1.0.0/schema.json",
                                           "pageOrder": [p.nome for p in paginas], "activePageName": paginas[0].nome})
     for p in paginas:

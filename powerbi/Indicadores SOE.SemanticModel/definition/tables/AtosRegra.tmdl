@@ -1,0 +1,78 @@
+table AtosRegra
+	lineageTag: 5bb6bdc3-53ef-57d1-bbcb-e9b17b3a97bd
+
+	measure 'Próximo ato (situação)' = SWITCH(SELECTEDVALUE(AtosRegra[proximo_status]), "em_dia", "Em dia", "aguardando", "Aguardando", "atrasado", "Atrasado", "eventual", "Eventual", "sem", "Sem ato esperado", SELECTEDVALUE(AtosRegra[proximo_status]))
+		displayFolder: 5. Atos
+		lineageTag: 33bb0884-c36b-5629-b618-f9bbbcecfc3c
+
+
+	column regra_id
+		dataType: string
+		lineageTag: a9ef61ce-c1b4-5308-a539-dd41b8c23d98
+		summarizeBy: none
+		sourceColumn: regra_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ato_vigente
+		dataType: string
+		lineageTag: e01d53c5-fb81-51ac-8cc8-84220e0db2af
+		summarizeBy: none
+		sourceColumn: ato_vigente
+
+		annotation SummarizationSetBy = Automatic
+
+	column proximo_status
+		dataType: string
+		lineageTag: 397b548a-cbe3-588f-9fe2-90a9c63abf83
+		summarizeBy: none
+		sourceColumn: proximo_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column proximo_prazo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 3a1930e9-f22d-5e65-8926-c6425a51c081
+		summarizeBy: none
+		sourceColumn: proximo_prazo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column proximo_alvo
+		dataType: string
+		lineageTag: 881cf780-173e-5569-87b7-7ee6301bcf0b
+		summarizeBy: none
+		sourceColumn: proximo_alvo
+
+		annotation SummarizationSetBy = Automatic
+
+	column proximo_fonte
+		dataType: string
+		lineageTag: bb5f3f69-4071-5a56-83a6-cfe778c17a73
+		summarizeBy: none
+		sourceColumn: proximo_fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column proximo_periodicidade
+		dataType: string
+		lineageTag: 0217bcbe-f655-53fc-a7e4-1a7b00299a2b
+		summarizeBy: none
+		sourceColumn: proximo_periodicidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AtosRegra = m
+		mode: import
+		source =
+				let
+					Lido = try Table.Buffer(Table.PromoteHeaders(Csv.Document(Web.Contents(UrlDados, [RelativePath = "atos_regra.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])) otherwise #table({"regra_id", "ato_vigente", "proximo_status", "proximo_prazo", "proximo_alvo", "proximo_fonte", "proximo_periodicidade"}, {}),
+					Cabecalho = Table.SelectColumns(Lido, {"regra_id", "ato_vigente", "proximo_status", "proximo_prazo", "proximo_alvo", "proximo_fonte", "proximo_periodicidade"}, MissingField.UseNull),
+					Tipos = Table.TransformColumnTypes(Cabecalho, {{"regra_id", type text}, {"ato_vigente", type text}, {"proximo_status", type text}, {"proximo_prazo", type date}, {"proximo_alvo", type text}, {"proximo_fonte", type text}, {"proximo_periodicidade", type text}}, "en-US")
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

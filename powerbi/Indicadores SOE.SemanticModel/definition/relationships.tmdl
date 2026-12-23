@@ -18,3 +18,19 @@ relationship c639c1b5-c5c1-572b-ad4f-8f664fd88e53
 relationship 0ad3432e-0a85-571a-854b-66721cdae981
 	fromColumn: Eventos.regra_id
 	toColumn: Regras.regra_id
+
+relationship 18803f5f-d400-5f89-b385-d05cff5c0628
+	fromColumn: Atos.regra_id
+	toColumn: Regras.regra_id
+
+relationship b0d4bb72-93b7-5f7d-a320-a648c3b7c61c
+	fromColumn: AtosCobertura.regra_id
+	toColumn: Regras.regra_id
+
+relationship abb22426-a663-5f1b-844b-5a7e04286f2f
+	fromColumn: AtosCobertura.mes
+	toColumn: Calendario.Data
+
+relationship 8dbb67b8-7456-5fdd-88b0-37ad90ead2eb
+	fromColumn: AtosRegra.regra_id
+	toColumn: Regras.regra_id

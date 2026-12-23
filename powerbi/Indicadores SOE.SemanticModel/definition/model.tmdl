@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["UrlDados","Regras","Serie","Eventos","Faixas","Metadados"]
+annotation PBI_QueryOrder = ["UrlDados","Regras","Serie","Eventos","Faixas","Atos","AtosCobertura","AtosRegra","Metadados"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -20,6 +20,9 @@ ref table Calendario
 ref table Recorte
 ref table Eventos
 ref table Faixas
+ref table Atos
+ref table AtosCobertura
+ref table AtosRegra
 ref table Metadados
 
 ref cultureInfo pt-BR
