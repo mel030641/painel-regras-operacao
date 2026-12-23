@@ -1,0 +1,309 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "0d3dde76b26859eebb16",
+  "position": {
+    "x": 16,
+    "y": 194,
+    "z": 9000,
+    "height": 2490,
+    "width": 1248,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "sistema"
+                }
+              },
+              "queryRef": "Regras.sistema",
+              "nativeQueryRef": "sistema",
+              "displayName": "Sistema",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "rotulo"
+                }
+              },
+              "queryRef": "Regras.rotulo",
+              "nativeQueryRef": "rotulo",
+              "displayName": "Ponto de controle / regra",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "Norma da regra"
+                }
+              },
+              "queryRef": "Regras.Norma da regra",
+              "nativeQueryRef": "Norma da regra",
+              "displayName": "Norma"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "Data da situação"
+                }
+              },
+              "queryRef": "Regras.Data da situação",
+              "nativeQueryRef": "Data da situação",
+              "displayName": "Data"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "Valor apurado (último)"
+                }
+              },
+              "queryRef": "Regras.Valor apurado (último)",
+              "nativeQueryRef": "Valor apurado (último)",
+              "displayName": "Valor apurado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "Limite (último)"
+                }
+              },
+              "queryRef": "Regras.Limite (último)",
+              "nativeQueryRef": "Limite (último)",
+              "displayName": "Limite"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "Folga (última)"
+                }
+              },
+              "queryRef": "Regras.Folga (última)",
+              "nativeQueryRef": "Folga (última)",
+              "displayName": "Folga"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "Unidade da regra"
+                }
+              },
+              "queryRef": "Regras.Unidade da regra",
+              "nativeQueryRef": "Unidade da regra",
+              "displayName": "Unidade"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "Situação mais recente"
+                }
+              },
+              "queryRef": "Regras.Situação mais recente",
+              "nativeQueryRef": "Situação mais recente",
+              "displayName": "Situação"
+            },
+            {
+              "field": {
+                "SparklineData": {
+                  "Measure": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Serie"
+                        }
+                      },
+                      "Property": "Valor médio"
+                    }
+                  },
+                  "Groupings": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Calendario"
+                          }
+                        },
+                        "Property": "Data"
+                      }
+                    }
+                  ]
+                }
+              },
+              "queryRef": "Serie.Valor médio (minigráfico)",
+              "nativeQueryRef": "Série no período",
+              "displayName": "Série no período"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Dias Não atende"
+                }
+              },
+              "queryRef": "Serie.Dias Não atende",
+              "nativeQueryRef": "Dias Não atende",
+              "displayName": "Dias Não atende"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "ICG"
+                }
+              },
+              "queryRef": "Serie.ICG",
+              "nativeQueryRef": "ICG",
+              "displayName": "Conformidade"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "rowHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showExpandCollapseButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Regras por sistema hídrico'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

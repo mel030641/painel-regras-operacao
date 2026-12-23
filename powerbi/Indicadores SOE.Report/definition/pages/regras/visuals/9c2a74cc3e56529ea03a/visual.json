@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "9c2a74cc3e56529ea03a",
+  "position": {
+    "x": 16,
+    "y": 158,
+    "z": 8000,
+    "height": 30,
+    "width": 1248,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Clique no + do sistema para abrir as regras (botão direito > Expandir > Tudo abre todos). O minigráfico mostra o valor apurado no período.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

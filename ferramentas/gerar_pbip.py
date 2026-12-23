@@ -251,6 +251,18 @@ RETURN
     return "\n".join(out)
 
 
+# valores da situação mais recente, para a matriz da página Regras (em branco no nível do sistema)
+MEDIDAS_REGRA = "".join([
+    medida("Norma da regra", "SELECTEDVALUE(Regras[norma])", None, "6. Regra"),
+    medida("Data da situação", "SELECTEDVALUE(Regras[ultimo_data])", "dd/mm/yyyy", "6. Regra"),
+    medida("Valor apurado (último)", "SELECTEDVALUE(Regras[ultimo_valor])", "#,0.00", "6. Regra"),
+    medida("Limite (último)", "SELECTEDVALUE(Regras[ultimo_limite])", "#,0.00", "6. Regra"),
+    medida("Folga (última)", "SELECTEDVALUE(Regras[ultimo_folga])", "#,0.00", "6. Regra"),
+    medida("Unidade da regra", "SELECTEDVALUE(Regras[unidade])", None, "6. Regra"),
+    medida("Situação mais recente", "SELECTEDVALUE(Regras[ultimo_status])", None, "6. Regra"),
+])
+
+
 # recortes rápidos do painel web (web/painel.html, aplicarPreset): data de referência = último dado do ONS
 RECORTES = ["Último dia", "7 dias", "30 dias", "Mês atual", "Mês anterior", "Ano", "Ano anterior", "Todo o histórico"]
 RECORTE_PADRAO = "Ano"
@@ -360,7 +372,7 @@ def gerar_modelo(base: Path) -> None:
               f"\t\tdataType: string\n\t\tlineageTag: {gid('c', 'Regras', 'Escala temporal')}\n\t\tsummarizeBy: none\n\n"
               "\t\tannotation SummarizationSetBy = Automatic\n\n")
     escrever(t / "Regras.tmdl", tabela_csv("Regras", "regras.csv", COLS_REGRAS,
-                                           medidas=medida("Nº de regras", "COUNTROWS(Regras)", "#,0", "2. Contagens") + escala))
+                                           medidas=medida("Nº de regras", "COUNTROWS(Regras)", "#,0", "2. Contagens") + MEDIDAS_REGRA + escala))
     escrever(t / "Serie.tmdl", tabela_csv("Serie", "serie.csv", COLS_SERIE, medidas=MEDIDAS,
                                           ocultas=("ordem_status", "conta_icg", "conforme")))
     escrever(t / "Eventos.tmdl", tabela_csv("Eventos", "eventos.csv", COLS_EVENTOS))
@@ -619,23 +631,44 @@ def pagina_sintese() -> Pagina:
     return p
 
 
+def sparkline(medida_: dict, agrupar: dict) -> dict:
+    return {"SparklineData": {"Measure": medida_, "Groupings": [agrupar]}}
+
+
 def pagina_regras() -> Pagina:
-    """Equivalente à aba Regras do painel web: situação mais recente de cada regra e conformidade no período."""
-    p = Pagina("regras", "Regras", altura=2500)
-    cabecalho(p, "situação de cada regra e conformidade no período")
+    """Equivalente à aba Regras do painel web: sistemas que abrem nas regras, situação mais recente, minigráfico da série
+    no período e conformidade."""
+    p = Pagina("regras", "Regras", altura=2700)
+    cabecalho(p, "regras por sistema hídrico: situação mais recente, série e conformidade no período")
     x = filtros_tempo(p)
     segmentador(p, x, Y_FILTROS, 230, 70, "Regras", "sistema", "Sistema hídrico", chave="sistema", sincronia="sistema")
     segmentador(p, x + 242, Y_FILTROS, 250, 70, "Regras", "ultimo_status", "Situação mais recente", chave="ultimo")
     segmentador(p, x + 504, Y_FILTROS, 1264 - (x + 504), 70, "Regras", "complementar", "Ato complementar (1 = sim)",
                 chave="compl")
-    campos = [(col("Regras", "sistema"), 104, "Sistema"), (col("Regras", "rotulo"), 390, "Ponto de controle / regra"),
-              (col("Regras", "Escala temporal"), 96, "Escala"), (col("Regras", "ultimo_data"), 80, "Data"),
-              (col("Regras", "ultimo_valor"), 70, "Valor apurado"), (col("Regras", "ultimo_limite"), 62, "Limite"),
-              (col("Regras", "ultimo_folga"), 58, "Folga"), (col("Regras", "unidade"), 56, "Unidade"),
-              (col("Regras", "ultimo_status"), 100, "Situação"), (med("Serie", "Dias Não atende"), 70, "Dias Não atende"),
-              (med("Serie", "Dias Tolerância"), 70, "Dias Tolerância"), (med("Serie", "ICG"), 60, "Conformidade")]
-    tabela(p, 16, Y_CONTEUDO, 1248, 2500 - Y_CONTEUDO - 16, campos, "Regras por sistema hídrico (situação mais recente e conformidade no período)",
-           "regras", sort=[{"field": col("Regras", "sistema"), "direction": "Ascending"}])
+    texto(p, 16, Y_CONTEUDO, 1248, 30, [("Clique no + do sistema para abrir as regras (botão direito > Expandir > Tudo abre todos). "
+                                         "O minigráfico mostra o valor apurado no período.", "10pt", False)], "dica")
+    valores = [(med("Regras", "Norma da regra"), "Norma"), (med("Regras", "Data da situação"), "Data"),
+               (med("Regras", "Valor apurado (último)"), "Valor apurado"), (med("Regras", "Limite (último)"), "Limite"),
+               (med("Regras", "Folga (última)"), "Folga"), (med("Regras", "Unidade da regra"), "Unidade"),
+               (med("Regras", "Situação mais recente"), "Situação"),
+               (sparkline(med("Serie", "Valor médio"), col("Calendario", "Data")), "Série no período"),
+               (med("Serie", "Dias Não atende"), "Dias Não atende"), (med("Serie", "ICG"), "Conformidade")]
+    projs = []
+    for campo, nome in valores:
+        if "SparklineData" in campo:
+            projs.append({"field": campo, "queryRef": "Serie.Valor médio (minigráfico)", "nativeQueryRef": "Série no período",
+                          "displayName": nome})
+        else:
+            projs.append(proj(campo, exibir=nome))
+    p.add("pivotTable", 16, Y_CONTEUDO + 36, 1248, 2700 - Y_CONTEUDO - 52,
+          query={"Rows": {"projections": [proj(col("Regras", "sistema"), True, exibir="Sistema"),
+                                          proj(col("Regras", "rotulo"), True, exibir="Ponto de controle / regra")]},
+                 "Values": {"projections": projs}},
+          objects={"rowHeaders": [{"properties": {"wordWrap": lit(True), "showExpandCollapseButtons": lit(True)}}],
+                   "columnHeaders": [{"properties": {"wordWrap": lit(True)}}],
+                   "values": [{"properties": {"wordWrap": lit(True)}}],
+                   "subTotals": [{"properties": {"rowSubtotals": lit(True)}}]},
+          container=titulo("Regras por sistema hídrico"), chave="regras_matriz")
     return p
 
 
