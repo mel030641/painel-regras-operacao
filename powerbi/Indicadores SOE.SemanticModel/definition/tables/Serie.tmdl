@@ -50,6 +50,26 @@ table Serie
 		displayFolder: 2. Contagens
 		lineageTag: 481753b1-936a-56a4-a3a3-7e9dcde4c0ee
 
+	measure 'Cartão dias Não atende' = COALESCE([Dias Não atende], 0)
+		formatString: #,0
+		displayFolder: 4. Cartões
+		lineageTag: 3f25f944-5c2e-51b0-80b2-aea3001b6ca3
+
+	measure 'Cartão dias Tolerância' = COALESCE([Dias Tolerância], 0)
+		formatString: #,0
+		displayFolder: 4. Cartões
+		lineageTag: 8ac409e5-e960-5ae4-800e-6f29e0178bcd
+
+	measure 'Cartão dias em Controle de Cheias' = COALESCE([Dias em Controle de Cheias], 0)
+		formatString: #,0
+		displayFolder: 4. Cartões
+		lineageTag: 418ec1ac-5572-5df9-ad61-f27b9b277e1e
+
+	measure 'Cartão regras com Não atende' = COALESCE([Regras com não atendimento], 0)
+		formatString: #,0
+		displayFolder: 4. Cartões
+		lineageTag: 371961b4-751a-597a-925c-b64766d13cad
+
 	/// 1 = Não atende, 2 = Tolerância, 3 = Atende, 4 = Controle de Cheias, 5 = Em curso, 6 = Parâmetro pendente, 7 = Sem dado, 8 = Não se aplica
 	measure 'Pior status (ordem)' = MIN(Serie[ordem_status])
 		formatString: 0
@@ -58,44 +78,51 @@ table Serie
 
 	measure 'Pior status' =
 			VAR o = [Pior status (ordem)]
-			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[status], Status[ordem], o))
+			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[status], 'Status'[ordem], o))
 		displayFolder: 3. Mapa
 		lineageTag: 9ccf0695-7bcc-5d97-95bd-cb50725b68e1
 
 	measure 'Sigla do status' =
 			VAR o = [Pior status (ordem)]
-			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[sigla], Status[ordem], o))
+			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[sigla], 'Status'[ordem], o))
 		displayFolder: 3. Mapa
 		lineageTag: 344d2407-02fe-545f-bbc7-a2fa0082407c
 
 	measure 'Cor do status' =
 			VAR o = [Pior status (ordem)]
-			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[cor], Status[ordem], o))
+			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[cor], 'Status'[ordem], o))
 		displayFolder: 3. Mapa
 		lineageTag: e56f3d38-4a6a-5d9b-81a4-dcfa53568699
 
 	measure 'Cor de fundo do status' =
 			VAR o = [Pior status (ordem)]
-			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE(Status[cor_fundo], Status[ordem], o))
+			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[cor_fundo], 'Status'[ordem], o))
 		displayFolder: 3. Mapa
 		lineageTag: 5f28dcf7-8f34-5577-9eae-31e01685dde2
 
 	/// Valor apurado (média no período selecionado)
-	measure Valor = AVERAGE(Serie[valor])
+	measure 'Valor médio' = AVERAGE(Serie[valor])
 		formatString: #,0.00
 		displayFolder: 4. Série
-		lineageTag: 1a5e9119-b67d-527f-9774-706e4907dfbf
+		lineageTag: 92c84f2e-6cdf-5e6e-809f-6d06bda3a25f
 
 	/// Limite da regra (média no período selecionado)
-	measure Limite = AVERAGE(Serie[limite])
+	measure 'Limite médio' = AVERAGE(Serie[limite])
 		formatString: #,0.00
 		displayFolder: 4. Série
-		lineageTag: b88bb8cd-1fab-50f7-bab8-3394067c0e41
+		lineageTag: 8055e636-645c-5e75-8569-142acc9f4782
 
-	measure Folga = AVERAGE(Serie[folga])
+	measure 'Folga média' = AVERAGE(Serie[folga])
 		formatString: #,0.00
 		displayFolder: 4. Série
-		lineageTag: 9742fa5e-667d-553c-9891-8776ca1d0481
+		lineageTag: c62445d3-aa51-5e8d-b71e-a819033e8199
+
+	measure 'Período selecionado' =
+			VAR i = MIN(Calendario[Data])
+			VAR f = MAX(Calendario[Data])
+			RETURN "Período: " & FORMAT(i, "dd/mm/yyyy") & " a " & FORMAT(f, "dd/mm/yyyy") & " · " & SELECTEDVALUE(Recorte[Recorte], "intervalo livre")
+		displayFolder: 0. Painel
+		lineageTag: 96067303-afa0-5c8c-b838-d75f52340131
 
 	measure 'Atualizado em' =
 			VAR g = MAX(Metadados[gerado_em])

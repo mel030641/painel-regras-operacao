@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "60206f8d566a52d4b1c6",
+  "name": "2221ec12cd635f4998c9",
   "position": {
     "x": 16,
-    "y": 154,
-    "z": 7000,
-    "height": 552,
+    "y": 690,
+    "z": 10000,
+    "height": 640,
     "width": 1248,
-    "tabOrder": 7000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -23,26 +23,12 @@
                       "Entity": "Regras"
                     }
                   },
-                  "Property": "sistema"
-                }
-              },
-              "queryRef": "Regras.sistema",
-              "nativeQueryRef": "sistema",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Regras"
-                    }
-                  },
                   "Property": "rotulo"
                 }
               },
               "queryRef": "Regras.rotulo",
               "nativeQueryRef": "rotulo",
+              "displayName": "Regra",
               "active": true
             }
           ]
@@ -57,11 +43,12 @@
                       "Entity": "Calendario"
                     }
                   },
-                  "Property": "Mês"
+                  "Property": "Início do mês"
                 }
               },
-              "queryRef": "Calendario.Mês",
-              "nativeQueryRef": "Mês",
+              "queryRef": "Calendario.Início do mês",
+              "nativeQueryRef": "Início do mês",
+              "displayName": "Mês",
               "active": true
             }
           ]
@@ -73,65 +60,31 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Serie"
+                      "Entity": "AtosCobertura"
                     }
                   },
-                  "Property": "Sigla do status"
+                  "Property": "Cobertura do mês"
                 }
               },
-              "queryRef": "Serie.Sigla do status",
-              "nativeQueryRef": "Sigla do status"
+              "queryRef": "AtosCobertura.Cobertura do mês",
+              "nativeQueryRef": "Cobertura do mês",
+              "displayName": "Cobertura"
             }
           ]
         }
       }
     },
     "objects": {
-      "values": [
+      "columnHeaders": [
         {
           "properties": {
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Serie"
-                        }
-                      },
-                      "Property": "Cor de fundo do status"
-                    }
-                  }
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Serie"
-                        }
-                      },
-                      "Property": "Cor do status"
-                    }
-                  }
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "Serie.Sigla do status"
           }
         }
       ],
@@ -141,7 +94,7 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -167,29 +120,6 @@
             }
           }
         }
-      ],
-      "columnWidth": [
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "36.0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "Serie.Sigla do status"
-          }
-        }
       ]
     },
     "visualContainerObjects": {
@@ -206,7 +136,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mapa multitemporal (mês × regra)'"
+                  "Value": "'Calendário de cobertura (✓ ato vigente · ✗ falta o ato · · mês sem exigência)'"
                 }
               }
             }

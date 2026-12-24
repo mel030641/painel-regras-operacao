@@ -3,10 +3,10 @@
   "name": "4fa7b35a473a5442a771",
   "position": {
     "x": 16,
-    "y": 8,
+    "y": 4,
     "z": 1000,
-    "height": 56,
-    "width": 820,
+    "height": 68,
+    "width": 850,
     "tabOrder": 1000
   },
   "visual": {
@@ -21,7 +21,7 @@
                   {
                     "value": "Conformidade das regras de operação de reservatórios",
                     "textStyle": {
-                      "fontSize": "18pt",
+                      "fontSize": "16pt",
                       "fontWeight": "bold",
                       "color": "#1F2A30"
                     }
@@ -33,7 +33,7 @@
                   {
                     "value": "SOE/ANA · dias em Não atende (regras de acompanhamento fora)",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "color": "#1F2A30"
                     }
                   }

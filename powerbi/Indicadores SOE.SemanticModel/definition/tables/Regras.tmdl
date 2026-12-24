@@ -6,6 +6,45 @@ table Regras
 		displayFolder: 2. Contagens
 		lineageTag: ef7580d4-f343-501e-b785-f49a9942c12e
 
+	measure 'Norma da regra' = SELECTEDVALUE(Regras[norma])
+		displayFolder: 6. Regra
+		lineageTag: 3f56dbb4-6f8b-59d3-8a4f-701c8a3cc90e
+
+	measure 'Data da situação' = SELECTEDVALUE(Regras[ultimo_data])
+		formatString: dd/mm/yyyy
+		displayFolder: 6. Regra
+		lineageTag: 85d5ddb4-2b2c-5735-91fb-0677e6fe43df
+
+	measure 'Valor apurado (último)' = SELECTEDVALUE(Regras[ultimo_valor])
+		formatString: #,0.00
+		displayFolder: 6. Regra
+		lineageTag: 03ddbbfa-d2a4-535c-8e00-e4c07aae6b72
+
+	measure 'Limite (último)' = SELECTEDVALUE(Regras[ultimo_limite])
+		formatString: #,0.00
+		displayFolder: 6. Regra
+		lineageTag: 5ded3baa-6b11-5c3c-a43d-37b5c5c53515
+
+	measure 'Folga (última)' = SELECTEDVALUE(Regras[ultimo_folga])
+		formatString: #,0.00
+		displayFolder: 6. Regra
+		lineageTag: f6cf300e-adbe-5749-be59-2e193d05f4a4
+
+	measure 'Unidade da regra' = SELECTEDVALUE(Regras[unidade])
+		displayFolder: 6. Regra
+		lineageTag: 93b0fa32-be4e-586a-8854-fe58a86d455a
+
+	measure 'Situação mais recente' = SELECTEDVALUE(Regras[ultimo_status])
+		displayFolder: 6. Regra
+		lineageTag: fb043a6a-33d8-5b50-9c24-5417c1524f5d
+
+	column 'Escala temporal' = SWITCH(Regras[frequencia], "horaria", "Intradiária (horária)", "diaria", "Diária", "semanal", "Semana operativa", "mensal", "Mensal", "anual", "Anual", "periodo", "Período sazonal", Regras[frequencia])
+		dataType: string
+		lineageTag: 17f75e49-400d-5c51-8f44-651e99876f3b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 
 	/// Identificador da regra (src/regras.py)
 	column regra_id

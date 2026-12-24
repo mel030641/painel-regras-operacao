@@ -1,0 +1,279 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "895f7d47b00c5a4b8db8",
+  "position": {
+    "x": 16,
+    "y": 158,
+    "z": 9000,
+    "height": 520,
+    "width": 1248,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "rotulo"
+                }
+              },
+              "queryRef": "Regras.rotulo",
+              "nativeQueryRef": "rotulo",
+              "displayName": "Ponto / regra"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "norma"
+                }
+              },
+              "queryRef": "Regras.norma",
+              "nativeQueryRef": "norma",
+              "displayName": "Norma"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AtosRegra"
+                    }
+                  },
+                  "Property": "ato_vigente"
+                }
+              },
+              "queryRef": "AtosRegra.ato_vigente",
+              "nativeQueryRef": "ato_vigente",
+              "displayName": "Ato vigente no último dia calculado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AtosCobertura"
+                    }
+                  },
+                  "Property": "Meses sem ato"
+                }
+              },
+              "queryRef": "AtosCobertura.Meses sem ato",
+              "nativeQueryRef": "Meses sem ato",
+              "displayName": "Meses sem ato no período"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AtosRegra"
+                    }
+                  },
+                  "Property": "Próximo ato (situação)"
+                }
+              },
+              "queryRef": "AtosRegra.Próximo ato (situação)",
+              "nativeQueryRef": "Próximo ato (situação)",
+              "displayName": "Próximo ato"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AtosRegra"
+                    }
+                  },
+                  "Property": "proximo_prazo"
+                }
+              },
+              "queryRef": "AtosRegra.proximo_prazo",
+              "nativeQueryRef": "proximo_prazo",
+              "displayName": "Prazo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "AtosRegra"
+                    }
+                  },
+                  "Property": "proximo_alvo"
+                }
+              },
+              "queryRef": "AtosRegra.proximo_alvo",
+              "nativeQueryRef": "proximo_alvo",
+              "displayName": "Esperado"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "330.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Regras.rotulo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "150.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Regras.norma"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "300.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AtosRegra.ato_vigente"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AtosCobertura.Meses sem ato"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AtosRegra.Próximo ato (situação)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AtosRegra.proximo_prazo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "170.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "AtosRegra.proximo_alvo"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Situação por regra'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

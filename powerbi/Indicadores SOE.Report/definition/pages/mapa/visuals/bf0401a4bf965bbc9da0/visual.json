@@ -3,10 +3,10 @@
   "name": "bf0401a4bf965bbc9da0",
   "position": {
     "x": 16,
-    "y": 8,
+    "y": 4,
     "z": 1000,
-    "height": 56,
-    "width": 820,
+    "height": 68,
+    "width": 850,
     "tabOrder": 1000
   },
   "visual": {
@@ -21,7 +21,7 @@
                   {
                     "value": "Conformidade das regras de operação de reservatórios",
                     "textStyle": {
-                      "fontSize": "18pt",
+                      "fontSize": "16pt",
                       "fontWeight": "bold",
                       "color": "#1F2A30"
                     }
@@ -31,9 +31,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "SOE/ANA · pior status do mês por regra (✗ Não atende · ! Tolerância · ✓ Atende · CC Controle de Cheias)",
+                    "value": "SOE/ANA · conformidade por regra e período, como o mapa multitemporal do painel web",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "color": "#1F2A30"
                     }
                   }

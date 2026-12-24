@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "2cbfa79886245397b22f",
   "position": {
-    "x": 16,
-    "y": 72,
-    "z": 3000,
+    "x": 208,
+    "y": 76,
+    "z": 5000,
     "height": 70,
-    "width": 400,
-    "tabOrder": 3000
+    "width": 330,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendario"
+                      "Entity": "Recorte"
                     }
                   },
                   "Property": "Data"
                 }
               },
-              "queryRef": "Calendario.Data",
+              "queryRef": "Recorte.Data",
               "nativeQueryRef": "Data",
               "active": true
             }
@@ -48,43 +48,14 @@
           }
         }
       ],
-      "general": [
+      "header": [
         {
           "properties": {
-            "filter": {
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "c",
-                    "Entity": "Calendario",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "Comparison": {
-                        "ComparisonKind": 2,
-                        "Left": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "c"
-                              }
-                            },
-                            "Property": "Data"
-                          }
-                        },
-                        "Right": {
-                          "Literal": {
-                            "Value": "datetime'2025-01-01T00:00:00'"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
               }
             }
           }
@@ -105,13 +76,18 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Período'"
+                  "Value": "'Ajuste fino das datas (opcional)'"
                 }
               }
             }
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "periodo",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   }

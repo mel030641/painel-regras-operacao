@@ -1,0 +1,109 @@
+table Atos
+	lineageTag: 7ab2e1bd-e464-55ec-b875-b7d0f57ec9ac
+
+	measure 'Nº de atos' = DISTINCTCOUNT(Atos[ato_id])
+		formatString: #,0
+		displayFolder: 5. Atos
+		lineageTag: 1da57459-dd4f-5c66-816e-92dcbbc1dd12
+
+
+	column ato_id
+		dataType: string
+		lineageTag: 5dce0e8a-39af-599e-9705-cd1452154bd2
+		summarizeBy: none
+		sourceColumn: ato_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 6c299806-e792-5193-935f-98e4ca2233d8
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column documento
+		dataType: string
+		lineageTag: a24f3142-5c3d-50f7-a938-19df83cd9aaa
+		summarizeBy: none
+		sourceColumn: documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ae54fbe0-7170-5acd-9954-8af7b6d69367
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sei
+		dataType: string
+		lineageTag: 5c48c142-54f1-55f9-8dce-7b21b6fb791d
+		summarizeBy: none
+		sourceColumn: sei
+
+		annotation SummarizationSetBy = Automatic
+
+	column regra_id
+		dataType: string
+		lineageTag: c2984a5c-61ca-533d-89d1-d9e016ac980e
+		summarizeBy: none
+		sourceColumn: regra_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vigencia_inicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: abd8ce66-575c-57f6-b7d1-bd9429532f61
+		summarizeBy: none
+		sourceColumn: vigencia_inicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column vigencia_fim
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 316441f7-6bcf-515d-9165-9d5b470f18cc
+		summarizeBy: none
+		sourceColumn: vigencia_fim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column efeito
+		dataType: string
+		lineageTag: 11a045e2-e0cc-5208-b9c9-5b061744fd75
+		summarizeBy: none
+		sourceColumn: efeito
+
+		annotation SummarizationSetBy = Automatic
+
+	column citacao
+		dataType: string
+		lineageTag: 386e2dcd-1eba-5f39-b607-451cea2fd3d5
+		summarizeBy: none
+		sourceColumn: citacao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Atos = m
+		mode: import
+		source =
+				let
+					Lido = try Table.Buffer(Table.PromoteHeaders(Csv.Document(Web.Contents(UrlDados, [RelativePath = "atos.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])) otherwise #table({"ato_id", "tipo", "documento", "data", "sei", "regra_id", "vigencia_inicio", "vigencia_fim", "efeito", "citacao"}, {}),
+					Cabecalho = Table.SelectColumns(Lido, {"ato_id", "tipo", "documento", "data", "sei", "regra_id", "vigencia_inicio", "vigencia_fim", "efeito", "citacao"}, MissingField.UseNull),
+					Tipos = Table.TransformColumnTypes(Cabecalho, {{"ato_id", type text}, {"tipo", type text}, {"documento", type text}, {"data", type date}, {"sei", type text}, {"regra_id", type text}, {"vigencia_inicio", type date}, {"vigencia_fim", type date}, {"efeito", type text}, {"citacao", type text}}, "en-US")
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

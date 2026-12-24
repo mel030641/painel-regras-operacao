@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "7af11a72cf6a5bb9a76a",
   "position": {
-    "x": 16,
-    "y": 72,
-    "z": 3000,
+    "x": 208,
+    "y": 76,
+    "z": 5000,
     "height": 70,
-    "width": 400,
-    "tabOrder": 3000
+    "width": 330,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendario"
+                      "Entity": "Recorte"
                     }
                   },
                   "Property": "Data"
                 }
               },
-              "queryRef": "Calendario.Data",
+              "queryRef": "Recorte.Data",
               "nativeQueryRef": "Data",
               "active": true
             }
@@ -42,6 +42,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Between'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -63,13 +76,18 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Período'"
+                  "Value": "'Ajuste fino das datas (opcional)'"
                 }
               }
             }
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "periodo",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   }

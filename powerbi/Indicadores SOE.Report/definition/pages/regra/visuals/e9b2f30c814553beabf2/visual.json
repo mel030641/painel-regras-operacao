@@ -3,11 +3,11 @@
   "name": "e9b2f30c814553beabf2",
   "position": {
     "x": 16,
-    "y": 256,
-    "z": 9000,
-    "height": 270,
+    "y": 250,
+    "z": 11000,
+    "height": 300,
     "width": 1248,
-    "tabOrder": 9000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "lineChart",
@@ -42,11 +42,11 @@
                       "Entity": "Serie"
                     }
                   },
-                  "Property": "Valor"
+                  "Property": "Valor médio"
                 }
               },
-              "queryRef": "Serie.Valor",
-              "nativeQueryRef": "Valor"
+              "queryRef": "Serie.Valor médio",
+              "nativeQueryRef": "Valor médio"
             },
             {
               "field": {
@@ -56,11 +56,11 @@
                       "Entity": "Serie"
                     }
                   },
-                  "Property": "Limite"
+                  "Property": "Limite médio"
                 }
               },
-              "queryRef": "Serie.Limite",
-              "nativeQueryRef": "Limite"
+              "queryRef": "Serie.Limite médio",
+              "nativeQueryRef": "Limite médio"
             }
           ]
         }

@@ -1,0 +1,63 @@
+table Recorte
+	lineageTag: 40e2d692-5d6f-5153-997f-098f1332eb19
+
+	column Recorte
+		dataType: string
+		isNameInferred
+		lineageTag: 4eaa2933-ec93-5b7a-8379-769fda25d437
+		summarizeBy: none
+		sourceColumn: [Recorte]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		isNameInferred
+		formatString: 0
+		isHidden
+		lineageTag: fbd2479a-a79a-5a03-b992-6ef8be9aab5c
+		summarizeBy: none
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		isNameInferred
+		formatString: dd/mm/yyyy
+		lineageTag: 3f766540-f05f-51cf-bd2c-68b57c98f09f
+		summarizeBy: none
+		sourceColumn: [Data]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Recorte = calculated
+		mode: import
+		source =
+				VAR i0 = COALESCE(MIN(Serie[data]), DATE(2017, 10, 1))
+				VAR ref = COALESCE(MAX(Metadados[ultimo_dado_ons]), MAX(Serie[data]), i0)
+				VAR iniMes = DATE(YEAR(ref), MONTH(ref), 1)
+				VAR fimMesAnt = iniMes - 1
+				VAR iniMesAnt = DATE(YEAR(fimMesAnt), MONTH(fimMesAnt), 1)
+				VAR a = YEAR(ref)
+				VAR recortes =
+				    UNION(
+				        ROW("Recorte", "Último dia", "Ordem", 1, "Ini", ref, "Fim", ref),
+				        ROW("Recorte", "7 dias", "Ordem", 2, "Ini", ref - 6, "Fim", ref),
+				        ROW("Recorte", "30 dias", "Ordem", 3, "Ini", ref - 29, "Fim", ref),
+				        ROW("Recorte", "Mês atual", "Ordem", 4, "Ini", iniMes, "Fim", ref),
+				        ROW("Recorte", "Mês anterior", "Ordem", 5, "Ini", iniMesAnt, "Fim", fimMesAnt),
+				        ROW("Recorte", "Ano", "Ordem", 6, "Ini", DATE(a, 1, 1), "Fim", ref),
+				        ROW("Recorte", "Ano anterior", "Ordem", 7, "Ini", DATE(a - 1, 1, 1), "Fim", DATE(a - 1, 12, 31)),
+				        ROW("Recorte", "Todo o histórico", "Ordem", 8, "Ini", i0, "Fim", ref)
+				    )
+				RETURN
+				    SELECTCOLUMNS(
+				        GENERATE(recortes, CALENDAR(MAX(i0, [Ini]), MAX(i0, [Fim]))),
+				        "Recorte", [Recorte],
+				        "Ordem", [Ordem],
+				        "Data", [Date]
+				    )

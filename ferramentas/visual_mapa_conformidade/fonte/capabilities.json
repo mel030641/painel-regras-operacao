@@ -1,0 +1,40 @@
+{
+    "dataRoles": [
+        { "displayName": "Sistema", "name": "sistema", "kind": "Grouping", "description": "Opcional. Agrupa as regras por sistema hídrico." },
+        { "displayName": "Regra", "name": "regra", "kind": "Grouping", "description": "Uma linha da matriz por regra." },
+        { "displayName": "Data", "name": "data", "kind": "Grouping", "description": "Dia da avaliação. As colunas seguem o período: mensal acima de 45 dias, semana operativa de 11 a 45 dias, diária até 10 dias." },
+        { "displayName": "Mês (versão anterior)", "name": "mes", "kind": "Grouping", "description": "Compatibilidade com a versão 1: usado no lugar de Data quando Data não é informada." },
+        { "displayName": "Pior status (ordem)", "name": "status", "kind": "Measure", "description": "Inteiro de 1 a 9: 1 Não atende, 2 Tolerância, 3 Atende, 4 Controle de Cheias, 5 Em curso, 6 Parâmetro pendente, 7 Sem dado, 8 Não se aplica, 9 Outro." },
+        { "displayName": "Avaliações", "name": "aval", "kind": "Measure", "description": "Dias-regra avaliados (Atende, Tolerância ou Não atende)." },
+        { "displayName": "Dias Não atende", "name": "nao", "kind": "Measure", "description": "Dias-regra em Não atende." },
+        { "displayName": "Dias Tolerância", "name": "tol", "kind": "Measure", "description": "Dias-regra em Tolerância." },
+        { "displayName": "Dicas de ferramenta", "name": "dicas", "kind": "Measure", "description": "Não usado nesta versão (mantido por compatibilidade)." }
+    ],
+    "dataViewMappings": [
+        {
+            "conditions": [
+                { "sistema": { "max": 1 }, "regra": { "max": 1 }, "data": { "max": 1 }, "mes": { "max": 1 }, "status": { "max": 1 },
+                  "aval": { "max": 1 }, "nao": { "max": 1 }, "tol": { "max": 1 } }
+            ],
+            "table": {
+                "rows": {
+                    "select": [
+                        { "for": { "in": "sistema" } },
+                        { "for": { "in": "regra" } },
+                        { "for": { "in": "data" } },
+                        { "for": { "in": "mes" } },
+                        { "for": { "in": "status" } },
+                        { "for": { "in": "aval" } },
+                        { "for": { "in": "nao" } },
+                        { "for": { "in": "tol" } },
+                        { "for": { "in": "dicas" } }
+                    ],
+                    "dataReductionAlgorithm": { "window": { "count": 30000 } }
+                }
+            }
+        }
+    ],
+    "objects": {},
+    "tooltips": { "supportedTypes": { "default": true, "canvas": true }, "roles": ["dicas"] },
+    "privileges": []
+}

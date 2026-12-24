@@ -7,6 +7,9 @@ Saídas (pasta <site>/powerbi, publicadas no GitHub Pages junto com o painel):
   mensal.csv       fato agregado: avaliações por regra, mês e status (mesma contagem do ICG do painel web)
   eventos.csv      situações declaradas e demais eventos cadastrados (controle de cheias etc.)
   faixas.csv       faixa operativa vigente por reservatório no último dia calculado
+  atos.csv         atos complementares que fixam limite (outorga, comunicado, ofício, curva, valor mensal), um por regra
+  atos_cobertura.csv  cobertura mensal de cada regra pelo cadastro de atos (ato, lacuna, sem)
+  atos_regra.csv   ato vigente no último dia calculado e próximo ato esperado, por regra
   metadados.csv    data de geração, período e último dado do ONS
 
 Critérios (iguais aos do painel web, web/painel.html):
@@ -107,6 +110,39 @@ def linhas_faixas(painel: dict):
                _txt(fx.get("origem")), _num(fx.get("vu_ref")), _txt(fx.get("url"))]
 
 
+def _atos_limite(painel: dict) -> list[dict]:
+    """Atos que fixam limite de regra; situações declaradas (controle de cheias) ficam de fora, como na aba do painel web."""
+    return [a for a in painel.get("atos_complementares") or [] if not (a.get("efeito") or {}).get("situacao")]
+
+
+def linhas_atos(painel: dict):
+    for a in _atos_limite(painel):
+        v = a.get("vigencia") or {}
+        for rid in a.get("regras") or [""]:
+            yield [_txt(a.get("id")), _txt(a.get("tipo")), _txt(a.get("documento")), _txt(a.get("data")), _txt(a.get("sei")), rid,
+                   _txt(v.get("inicio")), _txt(v.get("fim")), _txt(a.get("efeito_txt")), _txt(a.get("citacao"))]
+
+
+def linhas_cobertura(painel: dict):
+    for r in painel["regras"]:
+        for mes, c in sorted((r.get("cobertura_atos") or {}).items()):
+            yield [r["id"], f"{mes}-01", _txt(c)]
+
+
+def linhas_atos_regra(painel: dict):
+    """Uma linha por regra com ato complementar: ato vigente no último dia calculado e próximo ato esperado."""
+    ref = _txt(painel.get("ultimo_dado_ons") or (painel.get("periodo") or ["", ""])[1])
+    atos = _atos_limite(painel)
+    for r in painel["regras"]:
+        p = r.get("proximo_ato") or {}
+        if not (r.get("complementar") or p or r.get("cobertura_atos")):
+            continue
+        vig = [a for a in atos if r["id"] in (a.get("regras") or [])
+               and ((a.get("vigencia") or {}).get("inicio") or "0000-01-01") <= ref <= ((a.get("vigencia") or {}).get("fim") or "9999-12-31")]
+        yield [r["id"], "; ".join(_txt(a.get("documento")) for a in vig), _txt(p.get("status")), _txt(p.get("prazo")),
+               _txt(p.get("alvo")), _txt(p.get("fonte")), _txt(p.get("periodicidade"))]
+
+
 def main():
     painel_p = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "data" / "painel.json"
     site = Path(sys.argv[2]) if len(sys.argv) > 2 else RAIZ / "_site"
@@ -125,6 +161,11 @@ def main():
         "mensal.csv": (["regra_id", "mes", "status", "dias", "informativa"], linhas_mensal(painel)),
         "eventos.csv": (["evento_id", "tipo", "regra_id", "inicio", "fim", "estado", "obs"], linhas_eventos(painel)),
         "faixas.csv": (["reservatorio", "periodo", "faixa", "indice_faixa", "origem", "vu_referencia", "url"], linhas_faixas(painel)),
+        "atos.csv": (["ato_id", "tipo", "documento", "data", "sei", "regra_id", "vigencia_inicio", "vigencia_fim", "efeito", "citacao"],
+                     linhas_atos(painel)),
+        "atos_cobertura.csv": (["regra_id", "mes", "cobertura"], linhas_cobertura(painel)),
+        "atos_regra.csv": (["regra_id", "ato_vigente", "proximo_status", "proximo_prazo", "proximo_alvo", "proximo_fonte",
+                            "proximo_periodicidade"], linhas_atos_regra(painel)),
         "metadados.csv": (["gerado_em", "periodo_inicio", "periodo_fim", "ultimo_dado_ons"],
                           [[_txt(painel.get("gerado_em")), *(painel.get("periodo") or ["", ""]), _txt(painel.get("ultimo_dado_ons"))]]),
     }

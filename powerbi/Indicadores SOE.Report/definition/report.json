@@ -42,6 +42,17 @@
           "type": "CustomTheme"
         }
       ]
+    },
+    {
+      "name": "mapaSOE01",
+      "type": "CustomVisual",
+      "items": [
+        {
+          "name": "mapaSOE01.pbiviz.json",
+          "path": "mapaSOE01.pbiviz.json",
+          "type": "CustomVisualMetadata"
+        }
+      ]
     }
   ],
   "settings": {

@@ -3,11 +3,11 @@
   "name": "5fe07ca7923a59e5bfb7",
   "position": {
     "x": 16,
-    "y": 538,
-    "z": 10000,
-    "height": 168,
-    "width": 620,
-    "tabOrder": 10000
+    "y": 562,
+    "z": 12000,
+    "height": 130,
+    "width": 1248,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "tableEx",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Eventos.inicio",
-              "nativeQueryRef": "inicio"
+              "nativeQueryRef": "inicio",
+              "displayName": "Início"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Eventos.fim",
-              "nativeQueryRef": "fim"
+              "nativeQueryRef": "fim",
+              "displayName": "Fim"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "Eventos.tipo",
-              "nativeQueryRef": "tipo"
+              "nativeQueryRef": "tipo",
+              "displayName": "Tipo"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "Eventos.estado",
-              "nativeQueryRef": "estado"
+              "nativeQueryRef": "estado",
+              "displayName": "Estado"
             },
             {
               "field": {
@@ -83,11 +87,112 @@
                 }
               },
               "queryRef": "Eventos.obs",
-              "nativeQueryRef": "obs"
+              "nativeQueryRef": "obs",
+              "displayName": "Observação"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Eventos.inicio"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Eventos.fim"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "170.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Eventos.tipo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "200.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Eventos.estado"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "660.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Eventos.obs"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

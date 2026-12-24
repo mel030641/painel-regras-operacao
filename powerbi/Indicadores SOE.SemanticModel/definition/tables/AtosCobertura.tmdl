@@ -1,0 +1,55 @@
+table AtosCobertura
+	lineageTag: 6ff9d85e-9def-5374-9b87-df8f8645f2af
+
+	/// ✓ ato vigente no mês; ✗ lacuna (dia em Parâmetro pendente); · mês sem exigência de ato
+	measure 'Cobertura do mês' =
+			VAR c = MAX(AtosCobertura[cobertura])
+			RETURN SWITCH(c, "lacuna", "✗", "ato", "✓", "sem", "·")
+		displayFolder: 5. Atos
+		lineageTag: 3814ae38-4785-58c8-b096-904b75d62fd2
+
+	measure 'Meses sem ato' = CALCULATE(COUNTROWS(AtosCobertura), AtosCobertura[cobertura] = "lacuna")
+		formatString: #,0
+		displayFolder: 5. Atos
+		lineageTag: 9bc8a9e7-f4a5-5e0d-8ea0-7b3cd2334c6f
+
+
+	column regra_id
+		dataType: string
+		lineageTag: f9c99a52-d3d0-5985-bee8-e93150f39bf0
+		summarizeBy: none
+		sourceColumn: regra_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 8541379c-4042-5804-8dbe-027e7110a617
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// ato = há ato vigente; lacuna = falta o ato; sem = mês não exige ato
+	column cobertura
+		dataType: string
+		lineageTag: ae61b210-c9b5-524f-a414-5208f1464c62
+		summarizeBy: none
+		sourceColumn: cobertura
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AtosCobertura = m
+		mode: import
+		source =
+				let
+					Lido = try Table.Buffer(Table.PromoteHeaders(Csv.Document(Web.Contents(UrlDados, [RelativePath = "atos_cobertura.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])) otherwise #table({"regra_id", "mes", "cobertura"}, {}),
+					Cabecalho = Table.SelectColumns(Lido, {"regra_id", "mes", "cobertura"}, MissingField.UseNull),
+					Tipos = Table.TransformColumnTypes(Cabecalho, {{"regra_id", type text}, {"mes", type date}, {"cobertura", type text}}, "en-US")
+				in
+					Tipos
+
+	annotation PBI_ResultType = Table

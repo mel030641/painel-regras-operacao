@@ -3,11 +3,11 @@
   "name": "0b8eb076758b54b6bda2",
   "position": {
     "x": 652,
-    "y": 154,
-    "z": 7000,
-    "height": 90,
+    "y": 158,
+    "z": 9000,
+    "height": 80,
     "width": 306,
-    "tabOrder": 7000
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Serie"
                     }
                   },
-                  "Property": "Dias Tolerância"
+                  "Property": "Cartão dias Tolerância"
                 }
               },
-              "queryRef": "Serie.Dias Tolerância",
-              "nativeQueryRef": "Dias Tolerância"
+              "queryRef": "Serie.Cartão dias Tolerância",
+              "nativeQueryRef": "Cartão dias Tolerância"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26.0D"
+                  "Value": "24.0D"
                 }
               }
             }
@@ -53,7 +53,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
