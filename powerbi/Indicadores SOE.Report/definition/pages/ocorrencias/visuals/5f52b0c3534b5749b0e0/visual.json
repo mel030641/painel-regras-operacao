@@ -76,7 +76,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Período'"
+                  "Value": "'Ajuste fino das datas (opcional)'"
                 }
               }
             }

@@ -552,8 +552,9 @@ def filtros_tempo(p: Pagina, largura_periodo=330):
     """Recorte rápido (como os botões do painel web) e intervalo de datas; os dois ficam sincronizados entre as páginas."""
     segmentador(p, 16, Y_FILTROS, 180, 70, "Recorte", "Recorte", "Recorte", chave="recorte", unico=True,
                 sincronia="recorte", valor_inicial=RECORTE_PADRAO)
-    # o intervalo fica em Recorte[Data]: a caixa de datas mostra o início e o fim do recorte escolhido
-    segmentador(p, 208, Y_FILTROS, largura_periodo, 70, "Recorte", "Data", "Período", "Between", "periodo", sincronia="periodo")
+    # ajuste fino dentro do recorte; a caixa de datas do Power BI não acompanha o recorte, por isso o período efetivo
+    # aparece no cartão "Período selecionado" do cabeçalho
+    segmentador(p, 208, Y_FILTROS, largura_periodo, 70, "Recorte", "Data", "Ajuste fino das datas (opcional)", "Between", "periodo", sincronia="periodo")
     return 208 + largura_periodo + 12
 
 
