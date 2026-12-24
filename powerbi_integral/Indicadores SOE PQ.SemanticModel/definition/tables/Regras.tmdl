@@ -217,8 +217,8 @@ table Regras
 		annotation SummarizationSetBy = Automatic
 
 	column ultimo_data =
-			VAR id = Regras[regra_id]
-			VAR s = FILTER(Serie, Serie[regra_id] = id)
+			VAR rid = Regras[regra_id]
+			VAR s = FILTER(Serie, Serie[regra_id] = rid)
 			VAR d1 = MAXX(FILTER(s, Serie[status] <> "Sem dado"), Serie[data])
 			RETURN IF(ISBLANK(d1), MAXX(s, Serie[data]), d1)
 		dataType: dateTime
@@ -231,9 +231,9 @@ table Regras
 		annotation UnderlyingDateTimeDataType = Date
 
 	column ultimo_status =
-			VAR id = Regras[regra_id]
+			VAR rid = Regras[regra_id]
 			VAR d = Regras[ultimo_data]
-			RETURN MAXX(FILTER(Serie, Serie[regra_id] = id && Serie[data] = d), Serie[status])
+			RETURN MAXX(FILTER(Serie, Serie[regra_id] = rid && Serie[data] = d), Serie[status])
 		dataType: string
 		lineageTag: 521d6143-9cc6-5d03-8a3b-8c73313e6f17
 		summarizeBy: none
@@ -241,9 +241,9 @@ table Regras
 		annotation SummarizationSetBy = Automatic
 
 	column ultimo_valor =
-			VAR id = Regras[regra_id]
+			VAR rid = Regras[regra_id]
 			VAR d = Regras[ultimo_data]
-			RETURN MAXX(FILTER(Serie, Serie[regra_id] = id && Serie[data] = d), Serie[valor])
+			RETURN MAXX(FILTER(Serie, Serie[regra_id] = rid && Serie[data] = d), Serie[valor])
 		dataType: double
 		formatString: #,0.00
 		lineageTag: 88131907-02f4-501d-ba03-2eba4ad189e6
@@ -252,9 +252,9 @@ table Regras
 		annotation SummarizationSetBy = Automatic
 
 	column ultimo_limite =
-			VAR id = Regras[regra_id]
+			VAR rid = Regras[regra_id]
 			VAR d = Regras[ultimo_data]
-			RETURN MAXX(FILTER(Serie, Serie[regra_id] = id && Serie[data] = d), Serie[limite])
+			RETURN MAXX(FILTER(Serie, Serie[regra_id] = rid && Serie[data] = d), Serie[limite])
 		dataType: double
 		formatString: #,0.00
 		lineageTag: 8c91b4b4-6b43-5474-bd94-fb151b2d4db5
@@ -263,9 +263,9 @@ table Regras
 		annotation SummarizationSetBy = Automatic
 
 	column ultimo_folga =
-			VAR id = Regras[regra_id]
+			VAR rid = Regras[regra_id]
 			VAR d = Regras[ultimo_data]
-			RETURN MAXX(FILTER(Serie, Serie[regra_id] = id && Serie[data] = d), Serie[folga])
+			RETURN MAXX(FILTER(Serie, Serie[regra_id] = rid && Serie[data] = d), Serie[folga])
 		dataType: double
 		formatString: #,0.00
 		lineageTag: 292c68d4-434a-5354-9f19-89be20b502cd
@@ -274,9 +274,9 @@ table Regras
 		annotation SummarizationSetBy = Automatic
 
 	column ultimo_obs =
-			VAR id = Regras[regra_id]
+			VAR rid = Regras[regra_id]
 			VAR d = Regras[ultimo_data]
-			RETURN MAXX(FILTER(Serie, Serie[regra_id] = id && Serie[data] = d), Serie[obs])
+			RETURN MAXX(FILTER(Serie, Serie[regra_id] = rid && Serie[data] = d), Serie[obs])
 		dataType: string
 		lineageTag: ae322a13-9cf6-59f6-be41-e9b9c60a3756
 		summarizeBy: none

@@ -10,7 +10,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["DataInicio","HorarioInicio","SaispInicio","DataFim","Base","N","Vazia","IdsOnsDiario","IdsOnsHorario","RidsFaixa","FaixasCfg","FaixasPublicadas","RegrasDef","RegrasInfo","DeflOns","OnsDiario","OnsHorario","Sabesp","Saisp","Series","SerieDe","FaixaDia","Avaliar","Regras","Serie"]
+annotation PBI_QueryOrder = ["DataInicio","HorarioInicio","SaispInicio","LerSaisp","DataFim","Base","N","Vazia","IdsOnsDiario","IdsOnsHorario","RidsFaixa","FaixasCfg","FaixasPublicadas","RegrasDef","RegrasInfo","DeflOns","OnsDiario","OnsHorario","Sabesp","Saisp","Series","SerieDe","FaixaDia","Avaliar","Regras","Serie"]
 
 annotation PBI_ProTooling = ["DevMode"]
 

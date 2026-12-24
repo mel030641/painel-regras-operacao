@@ -31,6 +31,7 @@ Todas são públicas e anônimas: no primeiro acesso, o Power BI Desktop pede a 
 |---|---|---|
 | `DataInicio` | 01/10/2017 | Primeiro dia avaliado |
 | `HorarioInicio` | 01/10/2017 | Primeiro mês lido no arquivo horário do ONS |
+| `LerSaisp` | verdadeiro | Com falso, o SAISP não é consultado e as 6 regras do PCJ ficam em “Sem dado” |
 | `SaispInicio` | 01/01/2025 | Primeiro dia lido no SAISP (consultas de 4 dias; histórico longo deixa a atualização lenta) |
 
 ## Consultas

@@ -129,7 +129,7 @@ COLS_REGRAS_I = g.COLS_REGRAS[:18] + [
     ("sujeita_cheias", "int", "1 = regra que muda quando o ONS declara controle de cheias (aviso nos dias Não atende)")]
 CALCULADAS_REGRAS = [  # situação mais recente: último dia com resultado (ignora "Sem dado"), como src/calculo.py
     ("ultimo_data", "dateTime", "dd/mm/yyyy",
-     "VAR id = Regras[regra_id]\nVAR s = FILTER(Serie, Serie[regra_id] = id)\n"
+     "VAR rid = Regras[regra_id]\nVAR s = FILTER(Serie, Serie[regra_id] = rid)\n"
      "VAR d1 = MAXX(FILTER(s, Serie[status] <> \"Sem dado\"), Serie[data])\nRETURN IF(ISBLANK(d1), MAXX(s, Serie[data]), d1)"),
     ("ultimo_status", "string", None, "status"),
     ("ultimo_valor", "double", "#,0.00", "valor"),
@@ -221,6 +221,8 @@ def expressoes(sel: list[dict]) -> tuple[str, list[str]]:
         ("SaispInicio", "#date({}, {}, {})".format(*SAISP_INICIO), "Date",
          "Primeiro dia lido no SAISP (consultas de 4 dias; histórico longo deixa a atualização lenta). "
          "Antes dele, as regras do PCJ ficam em Sem dado.", "Date"),
+        ("LerSaisp", "true", "Logical",
+         "Lê o SAISP (postos do PCJ). Com false, as 6 regras do SAISP ficam em Sem dado e o SAISP não é consultado.", "True/False"),
         ("DataFim", "Date.From(DateTimeZone.SwitchZone(DateTimeZone.FixedUtcNow(), -3))", "Date",
          "Último dia avaliado: hoje, no horário de Brasília.", None),
         ("Base", "#date(Date.Year(DataInicio), 1, 1)", "Date",
@@ -317,8 +319,8 @@ def colunas_calculadas_regras() -> str:
     out = []
     for nome, dt, fmt, expr in CALCULADAS_REGRAS:
         if "\n" not in expr:  # valor do último dia
-            expr = ("VAR id = Regras[regra_id]\nVAR d = Regras[ultimo_data]\n"
-                    f"RETURN MAXX(FILTER(Serie, Serie[regra_id] = id && Serie[data] = d), Serie[{expr}])")
+            expr = ("VAR rid = Regras[regra_id]\nVAR d = Regras[ultimo_data]\n"
+                    f"RETURN MAXX(FILTER(Serie, Serie[regra_id] = rid && Serie[data] = d), Serie[{expr}])")
         out.append(f"\tcolumn {nome} =\n" + "\n".join("\t\t\t" + ln for ln in expr.split("\n")))
         out.append(f"\t\tdataType: {dt}")
         if fmt:
