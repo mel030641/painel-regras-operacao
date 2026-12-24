@@ -5,7 +5,7 @@
     "x": 16,
     "y": 158,
     "z": 8000,
-    "height": 2050,
+    "height": 2090,
     "width": 1248,
     "tabOrder": 8000
   },
@@ -49,7 +49,7 @@
             }
           ]
         },
-        "mes": {
+        "data": {
           "projections": [
             {
               "field": {
@@ -59,11 +59,11 @@
                       "Entity": "Calendario"
                     }
                   },
-                  "Property": "Início do mês"
+                  "Property": "Data"
                 }
               },
-              "queryRef": "Calendario.Início do mês",
-              "nativeQueryRef": "Início do mês"
+              "queryRef": "Calendario.Data",
+              "nativeQueryRef": "Data"
             }
           ]
         },
@@ -85,22 +85,8 @@
             }
           ]
         },
-        "dicas": {
+        "aval": {
           "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Serie"
-                    }
-                  },
-                  "Property": "Pior status"
-                }
-              },
-              "queryRef": "Serie.Pior status",
-              "nativeQueryRef": "Pior status"
-            },
             {
               "field": {
                 "Measure": {
@@ -114,7 +100,11 @@
               },
               "queryRef": "Serie.Avaliações",
               "nativeQueryRef": "Avaliações"
-            },
+            }
+          ]
+        },
+        "nao": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -128,6 +118,24 @@
               },
               "queryRef": "Serie.Dias Não atende",
               "nativeQueryRef": "Dias Não atende"
+            }
+          ]
+        },
+        "tol": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Dias Tolerância"
+                }
+              },
+              "queryRef": "Serie.Dias Tolerância",
+              "nativeQueryRef": "Dias Tolerância"
             }
           ]
         }
@@ -147,7 +155,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mapa multitemporal (mês × regra)'"
+                  "Value": "'Mapa multitemporal (regra × período)'"
                 }
               }
             }

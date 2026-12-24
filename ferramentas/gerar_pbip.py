@@ -673,21 +673,22 @@ def pagina_regras() -> Pagina:
 
 
 # mapa: 71 regras em 11 sistemas, com linhas de 24-26 px; a página cresce para o visual mostrar tudo sem rolagem
-ALTURA_MAPA = 2050
+ALTURA_MAPA = 2090
 
 
 def pagina_mapa() -> Pagina:
     p = Pagina("mapa", "Mapa de conformidade", altura=Y_CONTEUDO + ALTURA_MAPA + 16)
-    cabecalho(p, "pior status do mês por regra (✗ Não atende · ! Tolerância · ✓ Atende · CC Controle de Cheias)")
+    cabecalho(p, "conformidade por regra e período, como o mapa multitemporal do painel web")
     filtros_padrao(p)
     p.add(GUID_MAPA, 16, Y_CONTEUDO, 1248, ALTURA_MAPA,
           query={"sistema": {"projections": [proj(col("Regras", "sistema"))]},
                  "regra": {"projections": [proj(col("Regras", "rotulo"))]},
-                 "mes": {"projections": [proj(col("Calendario", "Início do mês"))]},
+                 "data": {"projections": [proj(col("Calendario", "Data"))]},
                  "status": {"projections": [proj(med("Serie", "Pior status (ordem)"))]},
-                 "dicas": {"projections": [proj(med("Serie", "Pior status")), proj(med("Serie", "Avaliações")),
-                                           proj(med("Serie", "Dias Não atende"))]}},
-          container=titulo("Mapa multitemporal (mês × regra)"), chave="mapa_visual")
+                 "aval": {"projections": [proj(med("Serie", "Avaliações"))]},
+                 "nao": {"projections": [proj(med("Serie", "Dias Não atende"))]},
+                 "tol": {"projections": [proj(med("Serie", "Dias Tolerância"))]}},
+          container=titulo("Mapa multitemporal (regra × período)"), chave="mapa_visual")
     return p
 
 
