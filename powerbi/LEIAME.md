@@ -55,7 +55,7 @@ Todas as páginas têm, no topo, o **Recorte** (como os botões de período do p
 
 ## Layout
 
-- As páginas usam "ajustar à largura" e têm altura própria (Síntese 1.330 px, Regras 2.500 px, Mapa 2.224 px, Ocorrências 1.000 px, Detalhe 830 px), para os visuais mostrarem todo o conteúdo sem barra de rolagem. A tabela de Ocorrências mantém a rolagem vertical, porque lista milhares de dias.
+- As páginas usam "ajustar à largura" e têm altura própria (Síntese 1.330 px, Regras 2.700 px, Mapa 2.264 px, Atos 2.100 px, Ocorrências 1.000 px, Detalhe 830 px), para os visuais mostrarem todo o conteúdo sem barra de rolagem. A tabela de Ocorrências mantém a rolagem vertical, porque lista milhares de dias.
 - Tabelas com largura fixa por coluna e quebra de linha; o gerador para com erro se as colunas não couberem no visual.
 
 ## Manutenção
