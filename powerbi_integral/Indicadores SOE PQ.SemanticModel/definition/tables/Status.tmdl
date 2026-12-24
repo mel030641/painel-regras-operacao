@@ -1,0 +1,55 @@
+table Status
+	lineageTag: ddd6cc4a-99c2-570a-9322-f37fcaa490b0
+
+	column status
+		dataType: string
+		isNameInferred
+		lineageTag: 92dcf8c4-2ea5-523d-836e-4440d9064b28
+		summarizeBy: none
+		sourceColumn: [status]
+		sortByColumn: ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem
+		dataType: int64
+		isNameInferred
+		lineageTag: 3e2a36e9-fd37-5987-be55-3173fc520158
+		summarizeBy: none
+		sourceColumn: [ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	column cor
+		dataType: string
+		isNameInferred
+		lineageTag: e14332f2-d6e0-5a6b-9333-ea56d036a399
+		summarizeBy: none
+		sourceColumn: [cor]
+
+		annotation SummarizationSetBy = Automatic
+
+	column cor_fundo
+		dataType: string
+		isNameInferred
+		lineageTag: 237d72a6-8cc5-5ec2-9a7a-17c5f8eafefc
+		summarizeBy: none
+		sourceColumn: [cor_fundo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla
+		dataType: string
+		isNameInferred
+		lineageTag: 6382065e-042c-538a-863b-868a3aff7007
+		summarizeBy: none
+		sourceColumn: [sigla]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Status = calculated
+		mode: import
+		source =
+				DATATABLE("status", STRING, "ordem", INTEGER, "cor", STRING, "cor_fundo", STRING, "sigla", STRING, {{"Não atende", 1, "#C62F2F", "#F8DEDE", "✗"}, {"Tolerância", 2, "#B97800", "#FBEFD2", "!"}, {"Atende", 3, "#0C8A2E", "#DFF2E3", "✓"}, {"Controle de Cheias", 4, "#1F5FA8", "#DDE9F7", "CC"}, {"Em curso", 5, "#5B6B73", "#EEF2F4", "…"}, {"Parâmetro pendente", 6, "#7A6FA8", "#E9EDEF", "PP"}, {"Sem dado", 7, "#8A969D", "#F4F6F7", "SD"}, {"Não se aplica", 8, "#C9D1D5", "#FFFFFF", ""}, {"Outro", 9, "#B4BEC3", "#FFFFFF", "?"}})
+
+	annotation PBI_Id = 2f93b98bf601527b91c0

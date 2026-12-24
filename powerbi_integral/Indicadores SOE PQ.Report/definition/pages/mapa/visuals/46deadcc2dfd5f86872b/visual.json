@@ -1,0 +1,168 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "46deadcc2dfd5f86872b",
+  "position": {
+    "x": 16,
+    "y": 158,
+    "z": 9000,
+    "height": 1700,
+    "width": 1248,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "mapaSOE01",
+    "query": {
+      "queryState": {
+        "sistema": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "sistema"
+                }
+              },
+              "queryRef": "Regras.sistema",
+              "nativeQueryRef": "sistema"
+            }
+          ]
+        },
+        "regra": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "rotulo"
+                }
+              },
+              "queryRef": "Regras.rotulo",
+              "nativeQueryRef": "rotulo"
+            }
+          ]
+        },
+        "data": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Data"
+                }
+              },
+              "queryRef": "Calendario.Data",
+              "nativeQueryRef": "Data"
+            }
+          ]
+        },
+        "status": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Pior status (ordem)"
+                }
+              },
+              "queryRef": "Serie.Pior status (ordem)",
+              "nativeQueryRef": "Pior status (ordem)"
+            }
+          ]
+        },
+        "aval": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Avaliações"
+                }
+              },
+              "queryRef": "Serie.Avaliações",
+              "nativeQueryRef": "Avaliações"
+            }
+          ]
+        },
+        "nao": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Dias Não atende"
+                }
+              },
+              "queryRef": "Serie.Dias Não atende",
+              "nativeQueryRef": "Dias Não atende"
+            }
+          ]
+        },
+        "tol": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Dias Tolerância"
+                }
+              },
+              "queryRef": "Serie.Dias Tolerância",
+              "nativeQueryRef": "Dias Tolerância"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Mapa multitemporal (regra × período)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

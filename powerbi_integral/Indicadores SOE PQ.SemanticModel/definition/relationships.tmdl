@@ -1,0 +1,16 @@
+relationship 16de7b6e-361e-5fda-b04f-476ec6d52b74
+	crossFilteringBehavior: bothDirections
+	fromColumn: Recorte.Data
+	toColumn: Calendario.Data
+
+relationship aec6f41c-cb48-5ae2-8abd-b6bf00a6c046
+	fromColumn: Serie.regra_id
+	toColumn: Regras.regra_id
+
+relationship 929d031b-a3de-527e-9250-8b2ba725d222
+	fromColumn: Serie.data
+	toColumn: Calendario.Data
+
+relationship 18947924-f6dd-51d2-a362-29b7a62bf04e
+	fromColumn: Serie.status
+	toColumn: Status.status

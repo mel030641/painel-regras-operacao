@@ -1,0 +1,58 @@
+table Metadados
+	lineageTag: b30c62f4-c96e-541d-9081-382b7cd426cb
+
+	column gerado_em
+		dataType: dateTime
+		isNameInferred
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: e1157a1b-198a-50b4-a6b4-a9042c44273c
+		summarizeBy: none
+		sourceColumn: [gerado_em]
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo_inicio
+		dataType: dateTime
+		isNameInferred
+		formatString: dd/mm/yyyy
+		lineageTag: b8d54c75-5510-51c5-b8b3-18f9269d48f4
+		summarizeBy: none
+		sourceColumn: [periodo_inicio]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column periodo_fim
+		dataType: dateTime
+		isNameInferred
+		formatString: dd/mm/yyyy
+		lineageTag: 0dce9138-2cc2-5642-86fe-4dc0f563f2b6
+		summarizeBy: none
+		sourceColumn: [periodo_fim]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ultimo_dado_ons
+		dataType: dateTime
+		isNameInferred
+		formatString: dd/mm/yyyy
+		lineageTag: a5ce32c7-1d84-59af-b189-919fcabdd87e
+		summarizeBy: none
+		sourceColumn: [ultimo_dado_ons]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Metadados = calculated
+		mode: import
+		source =
+				ROW(
+				    "gerado_em", NOW(),
+				    "periodo_inicio", MIN(Serie[data]),
+				    "periodo_fim", MAX(Serie[data]),
+				    "ultimo_dado_ons", MAXX(FILTER(Serie, NOT ISBLANK(Serie[valor]) && LEFT(RELATED(Regras[fonte]), 4) = "ONS:"), Serie[data])
+				)

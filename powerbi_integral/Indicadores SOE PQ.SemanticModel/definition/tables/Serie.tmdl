@@ -1,0 +1,282 @@
+table Serie
+	lineageTag: c992220b-6f28-569f-b21b-e9f460da94ea
+
+	/// Dias-regra avaliados (Atende, Tolerância ou Não atende), sem regras informativas
+	measure 'Avaliações' = SUM(Serie[conta_icg])
+		formatString: #,0
+		displayFolder: 1. ICG
+		lineageTag: 3f033fa7-3256-5808-ba89-6c6c6a40b3b7
+
+	/// Dias-regra em Atende ou Tolerância
+	measure Conformes = SUM(Serie[conforme])
+		formatString: #,0
+		displayFolder: 1. ICG
+		lineageTag: 5853b02b-d8d2-5bc8-b22c-58bc0b85eeb8
+
+	/// Índice de conformidade geral: (Atende + Tolerância) / (Atende + Tolerância + Não atende), somado sobre dias-regra, sem peso
+	measure ICG = DIVIDE([Conformes], [Avaliações])
+		formatString: 0.0%
+		displayFolder: 1. ICG
+		lineageTag: be3ed35d-dd07-5195-aa2e-fc413ded6199
+
+	measure 'Dias Atende' = CALCULATE([Avaliações], Serie[status] = "Atende")
+		formatString: #,0
+		displayFolder: 2. Contagens
+		lineageTag: d77da265-e668-5505-93fa-2c864a63ba38
+
+	measure 'Dias Tolerância' = CALCULATE([Avaliações], Serie[status] = "Tolerância")
+		formatString: #,0
+		displayFolder: 2. Contagens
+		lineageTag: 2c45ef2c-9593-5ecc-bcba-e668bd1588e0
+
+	measure 'Dias Não atende' = CALCULATE([Avaliações], Serie[status] = "Não atende")
+		formatString: #,0
+		displayFolder: 2. Contagens
+		lineageTag: 6460d03f-c24a-542d-8f67-8b2e0814add7
+
+	/// Dias-regra cobertos por situação de controle de cheias declarada pelo ONS (fora do ICG)
+	measure 'Dias em Controle de Cheias' = CALCULATE(COUNTROWS(Serie), Serie[status] = "Controle de Cheias")
+		formatString: #,0
+		displayFolder: 2. Contagens
+		lineageTag: ef5de1b0-31e6-5a01-8fdc-2aba23a5beb9
+
+	measure 'Regras avaliadas' = CALCULATE(DISTINCTCOUNT(Serie[regra_id]), Serie[conta_icg] = 1)
+		formatString: #,0
+		displayFolder: 2. Contagens
+		lineageTag: d0f991d2-e5c4-5bf5-b660-7c8d25f17a96
+
+	measure 'Regras com não atendimento' = CALCULATE(DISTINCTCOUNT(Serie[regra_id]), Serie[status] = "Não atende", Serie[conta_icg] = 1)
+		formatString: #,0
+		displayFolder: 2. Contagens
+		lineageTag: 481753b1-936a-56a4-a3a3-7e9dcde4c0ee
+
+	measure 'Cartão dias Não atende' = COALESCE([Dias Não atende], 0)
+		formatString: #,0
+		displayFolder: 4. Cartões
+		lineageTag: 3f25f944-5c2e-51b0-80b2-aea3001b6ca3
+
+	measure 'Cartão dias Tolerância' = COALESCE([Dias Tolerância], 0)
+		formatString: #,0
+		displayFolder: 4. Cartões
+		lineageTag: 8ac409e5-e960-5ae4-800e-6f29e0178bcd
+
+	measure 'Cartão dias em Controle de Cheias' = COALESCE([Dias em Controle de Cheias], 0)
+		formatString: #,0
+		displayFolder: 4. Cartões
+		lineageTag: 418ec1ac-5572-5df9-ad61-f27b9b277e1e
+
+	measure 'Cartão regras com Não atende' = COALESCE([Regras com não atendimento], 0)
+		formatString: #,0
+		displayFolder: 4. Cartões
+		lineageTag: 371961b4-751a-597a-925c-b64766d13cad
+
+	/// 1 = Não atende, 2 = Tolerância, 3 = Atende, 4 = Controle de Cheias, 5 = Em curso, 6 = Parâmetro pendente, 7 = Sem dado, 8 = Não se aplica
+	measure 'Pior status (ordem)' = MIN(Serie[ordem_status])
+		formatString: 0
+		displayFolder: 3. Mapa
+		lineageTag: 69d509a1-354b-5e03-aa85-8e8381da957c
+
+	measure 'Pior status' =
+			VAR o = [Pior status (ordem)]
+			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[status], 'Status'[ordem], o))
+		displayFolder: 3. Mapa
+		lineageTag: 9ccf0695-7bcc-5d97-95bd-cb50725b68e1
+
+	measure 'Sigla do status' =
+			VAR o = [Pior status (ordem)]
+			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[sigla], 'Status'[ordem], o))
+		displayFolder: 3. Mapa
+		lineageTag: 344d2407-02fe-545f-bbc7-a2fa0082407c
+
+	measure 'Cor do status' =
+			VAR o = [Pior status (ordem)]
+			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[cor], 'Status'[ordem], o))
+		displayFolder: 3. Mapa
+		lineageTag: e56f3d38-4a6a-5d9b-81a4-dcfa53568699
+
+	measure 'Cor de fundo do status' =
+			VAR o = [Pior status (ordem)]
+			RETURN IF(NOT ISBLANK(o), LOOKUPVALUE('Status'[cor_fundo], 'Status'[ordem], o))
+		displayFolder: 3. Mapa
+		lineageTag: 5f28dcf7-8f34-5577-9eae-31e01685dde2
+
+	/// Valor apurado (média no período selecionado)
+	measure 'Valor médio' = AVERAGE(Serie[valor])
+		formatString: #,0.00
+		displayFolder: 4. Série
+		lineageTag: 92c84f2e-6cdf-5e6e-809f-6d06bda3a25f
+
+	/// Limite da regra (média no período selecionado)
+	measure 'Limite médio' = AVERAGE(Serie[limite])
+		formatString: #,0.00
+		displayFolder: 4. Série
+		lineageTag: 8055e636-645c-5e75-8569-142acc9f4782
+
+	measure 'Folga média' = AVERAGE(Serie[folga])
+		formatString: #,0.00
+		displayFolder: 4. Série
+		lineageTag: c62445d3-aa51-5e8d-b71e-a819033e8199
+
+	measure 'Período selecionado' =
+			VAR i = MIN(Calendario[Data])
+			VAR f = MAX(Calendario[Data])
+			RETURN "Período: " & FORMAT(i, "dd/mm/yyyy") & " a " & FORMAT(f, "dd/mm/yyyy") & " · " & SELECTEDVALUE(Recorte[Recorte], "intervalo livre")
+		displayFolder: 0. Painel
+		lineageTag: 96067303-afa0-5c8c-b838-d75f52340131
+
+	measure 'Atualizado em' =
+			VAR g = MAX(Metadados[gerado_em])
+			RETURN "Cálculo de " & FORMAT(g, "dd/mm/yyyy hh:nn") & " · ONS até " & FORMAT(MAX(Metadados[ultimo_dado_ons]), "dd/mm/yyyy")
+		displayFolder: 5. Informações
+		lineageTag: 76c8d2c8-6ea8-5353-b3a9-5450366ff4ca
+
+	/// Dias em Não atende de regras que mudam quando o ONS declara controle de cheias: conferir o informe diário do ONS
+	measure 'Dias Não atende sujeitos a cheias' = CALCULATE([Dias Não atende], Regras[sujeita_cheias] = 1)
+		formatString: #,0
+		displayFolder: 2. Contagens
+		lineageTag: ea27b84c-c14d-57ae-be10-5e593385cff3
+
+	measure 'Cartão dias Não atende sujeitos a cheias' = COALESCE([Dias Não atende sujeitos a cheias], 0)
+		formatString: #,0
+		displayFolder: 4. Cartões
+		lineageTag: 3e77e190-8e4c-5857-834b-717ec8cb1b3b
+
+
+	column regra_id
+		dataType: string
+		lineageTag: 53634100-852f-52e8-bc0b-fa8fac639c9d
+		summarizeBy: none
+		sourceColumn: regra_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 60636e77-68ec-5f3c-a4ce-81c61999d4e0
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status
+		dataType: string
+		lineageTag: 190be425-2f3f-545e-a013-ee56e8b93094
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem_status
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7e12b952-949d-5798-8eb0-c9753b35c341
+		summarizeBy: none
+		sourceColumn: ordem_status
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 quando o dia entra no ICG
+	column conta_icg
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8a7c3ce6-453e-5b8d-91a1-a185478fcd7e
+		summarizeBy: none
+		sourceColumn: conta_icg
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 quando Atende ou Tolerância e entra no ICG
+	column conforme
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e91b7251-c68f-5cbe-a8f3-5c72fdd329c9
+		summarizeBy: none
+		sourceColumn: conforme
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 498c916f-229b-58b4-9eca-1942efd0e22e
+		summarizeBy: none
+		sourceColumn: valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column limite
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 18d8b82b-0ba1-51d4-97af-d7bd10e1bb28
+		summarizeBy: none
+		sourceColumn: limite
+
+		annotation SummarizationSetBy = Automatic
+
+	column folga
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d7256620-fe18-556e-87c3-d4286708dcfe
+		summarizeBy: none
+		sourceColumn: folga
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7a7a8fd3-f61d-506e-89e3-42625aa3bc4c
+		summarizeBy: none
+		sourceColumn: pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa
+		dataType: string
+		lineageTag: e20eacd3-193f-526e-944c-847c68903833
+		summarizeBy: none
+		sourceColumn: faixa
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem_faixa
+		dataType: string
+		lineageTag: a8758af3-6426-5734-a370-7aab631e3984
+		summarizeBy: none
+		sourceColumn: origem_faixa
+
+		annotation SummarizationSetBy = Automatic
+
+	column parcial
+		dataType: string
+		lineageTag: 5d683e25-282b-5198-bdcc-9ffda410c5bc
+		summarizeBy: none
+		sourceColumn: parcial
+
+		annotation SummarizationSetBy = Automatic
+
+	column obs
+		dataType: string
+		lineageTag: b6419d9d-f85a-5712-bb0a-f1f4587d47fb
+		summarizeBy: none
+		sourceColumn: obs
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Serie = m
+		mode: import
+		source =
+				let
+				    // uma lista de linhas por regra; o status de cada dia sai de Avaliar (ferramentas/pbip_integral/Avaliar.m)
+				    Linhas = List.Combine(List.Transform(RegrasDef, Avaliar)),
+				    Tabela = Table.FromRows(Linhas, type table [regra_id = nullable text, data = nullable date, status = nullable text, ordem_status = Int64.Type, conta_icg = Int64.Type, conforme = Int64.Type, valor = nullable number, limite = nullable number, folga = nullable number, pct = nullable number, faixa = nullable text, origem_faixa = nullable text, parcial = nullable text, obs = nullable text])
+				in
+				    Tabela
+
+	annotation PBI_ResultType = Table

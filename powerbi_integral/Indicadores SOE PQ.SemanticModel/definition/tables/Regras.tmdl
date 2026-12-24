@@ -1,0 +1,311 @@
+table Regras
+	lineageTag: 5ed3050c-0367-5637-b174-1565803d4018
+
+	measure 'Nº de regras' = COUNTROWS(Regras)
+		formatString: #,0
+		displayFolder: 2. Contagens
+		lineageTag: dfd6a281-5bdb-547f-8ddf-e7a875d2b89c
+
+	measure 'Norma da regra' = SELECTEDVALUE(Regras[norma])
+		displayFolder: 6. Regra
+		lineageTag: 3f56dbb4-6f8b-59d3-8a4f-701c8a3cc90e
+
+	measure 'Data da situação' = SELECTEDVALUE(Regras[ultimo_data])
+		formatString: dd/mm/yyyy
+		displayFolder: 6. Regra
+		lineageTag: 85d5ddb4-2b2c-5735-91fb-0677e6fe43df
+
+	measure 'Valor apurado (último)' = SELECTEDVALUE(Regras[ultimo_valor])
+		formatString: #,0.00
+		displayFolder: 6. Regra
+		lineageTag: 03ddbbfa-d2a4-535c-8e00-e4c07aae6b72
+
+	measure 'Limite (último)' = SELECTEDVALUE(Regras[ultimo_limite])
+		formatString: #,0.00
+		displayFolder: 6. Regra
+		lineageTag: 5ded3baa-6b11-5c3c-a43d-37b5c5c53515
+
+	measure 'Folga (última)' = SELECTEDVALUE(Regras[ultimo_folga])
+		formatString: #,0.00
+		displayFolder: 6. Regra
+		lineageTag: f6cf300e-adbe-5749-be59-2e193d05f4a4
+
+	measure 'Unidade da regra' = SELECTEDVALUE(Regras[unidade])
+		displayFolder: 6. Regra
+		lineageTag: 93b0fa32-be4e-586a-8854-fe58a86d455a
+
+	measure 'Situação mais recente' = SELECTEDVALUE(Regras[ultimo_status])
+		displayFolder: 6. Regra
+		lineageTag: fb043a6a-33d8-5b50-9c24-5417c1524f5d
+
+
+	/// Identificador da regra (src/regras.py)
+	column regra_id
+		dataType: string
+		lineageTag: fd8546aa-cbce-51ec-bf3e-42637935adfd
+		summarizeBy: none
+		sourceColumn: regra_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sistema
+		dataType: string
+		lineageTag: eb798fe8-b0f6-50eb-b121-de8b06e6a82e
+		summarizeBy: none
+		sourceColumn: sistema
+
+		annotation SummarizationSetBy = Automatic
+
+	column ponto
+		dataType: string
+		lineageTag: 84b24764-12f2-526f-9880-c83224226d77
+		summarizeBy: none
+		sourceColumn: ponto
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo
+		dataType: string
+		lineageTag: bf57d282-3b0d-5ac8-b900-4ee6f56a9d99
+		summarizeBy: none
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column norma
+		dataType: string
+		lineageTag: f0cb005a-1536-5359-b88e-5f2ca953b7fc
+		summarizeBy: none
+		sourceColumn: norma
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispositivo
+		dataType: string
+		lineageTag: 6d0db78b-8ace-5a55-a730-3315e52c4412
+		summarizeBy: none
+		sourceColumn: dispositivo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rótulo legível da regra
+	column rotulo
+		dataType: string
+		lineageTag: 0b8ff3d2-b081-5c49-89eb-f32e0a25b4ff
+		summarizeBy: none
+		sourceColumn: rotulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column descricao
+		dataType: string
+		lineageTag: 3b481e64-68f6-56b5-b9e4-ca721a35cd27
+		summarizeBy: none
+		sourceColumn: descricao
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequencia
+		dataType: string
+		lineageTag: 10522c89-bc47-52c5-a742-0f8306cad081
+		summarizeBy: none
+		sourceColumn: frequencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: d2dffea4-2897-5add-abe3-a3f230941753
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidade
+		dataType: string
+		lineageTag: ff9d5c3a-b80e-505f-87e1-a00c0514e4bc
+		summarizeBy: none
+		sourceColumn: unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column parametro
+		dataType: string
+		lineageTag: eb6fdd15-07dc-5b7a-a9e5-6ac25149ed90
+		summarizeBy: none
+		sourceColumn: parametro
+
+		annotation SummarizationSetBy = Automatic
+
+	column tolerancia
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8325d487-8960-55c8-8ef9-ff887e063c70
+		summarizeBy: none
+		sourceColumn: tolerancia
+
+		annotation SummarizationSetBy = Automatic
+
+	column tolerancia_pp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 22a4a034-546d-58d3-a2c9-3075092a11a5
+		summarizeBy: none
+		sourceColumn: tolerancia_pp
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 = regra de acompanhamento, fora do ICG
+	column informativa
+		dataType: int64
+		formatString: 0
+		lineageTag: bb1e802d-a416-51a0-a81c-5de0e9f097e6
+		summarizeBy: none
+		sourceColumn: informativa
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 = depende de ato complementar
+	column complementar
+		dataType: int64
+		formatString: 0
+		lineageTag: 825db3cf-903a-52d7-924d-cf1171707c2c
+		summarizeBy: none
+		sourceColumn: complementar
+
+		annotation SummarizationSetBy = Automatic
+
+	column vigencia_inicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: bba4e0f4-0a90-5069-8c26-d8c348f325f1
+		summarizeBy: none
+		sourceColumn: vigencia_inicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column vigencia_fim
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 269bf875-4f28-5bcc-b5ff-579803a2d8e9
+		summarizeBy: none
+		sourceColumn: vigencia_fim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Fonte primária da série (chave de src/regras.py)
+	column fonte
+		dataType: string
+		lineageTag: de8aa332-bd0b-5ada-bdc3-73507cacce29
+		summarizeBy: none
+		sourceColumn: fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 = regra que muda quando o ONS declara controle de cheias (aviso nos dias Não atende)
+	column sujeita_cheias
+		dataType: int64
+		formatString: 0
+		lineageTag: f09a61a5-53e8-51ce-9e66-bee099e1150d
+		summarizeBy: none
+		sourceColumn: sujeita_cheias
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultimo_data =
+			VAR rid = Regras[regra_id]
+			VAR s = FILTER(Serie, Serie[regra_id] = rid)
+			VAR d1 = MAXX(FILTER(s, Serie[status] <> "Sem dado"), Serie[data])
+			RETURN IF(ISBLANK(d1), MAXX(s, Serie[data]), d1)
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a7a40984-387b-5b1c-a820-dfd3e1e90917
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ultimo_status =
+			VAR rid = Regras[regra_id]
+			VAR d = Regras[ultimo_data]
+			RETURN MAXX(FILTER(Serie, Serie[regra_id] = rid && Serie[data] = d), Serie[status])
+		dataType: string
+		lineageTag: 521d6143-9cc6-5d03-8a3b-8c73313e6f17
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultimo_valor =
+			VAR rid = Regras[regra_id]
+			VAR d = Regras[ultimo_data]
+			RETURN MAXX(FILTER(Serie, Serie[regra_id] = rid && Serie[data] = d), Serie[valor])
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 88131907-02f4-501d-ba03-2eba4ad189e6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultimo_limite =
+			VAR rid = Regras[regra_id]
+			VAR d = Regras[ultimo_data]
+			RETURN MAXX(FILTER(Serie, Serie[regra_id] = rid && Serie[data] = d), Serie[limite])
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8c91b4b4-6b43-5474-bd94-fb151b2d4db5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultimo_folga =
+			VAR rid = Regras[regra_id]
+			VAR d = Regras[ultimo_data]
+			RETURN MAXX(FILTER(Serie, Serie[regra_id] = rid && Serie[data] = d), Serie[folga])
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 292c68d4-434a-5354-9f19-89be20b502cd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultimo_obs =
+			VAR rid = Regras[regra_id]
+			VAR d = Regras[ultimo_data]
+			RETURN MAXX(FILTER(Serie, Serie[regra_id] = rid && Serie[data] = d), Serie[obs])
+		dataType: string
+		lineageTag: ae322a13-9cf6-59f6-be41-e9b9c60a3756
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Escala temporal' = SWITCH(Regras[frequencia], "horaria", "Intradiária (horária)", "diaria", "Diária", "semanal", "Semana operativa", "mensal", "Mensal", "anual", "Anual", "periodo", "Período sazonal", Regras[frequencia])
+		dataType: string
+		lineageTag: 1c9d9f71-c2e3-564a-aa54-8e1532011668
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Controle de cheias' = IF(Regras[sujeita_cheias] = 1, "Sujeita a controle de cheias", "Não sujeita")
+		dataType: string
+		lineageTag: 3cbb87ee-552f-500c-ae8a-3ded2e8eea2d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+
+	partition Regras = m
+		mode: import
+		source =
+				let
+				    Tabela = Table.FromRecords(RegrasInfo, {"regra_id", "sistema", "ponto", "grupo", "norma", "dispositivo", "rotulo", "descricao", "frequencia", "tipo", "unidade", "parametro", "tolerancia", "tolerancia_pp", "informativa", "complementar", "vigencia_inicio", "vigencia_fim", "fonte", "sujeita_cheias"}, MissingField.UseNull),
+				    Datas = Table.TransformColumns(Tabela, {{"vigencia_inicio", each if _ = null then null else Date.FromText(_, [Format = "yyyy-MM-dd", Culture = "en-US"]), type nullable date}, {"vigencia_fim", each if _ = null then null else Date.FromText(_, [Format = "yyyy-MM-dd", Culture = "en-US"]), type nullable date}}),
+				    Tipos = Table.TransformColumnTypes(Datas, {{"regra_id", type text}, {"sistema", type text}, {"ponto", type text}, {"grupo", type text}, {"norma", type text}, {"dispositivo", type text}, {"rotulo", type text}, {"descricao", type text}, {"frequencia", type text}, {"tipo", type text}, {"unidade", type text}, {"parametro", type text}, {"tolerancia", type number}, {"tolerancia_pp", type number}, {"informativa", Int64.Type}, {"complementar", Int64.Type}, {"fonte", type text}, {"sujeita_cheias", Int64.Type}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

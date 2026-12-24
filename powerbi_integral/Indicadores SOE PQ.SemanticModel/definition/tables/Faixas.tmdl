@@ -1,0 +1,52 @@
+table Faixas
+	lineageTag: 9f510112-7c6d-5378-89ff-7a49507a9173
+
+	column reservatorio
+		dataType: string
+		isNameInferred
+		lineageTag: 66d1b465-a5d5-546f-9eec-f5f01b5d7bd1
+		summarizeBy: none
+		sourceColumn: [reservatorio]
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo
+		dataType: string
+		isNameInferred
+		lineageTag: 18aad6a0-fd69-53b3-912d-5fcc29730e63
+		summarizeBy: none
+		sourceColumn: [periodo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa
+		dataType: string
+		isNameInferred
+		lineageTag: e9fae162-0a6f-5860-b1db-acd2a571195c
+		summarizeBy: none
+		sourceColumn: [faixa]
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem
+		dataType: string
+		isNameInferred
+		lineageTag: 8e85791a-783e-5135-ac4b-8f314d59285d
+		summarizeBy: none
+		sourceColumn: [origem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Faixas = calculated
+		mode: import
+		source =
+				VAR base = DATATABLE("reservatorio", STRING, "regra_ref", STRING, "definicao", STRING, {{"PPJURU", "132-PPJURU", "semana_sexta"}, {"PPCHAV", "132-PPCHAV", "semana_sexta"}, {"PPCAPI", "132-PPCAPI", "semana_sexta"}, {"GRFURN", "193-GRFURN", "mes_dia1"}, {"GRMMOR", "193-GRMMOR", "mes_dia1"}, {"PREMBO", "194-PREMBO", "mes_dia1"}, {"PRITUM", "194-PRITUM", "mes_dia1"}, {"SFTMAR", "2081-SFTMAR-min", "mes_dia_anterior"}, {"SFSOBR", "2081-SFSOBR-min", "mes_dia_anterior"}, {"TOSMES", "70-TOSMES-max", "mes_dia1"}, {"CANTAREIRA", "925-valinhos-dia", "mes_dia_anterior"}})
+				VAR comData = ADDCOLUMNS(base, "dia", VAR rr = [regra_ref] RETURN MAXX(FILTER(Serie, Serie[regra_id] = rr), Serie[data]))
+				RETURN
+				    SELECTCOLUMNS(
+				        comData,
+				        "reservatorio", [reservatorio],
+				        "periodo", VAR d = [dia] RETURN IF(ISBLANK(d), BLANK(), IF([definicao] = "semana_sexta", FORMAT(d - MOD(WEEKDAY(d, 1), 7), "yyyy-mm-dd"), FORMAT(d, "yyyy-mm"))),
+				        "faixa", VAR rr = [regra_ref] VAR d = [dia] RETURN MAXX(FILTER(Serie, Serie[regra_id] = rr && Serie[data] = d), Serie[faixa]),
+				        "origem", VAR rr = [regra_ref] VAR d = [dia] RETURN MAXX(FILTER(Serie, Serie[regra_id] = rr && Serie[data] = d), Serie[origem_faixa])
+				    )
