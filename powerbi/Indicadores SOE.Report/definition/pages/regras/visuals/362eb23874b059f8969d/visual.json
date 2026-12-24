@@ -76,7 +76,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ato complementar (1 = sim)'"
+                  "Value": "'Ato complementar'"
                 }
               }
             }

@@ -235,8 +235,9 @@ def tabela_calendario() -> str:
         out += ["", "\t\tannotation SummarizationSetBy = Automatic", ""]
         if dt == "dateTime":
             out += ["\t\tannotation UnderlyingDateTimeDataType = Date", ""]
-    expr = """VAR i = MIN(Serie[data])
-VAR f = MAX(Serie[data])
+    # sem dados (projeto recém-aberto, antes de atualizar) usa um dia fixo, para o CALENDAR não receber vazio
+    expr = """VAR i = COALESCE(MIN(Serie[data]), DATE(2017, 10, 1))
+VAR f = COALESCE(MAX(Serie[data]), i)
 RETURN
     ADDCOLUMNS(
         SELECTCOLUMNS(CALENDAR(i, f), "Data", [Date]),
@@ -271,7 +272,7 @@ RECORTE_PADRAO = "Ano"
 def tabela_recorte() -> str:
     """Uma linha por (recorte, dia). Liga em Calendario[Data] com filtro nos dois sentidos: escolher um recorte filtra as datas.
     Usa Serie e Metadados (e não Calendario) para não criar dependência circular com a relação."""
-    cols = [("Recorte", "string", None, "Ordem", False), ("Ordem", "int64", "0", None, True), ("Data", "dateTime", "dd/mm/yyyy", None, True)]
+    cols = [("Recorte", "string", None, "Ordem", False), ("Ordem", "int64", "0", None, True), ("Data", "dateTime", "dd/mm/yyyy", None, False)]
     out = ["table Recorte", f"\tlineageTag: {gid('t', 'Recorte')}", ""]
     for c, dt, fmt, sortby, oculta in cols:
         out += [f"\tcolumn {q(c)}", f"\t\tdataType: {dt}", "\t\tisNameInferred"]
@@ -285,8 +286,8 @@ def tabela_recorte() -> str:
         out += ["", "\t\tannotation SummarizationSetBy = Automatic", ""]
         if dt == "dateTime":
             out += ["\t\tannotation UnderlyingDateTimeDataType = Date", ""]
-    expr = """VAR i0 = MIN(Serie[data])
-VAR ref = COALESCE(MAX(Metadados[ultimo_dado_ons]), MAX(Serie[data]))
+    expr = """VAR i0 = COALESCE(MIN(Serie[data]), DATE(2017, 10, 1))
+VAR ref = COALESCE(MAX(Metadados[ultimo_dado_ons]), MAX(Serie[data]), i0)
 VAR iniMes = DATE(YEAR(ref), MONTH(ref), 1)
 VAR fimMesAnt = iniMes - 1
 VAR iniMesAnt = DATE(YEAR(fimMesAnt), MONTH(fimMesAnt), 1)
@@ -449,7 +450,8 @@ class Pagina:
         self.nome, self.exibicao, self.altura, self.visuais, self.z = nome, exibicao, altura, [], 0
         self.filtros: list[dict] = []
 
-    def add(self, tipo: str, x, y, w, h, query=None, objects=None, container=None, filtros=None, sort=None, chave="", sincronia=None):
+    def add(self, tipo: str, x, y, w, h, query=None, objects=None, container=None, filtros=None, sort=None, chave="", sincronia=None,
+            extra=None):
         self.z += 1000
         v = {"visualType": tipo}
         if query:
@@ -462,6 +464,8 @@ class Pagina:
             v["visualContainerObjects"] = container
         if sincronia:  # segmentadores com o mesmo grupo mantêm a mesma seleção em todas as páginas
             v["syncGroup"] = {"groupName": sincronia, "fieldChanges": True, "filterChanges": True}
+        if extra:
+            v.update(extra)
         v["drillFilterOtherVisuals"] = True
         nome = vid(self.nome, tipo, chave or str(self.z))
         d = {"$schema": VISUAL_SCHEMA, "name": nome,
@@ -540,7 +544,8 @@ def filtros_tempo(p: Pagina, largura_periodo=330):
     """Recorte rápido (como os botões do painel web) e intervalo de datas; os dois ficam sincronizados entre as páginas."""
     segmentador(p, 16, Y_FILTROS, 180, 70, "Recorte", "Recorte", "Recorte", chave="recorte", unico=True,
                 sincronia="recorte", valor_inicial=RECORTE_PADRAO)
-    segmentador(p, 208, Y_FILTROS, largura_periodo, 70, "Calendario", "Data", "Período", "Between", "periodo", sincronia="periodo")
+    # o intervalo fica em Recorte[Data]: a caixa de datas mostra o início e o fim do recorte escolhido
+    segmentador(p, 208, Y_FILTROS, largura_periodo, 70, "Recorte", "Data", "Período", "Between", "periodo", sincronia="periodo")
     return 208 + largura_periodo + 12
 
 
@@ -601,10 +606,10 @@ def pagina_sintese() -> Pagina:
     tabela(p, 16, 362, 620, 320, [(col("Faixas", "reservatorio"), 210, "Reservatório / sistema"), (col("Faixas", "faixa"), 150, "Faixa"),
                                   (col("Faixas", "origem"), 110, "Origem"), (col("Faixas", "periodo"), 110, "Período")],
            "Faixas operativas vigentes (não dependem do período nem dos filtros)", "faixas")
-    tabela(p, 648, 362, 616, 320, [(col("Regras", "Escala temporal"), 160, "Escala temporal"),
+    tabela(p, 648, 362, 616, 320, [(col("Regras", "Escala temporal"), 140, "Escala temporal"),
                                    (med("Serie", "Regras avaliadas"), 66, "Regras"), (med("Serie", "Avaliações"), 80, "Avaliações"),
                                    (med("Serie", "Dias Atende"), 68, "Atende"), (med("Serie", "Dias Tolerância"), 76, "Tolerância"),
-                                   (med("Serie", "Dias Não atende"), 76, "Não atende"), (med("Serie", "ICG"), 50, "ICG")],
+                                   (med("Serie", "Dias Não atende"), 76, "Não atende"), (med("Serie", "ICG"), 70, "ICG")],
            "Conformidade por escala temporal", "escalas")
     p.add("lineChart", 16, 694, 620, 360,
           query={"Category": {"projections": [proj(col("Calendario", "Início do mês"), True)]},
@@ -643,7 +648,7 @@ def pagina_regras() -> Pagina:
     x = filtros_tempo(p)
     segmentador(p, x, Y_FILTROS, 230, 70, "Regras", "sistema", "Sistema hídrico", chave="sistema", sincronia="sistema")
     segmentador(p, x + 242, Y_FILTROS, 250, 70, "Regras", "ultimo_status", "Situação mais recente", chave="ultimo")
-    segmentador(p, x + 504, Y_FILTROS, 1264 - (x + 504), 70, "Regras", "complementar", "Ato complementar (1 = sim)",
+    segmentador(p, x + 504, Y_FILTROS, 1264 - (x + 504), 70, "Regras", "complementar", "Ato complementar",
                 chave="compl")
     texto(p, 16, Y_CONTEUDO, 1248, 30, [("Clique no + do sistema para abrir as regras (botão direito > Expandir > Tudo abre todos). "
                                          "O minigráfico mostra o valor apurado no período.", "10pt", False)], "dica")
@@ -653,6 +658,8 @@ def pagina_regras() -> Pagina:
                (med("Regras", "Situação mais recente"), "Situação"),
                (sparkline(med("Serie", "Valor médio"), col("Calendario", "Data")), "Série no período"),
                (med("Serie", "Dias Não atende"), "Dias Não atende"), (med("Serie", "ICG"), "Conformidade")]
+    larguras = {"Norma": 150, "Data": 76, "Valor apurado": 70, "Limite": 62, "Folga": 58, "Unidade": 58, "Situação": 92,
+                "Série no período": 110, "Dias Não atende": 66, "Conformidade": 80}
     projs = []
     for campo, nome in valores:
         if "SparklineData" in campo:
@@ -665,10 +672,18 @@ def pagina_regras() -> Pagina:
                                           proj(col("Regras", "rotulo"), True, exibir="Ponto de controle / regra")]},
                  "Values": {"projections": projs}},
           objects={"rowHeaders": [{"properties": {"wordWrap": lit(True), "showExpandCollapseButtons": lit(True)}}],
-                   "columnHeaders": [{"properties": {"wordWrap": lit(True)}}],
+                   "columnHeaders": [{"properties": {"wordWrap": lit(True), "autoSizeColumnWidth": lit(False)}}],
                    "values": [{"properties": {"wordWrap": lit(True)}}],
-                   "subTotals": [{"properties": {"rowSubtotals": lit(True)}}]},
-          container=titulo("Regras por sistema hídrico"), chave="regras_matriz")
+                   "subTotals": [{"properties": {"rowSubtotals": lit(True)}}],
+                   # largura fixa: os nomes longos das regras quebram em linhas em vez de empurrar as colunas
+                   "columnWidth": [{"properties": {"value": lit(float(larguras[pr.get("displayName", "")]))},
+                                    "selector": {"metadata": pr["queryRef"]}} for pr in projs if pr.get("displayName") in larguras]
+                                  + [{"properties": {"value": lit(360.0)}, "selector": {"metadata": "Regras.rotulo"}}]},
+          container=titulo("Regras por sistema hídrico"), chave="regras_matriz",
+          # abre recolhida nos sistemas, como no painel web
+          extra={"expansionStates": [{"roles": ["Rows"], "levels": [
+              {"queryRefs": ["Regras.sistema"], "isCollapsed": True, "identityKeys": [col("Regras", "sistema")]},
+              {"queryRefs": ["Regras.rotulo"], "isCollapsed": True, "identityKeys": [col("Regras", "rotulo")]}], "root": {}}]})
     return p
 
 

@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendario"
+                      "Entity": "Recorte"
                     }
                   },
                   "Property": "Data"
                 }
               },
-              "queryRef": "Calendario.Data",
+              "queryRef": "Recorte.Data",
               "nativeQueryRef": "Data",
               "active": true
             }

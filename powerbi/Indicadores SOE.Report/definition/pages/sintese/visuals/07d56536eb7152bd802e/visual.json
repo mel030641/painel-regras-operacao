@@ -131,7 +131,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "160.0D"
+                  "Value": "140.0D"
                 }
               }
             }
@@ -215,7 +215,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "50.0D"
+                  "Value": "70.0D"
                 }
               }
             }

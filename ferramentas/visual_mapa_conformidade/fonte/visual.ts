@@ -288,7 +288,7 @@ export class Visual implements IVisual {
         // coluna das regras na largura do rótulo mais longo (sem reticências), até metade do visual
         const colRegra = Math.max(140, Math.min(Math.round(larg * 0.5), this.larguraRotulos(d) + 30));
         const minimo = cols.length && cols[0].rotulo.startsWith("sem.") ? 58 : 30;
-        const celula = Math.max(minimo, Math.min(64, Math.floor((larg - colRegra - 18) / Math.max(1, cols.length))));
+        const celula = Math.max(minimo, Math.min(120, Math.floor((larg - colRegra - 18) / Math.max(1, cols.length))));
 
         const tab = el("table", "mc-tabela");
         const cg = el("colgroup");

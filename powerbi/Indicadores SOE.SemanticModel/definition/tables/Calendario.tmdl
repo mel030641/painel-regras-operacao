@@ -72,8 +72,8 @@ table Calendario
 	partition Calendario = calculated
 		mode: import
 		source =
-				VAR i = MIN(Serie[data])
-				VAR f = MAX(Serie[data])
+				VAR i = COALESCE(MIN(Serie[data]), DATE(2017, 10, 1))
+				VAR f = COALESCE(MAX(Serie[data]), i)
 				RETURN
 				    ADDCOLUMNS(
 				        SELECTCOLUMNS(CALENDAR(i, f), "Data", [Date]),

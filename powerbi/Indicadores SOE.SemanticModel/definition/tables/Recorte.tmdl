@@ -26,7 +26,6 @@ table Recorte
 		dataType: dateTime
 		isNameInferred
 		formatString: dd/mm/yyyy
-		isHidden
 		lineageTag: 3f766540-f05f-51cf-bd2c-68b57c98f09f
 		summarizeBy: none
 		sourceColumn: [Data]
@@ -38,8 +37,8 @@ table Recorte
 	partition Recorte = calculated
 		mode: import
 		source =
-				VAR i0 = MIN(Serie[data])
-				VAR ref = COALESCE(MAX(Metadados[ultimo_dado_ons]), MAX(Serie[data]))
+				VAR i0 = COALESCE(MIN(Serie[data]), DATE(2017, 10, 1))
+				VAR ref = COALESCE(MAX(Metadados[ultimo_dado_ons]), MAX(Serie[data]), i0)
 				VAR iniMes = DATE(YEAR(ref), MONTH(ref), 1)
 				VAR fimMesAnt = iniMes - 1
 				VAR iniMesAnt = DATE(YEAR(fimMesAnt), MONTH(fimMesAnt), 1)
