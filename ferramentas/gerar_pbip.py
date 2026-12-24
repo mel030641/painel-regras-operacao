@@ -173,6 +173,11 @@ MEDIDAS = "".join([
     medida("Valor médio", "AVERAGE(Serie[valor])", "#,0.00", "4. Série", "Valor apurado (média no período selecionado)"),
     medida("Limite médio", "AVERAGE(Serie[limite])", "#,0.00", "4. Série", "Limite da regra (média no período selecionado)"),
     medida("Folga média", "AVERAGE(Serie[folga])", "#,0.00", "4. Série"),
+    # texto do período efetivo, como o "01/01/2026 a 23/12/2026" do painel web (a caixa de datas do segmentador
+    # mostra o histórico inteiro mesmo com um recorte escolhido)
+    medida("Período selecionado",
+           'VAR i = MIN(Calendario[Data])\nVAR f = MAX(Calendario[Data])\nRETURN "Período: " & FORMAT(i, "dd/mm/yyyy") & " a " & FORMAT(f, "dd/mm/yyyy") & " · " & SELECTEDVALUE(Recorte[Recorte], "intervalo livre")',
+           None, "0. Painel"),
     medida("Atualizado em",
            'VAR g = MAX(Metadados[gerado_em])\nRETURN "Cálculo de " & FORMAT(g, "dd/mm/yyyy hh:nn") & " · ONS até " & FORMAT(MAX(Metadados[ultimo_dado_ons]), "dd/mm/yyyy")',
            None, "5. Informações"),
@@ -533,11 +538,14 @@ Y_FILTROS, Y_CONTEUDO = 76, 158  # abaixo do cabeçalho de duas linhas
 
 
 def cabecalho(p: Pagina, subtitulo: str):
-    texto(p, 16, 4, 860, 68, [("Conformidade das regras de operação de reservatórios", "16pt", True),
+    texto(p, 16, 4, 850, 68, [("Conformidade das regras de operação de reservatórios", "16pt", True),
                               (f"SOE/ANA · {subtitulo}", "10pt", False)], "titulo")
-    p.add("card", 900, 12, 364, 44, query={"Values": {"projections": [proj(med("Serie", "Atualizado em"))]}},
+    p.add("card", 880, 4, 384, 34, query={"Values": {"projections": [proj(med("Serie", "Atualizado em"))]}},
           objects={"labels": [{"properties": {"fontSize": lit(10.0), "color": {"solid": {"color": lit("#5B6B73")}}}}],
                    "categoryLabels": [{"properties": {"show": lit(False)}}]}, chave="atualizado")
+    p.add("card", 880, 38, 384, 34, query={"Values": {"projections": [proj(med("Serie", "Período selecionado"))]}},
+          objects={"labels": [{"properties": {"fontSize": lit(10.0), "color": {"solid": {"color": lit("#1F2A30")}}}}],
+                   "categoryLabels": [{"properties": {"show": lit(False)}}]}, chave="periodo_txt")
 
 
 def filtros_tempo(p: Pagina, largura_periodo=330):
@@ -651,15 +659,14 @@ def pagina_regras() -> Pagina:
     segmentador(p, x + 504, Y_FILTROS, 1264 - (x + 504), 70, "Regras", "complementar", "Ato complementar",
                 chave="compl")
     texto(p, 16, Y_CONTEUDO, 1248, 30, [("Clique no + do sistema para abrir as regras (botão direito > Expandir > Tudo abre todos). "
-                                         "O minigráfico mostra o valor apurado no período.", "10pt", False)], "dica")
-    valores = [(med("Regras", "Norma da regra"), "Norma"), (med("Regras", "Data da situação"), "Data"),
-               (med("Regras", "Valor apurado (último)"), "Valor apurado"), (med("Regras", "Limite (último)"), "Limite"),
-               (med("Regras", "Folga (última)"), "Folga"), (med("Regras", "Unidade da regra"), "Unidade"),
-               (med("Regras", "Situação mais recente"), "Situação"),
+                                         "Valor, limite, folga e situação são os do último dia avaliado; o minigráfico mostra o valor "
+                                         "apurado no período.", "10pt", False)], "dica")
+    # norma e unidade já estão no rótulo da regra e na dica; ficam fora para a matriz caber sem rolagem lateral
+    valores = [(med("Regras", "Valor apurado (último)"), "Valor"), (med("Regras", "Limite (último)"), "Limite"),
+               (med("Regras", "Folga (última)"), "Folga"), (med("Regras", "Situação mais recente"), "Situação"),
                (sparkline(med("Serie", "Valor médio"), col("Calendario", "Data")), "Série no período"),
-               (med("Serie", "Dias Não atende"), "Dias Não atende"), (med("Serie", "ICG"), "Conformidade")]
-    larguras = {"Norma": 150, "Data": 76, "Valor apurado": 70, "Limite": 62, "Folga": 58, "Unidade": 58, "Situação": 92,
-                "Série no período": 110, "Dias Não atende": 66, "Conformidade": 80}
+               (med("Serie", "Dias Não atende"), "Dias Não atende"), (med("Serie", "ICG"), "ICG")]
+    larguras = {"Valor": 76, "Limite": 70, "Folga": 66, "Situação": 100, "Série no período": 130, "Dias Não atende": 76, "ICG": 70}
     projs = []
     for campo, nome in valores:
         if "SparklineData" in campo:
@@ -678,7 +685,7 @@ def pagina_regras() -> Pagina:
                    # largura fixa: os nomes longos das regras quebram em linhas em vez de empurrar as colunas
                    "columnWidth": [{"properties": {"value": lit(float(larguras[pr.get("displayName", "")]))},
                                     "selector": {"metadata": pr["queryRef"]}} for pr in projs if pr.get("displayName") in larguras]
-                                  + [{"properties": {"value": lit(360.0)}, "selector": {"metadata": "Regras.rotulo"}}]},
+                                  + [{"properties": {"value": lit(560.0)}, "selector": {"metadata": "Regras.rotulo"}}]},
           container=titulo("Regras por sistema hídrico"), chave="regras_matriz",
           # abre recolhida nos sistemas, como no painel web
           extra={"expansionStates": [{"roles": ["Rows"], "levels": [
