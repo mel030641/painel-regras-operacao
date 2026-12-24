@@ -1,5 +1,10 @@
 "use strict";
-// Mapa de conformidade (Indicadores SOE/CORSH): matriz de calor regra x mês, com a cor do pior status do mês.
+// Mapa de conformidade (Indicadores SOE/CORSH): matriz regra x período, como o mapa multitemporal do painel web
+// (web/painel.html, renderHeat). Cada célula soma as avaliações dos dias da coluna: cor pelo resultado
+// (com Não atende, com Tolerância, 100% conforme) e número de dias em Não atende (ou, sem violação, em Tolerância).
+// Sem avaliação, a célula mostra o motivo (Controle de Cheias, Parâmetro pendente, Em curso, Sem dado, Não se aplica).
+// A escala da coluna segue o período: mensal acima de 45 dias, semana operativa (sábado a sexta) de 11 a 45 dias,
+// diária até 10 dias.
 // Fonte deste arquivo: Power BI - Indicadores SOE\visual_mapa_conformidade\fonte\visual.ts (copiado pelo gera_visual.py).
 
 import powerbi from "powerbi-visuals-api";
@@ -12,149 +17,179 @@ import IVisualHost = powerbi.extensibility.visual.IVisualHost;
 import DataViewMetadataColumn = powerbi.DataViewMetadataColumn;
 import VisualTooltipDataItem = powerbi.extensibility.VisualTooltipDataItem;
 
-interface Estado { ordem: number; nome: string; cor: string; texto: string; sigla: string; vazio: boolean; }
-
-// Cores e siglas da tabela Status do modelo (Status.tmdl); 8 e 9 ficam sem cor.
-const ESTADOS: Estado[] = [
-    { ordem: 1, nome: "Não atende", cor: "#C62F2F", texto: "#FFFFFF", sigla: "✗", vazio: false },
-    { ordem: 2, nome: "Tolerância", cor: "#B97800", texto: "#FFFFFF", sigla: "!", vazio: false },
-    { ordem: 3, nome: "Atende", cor: "#0C8A2E", texto: "#FFFFFF", sigla: "✓", vazio: false },
-    { ordem: 4, nome: "Controle de Cheias", cor: "#1F5FA8", texto: "#FFFFFF", sigla: "CC", vazio: false },
-    { ordem: 5, nome: "Em curso", cor: "#5B6B73", texto: "#FFFFFF", sigla: "…", vazio: false },
-    { ordem: 6, nome: "Parâmetro pendente", cor: "#7A6FA8", texto: "#FFFFFF", sigla: "PP", vazio: false },
-    { ordem: 7, nome: "Sem dado", cor: "#8A969D", texto: "#FFFFFF", sigla: "SD", vazio: false },
-    { ordem: 8, nome: "Não se aplica", cor: "transparent", texto: "#5B6B73", sigla: "", vazio: true },
-    { ordem: 9, nome: "Outro", cor: "transparent", texto: "#5B6B73", sigla: "?", vazio: true },
+// Classes da célula, na ordem da legenda do painel web
+interface Classe { id: string; nome: string; fundo: string; tinta: string; borda: string; }
+const CLASSES: Classe[] = [
+    { id: "ok", nome: "100% conforme", fundo: "#C0E1C9", tinta: "#142027", borda: "" },
+    { id: "tol", nome: "Com Tolerância (nº de dias)", fundo: "#CFA352", tinta: "#142027", borda: "" },
+    { id: "nao", nome: "Com Não atende (nº de dias)", fundo: "#CF4E4E", tinta: "#1D0505", borda: "" },
+    { id: "na", nome: "Não se aplica", fundo: "#ECEFF1", tinta: "#142027", borda: "" },
+    { id: "pp", nome: "Parâmetro pendente", fundo: "repeating-linear-gradient(135deg, #FBEFD2 0 4px, #E0C389 4px 6px)", tinta: "#142027", borda: "" },
+    { id: "cc", nome: "Controle de Cheias", fundo: "#DDE9F7", tinta: "#142027", borda: "inset 0 0 0 1px #1F5FA8" },
+    { id: "ec", nome: "Em curso", fundo: "#FFFFFF", tinta: "#142027", borda: "inset 0 0 0 1px #6F7D85" },
+    { id: "sd", nome: "Sem dado", fundo: "transparent", tinta: "#142027", borda: "" },
 ];
+const CLASSE: { [id: string]: Classe } = {};
+CLASSES.forEach(c => { CLASSE[c.id] = c; });
+
+// ordem_status do modelo: 1 Não atende, 2 Tolerância, 3 Atende, 4 Controle de Cheias, 5 Em curso,
+// 6 Parâmetro pendente, 7 Sem dado, 8 Não se aplica, 9 Outro
+const NOME_ORDEM = ["", "Não atende", "Tolerância", "Atende", "Controle de Cheias", "Em curso", "Parâmetro pendente", "Sem dado", "Não se aplica", "Outro"];
 
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-const MESES_EN: { [k: string]: number } = { feb: 2, apr: 4, may: 5, aug: 8, sep: 9, oct: 10, dec: 12 };
+const DIA = 86400000;
 
-interface Dica { nome: string; valor: string; }
-interface Celula { ordem: number; dicas: Dica[]; }
-interface Mes { chave: number; rotulo: string; }
-interface Linha { grupo: string; regra: string; celulas: Map<number, Celula>; }
-interface Dados { temGrupo: boolean; meses: Mes[]; linhas: Linha[]; nomeStatus: string; }
-
-function estadoDe(o: number): Estado {
-    return ESTADOS[Math.min(Math.max(Math.round(o), 1), 9) - 1];
-}
+interface Conta { aval: number; nao: number; tol: number; ordens: Set<number>; dias: number; }
+interface Coluna { chave: number; rotulo: string; titulo: string; a: number; b: number; }
+interface Linha { grupo: string; regra: string; dias: Map<number, Conta>; }
+interface Dados { temGrupo: boolean; linhas: Linha[]; ini: number; fim: number; temContagem: boolean; }
 
 function semAcento(s: string): string {
     return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
-function comoData(v: powerbi.PrimitiveValue): Date | null {
-    if (v instanceof Date) { return v; }
-    if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}T/.test(v)) { const d = new Date(v); return isNaN(d.getTime()) ? null : d; }
+// Dia (UTC, meia-noite) de um valor de data; aceita também mês (aaaamm, jan/2026) para o campo antigo "Mês".
+function lerDia(v: powerbi.PrimitiveValue): number | null {
+    if (v instanceof Date) { return Date.UTC(v.getFullYear(), v.getMonth(), v.getDate()); }
+    if (typeof v === "string") {
+        let r = /^(\d{4})-(\d{2})-(\d{2})/.exec(v);
+        if (r) { return Date.UTC(+r[1], +r[2] - 1, +r[3]); }
+        const s = semAcento(v.trim());
+        r = /^([a-z]{3})[a-z]*\.?[\s/\-de]*(\d{2,4})$/.exec(s);
+        if (r) { const m = MESES.indexOf(r[1]) + 1; let a = +r[2]; if (a < 100) { a += 2000; } if (m) { return Date.UTC(a, m - 1, 1); } }
+        r = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
+        if (r) { return Date.UTC(+r[3], +r[2] - 1, +r[1]); }
+    }
+    if (typeof v === "number" && v >= 190001 && v <= 299912) { return Date.UTC(Math.floor(v / 100), (v % 100) - 1, 1); }
     return null;
 }
 
-// Chave aaaamm e rótulo "mmm/aaaa" de um valor de mês (data, número aaaamm ou texto como jan/2026, 2026-01, 01/2026).
-function lerMes(v: powerbi.PrimitiveValue): Mes | null {
-    const d = comoData(v);
-    if (d) {
-        const a = d.getFullYear(), m = d.getMonth() + 1;
-        return { chave: a * 100 + m, rotulo: `${MESES[m - 1]}/${a}` };
-    }
-    if (typeof v === "number" && v >= 190001 && v <= 299912 && v % 100 >= 1 && v % 100 <= 12) {
-        return { chave: v, rotulo: `${MESES[(v % 100) - 1]}/${Math.floor(v / 100)}` };
-    }
-    if (v === null || v === undefined) { return null; }
-    const s = semAcento(String(v).trim());
-    let r = /^(\d{4})[-/.](\d{1,2})/.exec(s);
-    if (r) { return mesDe(+r[1], +r[2], String(v)); }
-    r = /^(\d{1,2})[-/.](\d{4})$/.exec(s);
-    if (r) { return mesDe(+r[2], +r[1], String(v)); }
-    r = /^([a-z]{3})[a-z]*\.?[\s/\-de]*(\d{2,4})$/.exec(s);
-    if (r) {
-        let m = MESES.indexOf(r[1]) + 1;
-        if (!m) { m = MESES_EN[r[1]] || 0; }
-        let a = +r[2];
-        if (a < 100) { a += 2000; }
-        if (m) { return mesDe(a, m, String(v)); }
-    }
-    return null;
-}
-
-function mesDe(a: number, m: number, original: string): Mes | null {
-    if (m < 1 || m > 12) { return null; }
-    return { chave: a * 100 + m, rotulo: original || `${MESES[m - 1]}/${a}` };
-}
-
-function formata(v: powerbi.PrimitiveValue, col: DataViewMetadataColumn): string {
-    if (v === null || v === undefined || v === "") { return "–"; }
-    const d = comoData(v);
-    if (d) { return d.toLocaleDateString("pt-BR"); }
-    if (typeof v === "number") {
-        const f = col.format || "";
-        if (f.indexOf("%") >= 0) { return (v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%"; }
-        return v.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
-    }
-    if (typeof v === "boolean") { return v ? "Sim" : "Não"; }
-    return String(v);
-}
+const dd = (t: number) => { const d = new Date(t); return `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}`; };
+const ddaa = (t: number) => `${dd(t)}/${new Date(t).getUTCFullYear()}`;
+const num = (v: powerbi.PrimitiveValue) => (v === null || v === undefined || v === "" || isNaN(Number(v))) ? 0 : Number(v);
 
 // Papel da coluna: pelo papel do Power BI ou, no teste fora dele, pelo nome exibido.
+const PAPEIS = ["sistema", "regra", "data", "mes", "status", "aval", "nao", "tol", "dicas"];
 const NOMES: { [papel: string]: string[] } = {
     sistema: ["sistema"],
     regra: ["regra", "rotulo", "regra_id"],
-    mes: ["mes", "mês", "inicio do mes", "ano-mes"],
-    status: ["pior status (ordem)", "ordem_status", "status"],
+    data: ["data", "dia"],
+    mes: ["mes", "mês", "inicio do mes"],
+    status: ["pior status (ordem)", "ordem_status"],
+    aval: ["avaliacoes", "avaliações"],
+    nao: ["dias nao atende"],
+    tol: ["dias tolerancia"],
 };
 
 function papelDe(c: DataViewMetadataColumn): string {
-    if (c.roles) {
-        for (const p of ["sistema", "regra", "mes", "status", "dicas"]) { if (c.roles[p]) { return p; } }
-    }
+    if (c.roles) { for (const p of PAPEIS) { if (c.roles[p]) { return p; } } }
     const n = semAcento(c.displayName || "");
-    for (const p of Object.keys(NOMES)) { if (NOMES[p].indexOf(n) >= 0) { return p; } }
+    for (const p of Object.keys(NOMES)) { if (NOMES[p].map(semAcento).indexOf(n) >= 0) { return p; } }
     return "dicas";
 }
 
 function lerDados(dv: powerbi.DataView | undefined): Dados | string {
     const t = dv && dv.table;
-    if (!t || !t.columns || !t.rows) { return "Arraste para o visual os campos Regra, Mês e Pior status (ordem)."; }
+    if (!t || !t.columns || !t.rows) { return "Arraste para o visual os campos Regra, Data, Pior status (ordem), Avaliações, Dias Não atende e Dias Tolerância."; }
     const idx: { [p: string]: number } = {};
-    const dicas: number[] = [];
-    t.columns.forEach((c, i) => {
-        const p = papelDe(c);
-        if (p === "dicas") { dicas.push(i); } else if (idx[p] === undefined) { idx[p] = i; }
-    });
-    const faltam = ["regra", "mes", "status"].filter(p => idx[p] === undefined)
-        .map(p => ({ regra: "Regra", mes: "Mês", status: "Pior status (ordem)" } as { [k: string]: string })[p]);
+    t.columns.forEach((c, i) => { const p = papelDe(c); if (p !== "dicas" && idx[p] === undefined) { idx[p] = i; } });
+    if (idx.data === undefined && idx.mes !== undefined) { idx.data = idx.mes; }
+    const faltam = ["regra", "data", "status"].filter(p => idx[p] === undefined)
+        .map(p => ({ regra: "Regra", data: "Data", status: "Pior status (ordem)" } as { [k: string]: string })[p]);
     if (faltam.length) { return "Faltam os campos: " + faltam.join(", ") + "."; }
-
     const temGrupo = idx.sistema !== undefined;
-    const meses = new Map<number, Mes>();
-    const naoLidos = new Map<string, number>(); // mês que não se lê como data fica na ordem em que chegou
+    const temContagem = idx.aval !== undefined;
     const linhas = new Map<string, Linha>();
+    let ini = Infinity, fim = -Infinity;
     for (const r of t.rows) {
-        const vm = r[idx.mes];
-        let m = lerMes(vm);
-        if (!m) {
-            const s = vm === null || vm === undefined ? "(vazio)" : String(vm);
-            if (!naoLidos.has(s)) { naoLidos.set(s, 900000000 + naoLidos.size); }
-            m = { chave: naoLidos.get(s) as number, rotulo: s };
-        }
-        if (!meses.has(m.chave)) { meses.set(m.chave, m); }
+        const d = lerDia(r[idx.data]);
+        if (d === null) { continue; }
         const grupo = temGrupo ? String(r[idx.sistema] ?? "(sem sistema)") : "";
         const regra = String(r[idx.regra] ?? "(sem regra)");
         const k = grupo + "\u0001" + regra;
         let l = linhas.get(k);
-        if (!l) { l = { grupo, regra, celulas: new Map() }; linhas.set(k, l); }
-        const vs = r[idx.status];
-        if (vs === null || vs === undefined || vs === "" || isNaN(Number(vs))) { continue; }
-        const o = Math.min(Math.max(Math.round(Number(vs)), 1), 9);
-        const atual = l.celulas.get(m.chave);
-        if (!atual || o < atual.ordem) {
-            l.celulas.set(m.chave, { ordem: o, dicas: dicas.map(i => ({ nome: t.columns[i].displayName, valor: formata(r[i], t.columns[i]) })) });
+        if (!l) { l = { grupo, regra, dias: new Map() }; linhas.set(k, l); }
+        const o = Math.min(Math.max(Math.round(num(r[idx.status])), 0), 9);
+        if (!o) { continue; }
+        ini = Math.min(ini, d); fim = Math.max(fim, d);
+        let c = l.dias.get(d);
+        if (!c) { c = { aval: 0, nao: 0, tol: 0, ordens: new Set(), dias: 0 }; l.dias.set(d, c); }
+        c.ordens.add(o); c.dias += 1;
+        if (temContagem) {
+            c.aval += num(r[idx.aval]); c.nao += idx.nao !== undefined ? num(r[idx.nao]) : 0; c.tol += idx.tol !== undefined ? num(r[idx.tol]) : 0;
+        } else if (o <= 3) { // sem as medidas de contagem: o pior status do dia vale como uma avaliação
+            c.aval += 1; if (o === 1) { c.nao += 1; } else if (o === 2) { c.tol += 1; }
         }
     }
     const comparar = (a: string, b: string) => a.localeCompare(b, "pt-BR", { numeric: true, sensitivity: "base" });
     const ls = Array.from(linhas.values()).sort((a, b) => comparar(a.grupo, b.grupo) || comparar(a.regra, b.regra));
-    const ms = Array.from(meses.values()).sort((a, b) => a.chave - b.chave);
-    return { temGrupo, meses: ms, linhas: ls, nomeStatus: t.columns[idx.status].displayName };
+    if (!isFinite(ini)) { ini = fim = Date.UTC(2000, 0, 1); }
+    return { temGrupo, linhas: ls, ini, fim, temContagem };
+}
+
+// Colunas como no painel web (colunasHeat): mensal acima de 45 dias, semanal (sábado a sexta) de 11 a 45, diária até 10
+function colunas(ini: number, fim: number): Coluna[] {
+    const dias = Math.round((fim - ini) / DIA) + 1, out: Coluna[] = [];
+    if (dias > 45) {
+        const d0 = new Date(ini);
+        let a = d0.getUTCFullYear(), m = d0.getUTCMonth();
+        for (;;) {
+            const c0 = Date.UTC(a, m, 1);
+            if (c0 > fim) { break; }
+            const c1 = Date.UTC(a, m + 1, 0);
+            out.push({ chave: c0, rotulo: `${MESES[m]}/${String(a).slice(2)}`, titulo: `${MESES[m]}/${a}`, a: Math.max(c0, ini), b: Math.min(c1, fim) });
+            m += 1; if (m > 11) { m = 0; a += 1; }
+        }
+    } else if (dias > 10) {
+        let d = ini - ((new Date(ini).getUTCDay() + 1) % 7) * DIA; // sábado anterior (semana operativa)
+        for (; d <= fim; d += 7 * DIA) {
+            const a = Math.max(d, ini), b = Math.min(d + 6 * DIA, fim);
+            out.push({ chave: d, rotulo: "sem. " + dd(a), titulo: `semana de ${ddaa(a)} a ${ddaa(b)}`, a, b });
+        }
+    } else {
+        for (let d = ini; d <= fim; d += DIA) { out.push({ chave: d, rotulo: dd(d), titulo: ddaa(d), a: d, b: d }); }
+    }
+    return out;
+}
+
+interface Celula { classe: string; texto: string; aval: number; nao: number; tol: number; motivos: Map<number, number>; }
+interface Soma { aval: number; nao: number; tol: number; motivos: Map<number, number>; }
+
+// Soma dos dias de cada coluna, por regra (uma passada pelos dias da regra; colunas em ordem, busca binária)
+function somasDaLinha(l: Linha, cols: Coluna[]): Map<number, Soma> {
+    const out = new Map<number, Soma>();
+    l.dias.forEach((c, d) => {
+        let lo = 0, hi = cols.length - 1, j = -1;
+        while (lo <= hi) { const m = (lo + hi) >> 1; if (cols[m].a <= d) { j = m; lo = m + 1; } else { hi = m - 1; } }
+        if (j < 0 || d > cols[j].b) { return; }
+        const k = cols[j].chave;
+        let s = out.get(k);
+        if (!s) { s = { aval: 0, nao: 0, tol: 0, motivos: new Map() }; out.set(k, s); }
+        s.aval += c.aval; s.nao += c.nao; s.tol += c.tol;
+        c.ordens.forEach(o => { if (o > 3) { s!.motivos.set(o, (s!.motivos.get(o) || 0) + 1); } });
+    });
+    return out;
+}
+
+// Célula de um conjunto de regras (uma regra ou o sistema inteiro) numa coluna
+function somar(somas: Map<number, Soma>[], col: Coluna): Celula | null {
+    let aval = 0, nao = 0, tol = 0, achou = false;
+    const motivos = new Map<number, number>();
+    for (const sl of somas) {
+        const s = sl.get(col.chave);
+        if (!s) { continue; }
+        achou = true; aval += s.aval; nao += s.nao; tol += s.tol;
+        s.motivos.forEach((n, o) => motivos.set(o, (motivos.get(o) || 0) + n));
+    }
+    if (!achou) { return null; }
+    if (aval > 0) {
+        const classe = nao ? "nao" : tol ? "tol" : "ok";
+        return { classe, texto: nao ? String(nao) : tol ? String(tol) : "", aval, nao, tol, motivos };
+    }
+    // sem avaliação: o motivo, na prioridade do painel web
+    const k = (o: number) => motivos.get(o) || 0;
+    const id = k(4) ? "cc" : k(6) ? "pp" : (k(7) && !k(8) && !k(5)) ? "sd" : k(5) ? "ec" : k(8) ? "na" : k(7) ? "sd" : "na";
+    return { classe: id, texto: "", aval, nao, tol, motivos };
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, texto?: string): HTMLElementTagNameMap[K] {
@@ -172,10 +207,13 @@ export class Visual implements IVisual {
     private rolagem: HTMLDivElement;
     private dica: HTMLDivElement;
     private dados: Dados | null = null;
+    private cols: Coluna[] = [];
+    private somas = new Map<Linha, Map<number, Soma>>();
     private fechados = new Set<string>();
-    private destaque = new Set<number>();
+    private destaque = new Set<string>();
     private assinatura = "";
     private largura = 0;
+    private medidor: CanvasRenderingContext2D | null = null;
 
     constructor(options: VisualConstructorOptions) {
         this.host = options && options.host;
@@ -196,6 +234,13 @@ export class Visual implements IVisual {
         if (ev) { ev.renderingStarted(options); }
         try {
             const dv = options.dataViews && options.dataViews[0];
+            // "Todo o histórico" passa de 30 mil linhas (regra x dia): busca os blocos seguintes antes de desenhar
+            if (dv && dv.metadata && dv.metadata.segment && this.host && this.host.fetchMoreData(true)) {
+                const n = dv.table && dv.table.rows ? dv.table.rows.length : 0;
+                this.mensagem(`Carregando os dados do mapa… ${n.toLocaleString("pt-BR")} linhas`);
+                if (ev) { ev.renderingFinished(options); }
+                return;
+            }
             const larg = (options.viewport && options.viewport.width) || this.alvo.clientWidth || 800;
             const t = dv && dv.table;
             const ass = t ? `${t.rows ? t.rows.length : 0}|${t.columns.map(c => c.displayName).join(",")}|${JSON.stringify(t.rows ? t.rows.slice(0, 3) : [])}|${JSON.stringify(t.rows ? t.rows.slice(-3) : [])}` : "";
@@ -204,6 +249,8 @@ export class Visual implements IVisual {
                 this.assinatura = ass;
                 if (typeof d === "string") { this.dados = null; this.mensagem(d); if (ev) { ev.renderingFinished(options); } return; }
                 this.dados = d;
+                this.cols = colunas(d.ini, d.fim);
+                this.somas = new Map(d.linhas.map(l => [l, somasDaLinha(l, this.cols)] as [Linha, Map<number, Soma>]));
                 this.largura = larg;
                 this.desenhar();
             } else if (Math.abs(larg - this.largura) > 2) {
@@ -222,87 +269,6 @@ export class Visual implements IVisual {
         this.rolagem.replaceChildren(el("div", "mc-aviso", texto));
     }
 
-    private desenhar() {
-        const d = this.dados;
-        if (!d) { return; }
-        const topo = this.rolagem.scrollTop, esq = this.rolagem.scrollLeft;
-        this.desenharLegenda(d);
-
-        const larg = this.largura || 800;
-        // coluna das regras na largura do rótulo mais longo (sem reticências), até metade do visual
-        const colRegra = Math.max(140, Math.min(Math.round(larg * 0.5), this.larguraRotulos(d) + 30));
-        const celula = Math.max(26, Math.min(64, Math.floor((larg - colRegra - 18) / Math.max(1, d.meses.length))));
-
-        const tab = el("table", "mc-tabela");
-        const cg = el("colgroup");
-        const c0 = el("col"); c0.style.width = colRegra + "px"; cg.appendChild(c0);
-        d.meses.forEach(() => { const c = el("col"); c.style.width = celula + "px"; cg.appendChild(c); });
-        tab.appendChild(cg);
-        tab.style.width = (colRegra + celula * d.meses.length) + "px";
-
-        const th = el("thead"); const tr0 = el("tr");
-        tr0.appendChild(el("th", "mc-canto", d.temGrupo ? "Sistema / regra" : "Regra"));
-        d.meses.forEach(m => {
-            // célula estreita: "fev/26" no lugar de "fev/2026"
-            const curto = celula < 56 ? m.rotulo.replace(/^([^\d\s/]{3})[^/]*\/(\d{2})(\d{2})$/, "$1/$3") : m.rotulo;
-            // célula muito estreita: mês em cima e ano embaixo ("fev" / "26"), sem cortar o texto
-            const h = el("th", "mc-mes" + (celula < 40 ? " mc-mes-2l" : ""));
-            if (celula < 40 && curto.includes("/")) {
-                const [a, b] = curto.split("/");
-                h.append(el("span", undefined, a), el("br"), el("span", undefined, b));
-            } else { h.textContent = curto; }
-            h.title = m.rotulo; tr0.appendChild(h);
-        });
-        th.appendChild(tr0); tab.appendChild(th);
-
-        const tb = el("tbody");
-        let grupoAtual: string | null = null;
-        for (const l of d.linhas) {
-            if (d.temGrupo && l.grupo !== grupoAtual) {
-                grupoAtual = l.grupo;
-                const n = d.linhas.filter(x => x.grupo === l.grupo).length;
-                const fechado = this.fechados.has(l.grupo);
-                const tg = el("tr", "mc-grupo");
-                const tdg = el("th", "mc-grupo-nome");
-                const bt = el("button", "mc-abre", (fechado ? "▸ " : "▾ ") + l.grupo);
-                bt.title = (fechado ? "Mostrar" : "Recolher") + " as regras de " + l.grupo;
-                bt.setAttribute("aria-expanded", String(!fechado));
-                const g = l.grupo;
-                bt.addEventListener("click", () => { if (this.fechados.has(g)) { this.fechados.delete(g); } else { this.fechados.add(g); } this.desenhar(); });
-                tdg.append(bt, el("span", "mc-conta", ` ${n} ${n === 1 ? "regra" : "regras"}`));
-                tg.appendChild(tdg);
-                // resumo do sistema: pior status de cada mês entre as regras do grupo
-                d.meses.forEach(m => {
-                    let pior = 0;
-                    d.linhas.forEach(x => { if (x.grupo === g) { const c = x.celulas.get(m.chave); if (c && (!pior || c.ordem < pior)) { pior = c.ordem; } } });
-                    const td = el("td", "mc-resumo");
-                    if (pior) { const e = estadoDe(pior); td.appendChild(this.marca(e, true)); td.dataset.g = g; td.dataset.m = String(m.chave); td.dataset.o = String(pior); }
-                    tg.appendChild(td);
-                });
-                tb.appendChild(tg);
-            }
-            if (d.temGrupo && this.fechados.has(l.grupo)) { continue; }
-            const tr = el("tr", "mc-linha");
-            const tr0c = el("th", "mc-regra", l.regra); tr0c.title = l.regra;
-            tr.appendChild(tr0c);
-            d.meses.forEach(m => {
-                const td = el("td", "mc-cel");
-                const c = l.celulas.get(m.chave);
-                if (c) {
-                    td.appendChild(this.marca(estadoDe(c.ordem), false));
-                    td.dataset.r = l.grupo + "\u0001" + l.regra; td.dataset.m = String(m.chave);
-                }
-                tr.appendChild(td);
-            });
-            tb.appendChild(tr);
-        }
-        tab.appendChild(tb);
-        this.rolagem.replaceChildren(tab);
-        this.rolagem.scrollTop = topo; this.rolagem.scrollLeft = esq;
-        this.aplicarDestaque();
-    }
-
-    private medidor: CanvasRenderingContext2D | null = null;
     private larguraRotulos(d: Dados): number {
         if (!this.medidor) { this.medidor = document.createElement("canvas").getContext("2d"); }
         const m = this.medidor;
@@ -313,37 +279,104 @@ export class Visual implements IVisual {
         return Math.ceil(maior);
     }
 
-    private marca(e: Estado, resumo: boolean): HTMLDivElement {
-        const b = el("div", "mc-bloco" + (e.vazio ? " mc-vazio" : "") + (resumo ? " mc-bloco-resumo" : ""), e.sigla);
-        b.style.background = e.cor;
-        b.style.color = e.texto;
-        b.dataset.o = String(e.ordem);
-        return b;
+    private desenhar() {
+        const d = this.dados;
+        if (!d) { return; }
+        const topo = this.rolagem.scrollTop, esq = this.rolagem.scrollLeft;
+        const cols = this.cols;
+        const larg = this.largura || 800;
+        // coluna das regras na largura do rótulo mais longo (sem reticências), até metade do visual
+        const colRegra = Math.max(140, Math.min(Math.round(larg * 0.5), this.larguraRotulos(d) + 30));
+        const minimo = cols.length && cols[0].rotulo.startsWith("sem.") ? 58 : 30;
+        const celula = Math.max(minimo, Math.min(64, Math.floor((larg - colRegra - 18) / Math.max(1, cols.length))));
+
+        const tab = el("table", "mc-tabela");
+        const cg = el("colgroup");
+        const c0 = el("col"); c0.style.width = colRegra + "px"; cg.appendChild(c0);
+        cols.forEach(() => { const c = el("col"); c.style.width = celula + "px"; cg.appendChild(c); });
+        tab.appendChild(cg);
+        tab.style.width = (colRegra + celula * cols.length) + "px";
+
+        const th = el("thead"); const tr0 = el("tr");
+        tr0.appendChild(el("th", "mc-canto", d.temGrupo ? "Sistema / regra" : "Regra"));
+        cols.forEach(c => {
+            // célula estreita: rótulo em duas linhas ("fev" / "26", "sem." / "07/12"), sem cortar o texto
+            const partes = c.rotulo.includes("/") && !c.rotulo.startsWith("sem.") ? c.rotulo.split("/") : c.rotulo.split(" ");
+            const duas = celula < 44 && partes.length === 2;
+            const h = el("th", "mc-mes" + (duas ? " mc-mes-2l" : ""));
+            if (duas) { h.append(el("span", undefined, partes[0]), el("br"), el("span", undefined, partes[1])); } else { h.textContent = c.rotulo; }
+            h.title = c.titulo; tr0.appendChild(h);
+        });
+        th.appendChild(tr0); tab.appendChild(th);
+
+        const tb = el("tbody");
+        const grupos = new Map<string, Linha[]>();
+        d.linhas.forEach(l => { const g = grupos.get(l.grupo); if (g) { g.push(l); } else { grupos.set(l.grupo, [l]); } });
+        grupos.forEach((ls, g) => {
+            if (d.temGrupo) {
+                const fechado = this.fechados.has(g);
+                const tg = el("tr", "mc-grupo");
+                const tdg = el("th", "mc-grupo-nome");
+                const bt = el("button", "mc-abre", (fechado ? "▸ " : "▾ ") + g);
+                bt.title = (fechado ? "Mostrar" : "Recolher") + " as regras de " + g;
+                bt.setAttribute("aria-expanded", String(!fechado));
+                bt.addEventListener("click", () => { if (this.fechados.has(g)) { this.fechados.delete(g); } else { this.fechados.add(g); } this.desenhar(); });
+                tdg.append(bt, el("span", "mc-conta", ` ${ls.length} ${ls.length === 1 ? "regra" : "regras"}`));
+                tg.appendChild(tdg);
+                const sg = ls.map(l => this.somas.get(l) as Map<number, Soma>);
+                cols.forEach(c => tg.appendChild(this.celula(somar(sg, c), true, g, "", c)));
+                tb.appendChild(tg);
+                if (fechado) { return; }
+            }
+            for (const l of ls) {
+                const tr = el("tr", "mc-linha");
+                const tr0c = el("th", "mc-regra", l.regra); tr0c.title = l.regra;
+                tr.appendChild(tr0c);
+                const sl = [this.somas.get(l) as Map<number, Soma>];
+                cols.forEach(c => tr.appendChild(this.celula(somar(sl, c), false, l.grupo, l.regra, c)));
+                tb.appendChild(tr);
+            }
+        });
+        tab.appendChild(tb);
+        this.desenharLegenda(d);
+        this.rolagem.replaceChildren(tab);
+        this.rolagem.scrollTop = topo; this.rolagem.scrollLeft = esq;
+        this.aplicarDestaque();
+    }
+
+    private celula(c: Celula | null, resumo: boolean, grupo: string, regra: string, col: Coluna): HTMLTableCellElement {
+        const td = el("td", resumo ? "mc-resumo" : "mc-cel");
+        if (!c) { return td; }
+        const cl = CLASSE[c.classe];
+        const b = el("div", "mc-bloco" + (resumo ? " mc-bloco-resumo" : "") + (c.classe === "sd" ? " mc-sd" : ""), c.texto);
+        b.style.background = cl.fundo; b.style.color = cl.tinta;
+        if (cl.borda) { b.style.boxShadow = cl.borda; }
+        b.dataset.c = c.classe;
+        td.appendChild(b);
+        td.dataset.g = grupo; td.dataset.r = regra; td.dataset.k = String(col.chave);
+        return td;
     }
 
     private desenharLegenda(d: Dados) {
-        const conta = new Map<number, number>();
-        d.linhas.forEach(l => l.celulas.forEach(c => conta.set(c.ordem, (conta.get(c.ordem) || 0) + 1)));
+        // contagem de células por classe (regras, sem as linhas de sistema)
+        const conta = new Map<string, number>();
+        for (const l of d.linhas) { const sl = [this.somas.get(l) as Map<number, Soma>]; for (const c of this.cols) { const x = somar(sl, c); if (x) { conta.set(x.classe, (conta.get(x.classe) || 0) + 1); } } }
         const itens: HTMLElement[] = [];
-        for (const e of ESTADOS) {
-            const n = conta.get(e.ordem) || 0;
-            if (!n && e.ordem === 9) { continue; }
+        for (const cl of CLASSES) {
+            const n = conta.get(cl.id) || 0;
             const it = el("button", "mc-item" + (n ? "" : " mc-item-zero"));
-            it.dataset.o = String(e.ordem);
-            it.title = `${e.nome}: ${n} ${n === 1 ? "célula" : "células"}. Clique para destacar; Ctrl ou Shift soma.`;
-            it.setAttribute("aria-pressed", String(this.destaque.has(e.ordem)));
-            it.append(this.marca(e, false), el("span", "mc-item-nome", e.nome), el("span", "mc-item-n", String(n)));
+            it.dataset.c = cl.id;
+            it.title = `${cl.nome}: ${n} ${n === 1 ? "célula" : "células"}. Clique para destacar; Ctrl ou Shift soma.`;
+            it.setAttribute("aria-pressed", String(this.destaque.has(cl.id)));
+            const amostra = el("div", "mc-bloco" + (cl.id === "sd" ? " mc-sd" : ""));
+            amostra.style.background = cl.fundo; if (cl.borda) { amostra.style.boxShadow = cl.borda; }
+            it.append(amostra, el("span", "mc-item-nome", cl.nome), el("span", "mc-item-n", String(n)));
             it.addEventListener("click", ev => {
-                const o = e.ordem;
-                if (ev.ctrlKey || ev.shiftKey || ev.metaKey) {
-                    if (this.destaque.has(o)) { this.destaque.delete(o); } else { this.destaque.add(o); }
-                } else if (this.destaque.size === 1 && this.destaque.has(o)) {
-                    this.destaque.clear();
-                } else {
-                    this.destaque.clear(); this.destaque.add(o);
-                }
-                this.desenharLegenda(d);
-                this.aplicarDestaque();
+                const id = cl.id;
+                if (ev.ctrlKey || ev.shiftKey || ev.metaKey) { if (this.destaque.has(id)) { this.destaque.delete(id); } else { this.destaque.add(id); } }
+                else if (this.destaque.size === 1 && this.destaque.has(id)) { this.destaque.clear(); }
+                else { this.destaque.clear(); this.destaque.add(id); }
+                this.desenharLegenda(d); this.aplicarDestaque();
             });
             itens.push(it);
         }
@@ -352,38 +385,43 @@ export class Visual implements IVisual {
             limpa.addEventListener("click", () => { this.destaque.clear(); this.desenharLegenda(d); this.aplicarDestaque(); });
             itens.push(limpa);
         }
+        const escala = this.cols.length && this.cols[0].rotulo.startsWith("sem.") ? "semanal (semana operativa)" :
+            this.cols.length && this.cols[0].a === this.cols[0].b ? "diária" : "mensal";
+        itens.push(el("span", "mc-escala", `Escala ${escala} · número na célula = dias em Não atende (ou, sem violação, em Tolerância)`));
         this.legenda.replaceChildren(...itens);
     }
 
     private aplicarDestaque() {
         const ativo = this.destaque.size > 0;
         this.rolagem.querySelectorAll<HTMLElement>(".mc-bloco").forEach(b => {
-            b.classList.toggle("mc-apagado", ativo && !this.destaque.has(Number(b.dataset.o)));
+            b.classList.toggle("mc-apagado", ativo && !this.destaque.has(b.dataset.c || ""));
         });
     }
 
     private itensDica(alvo: HTMLElement): VisualTooltipDataItem[] | null {
         const d = this.dados;
-        if (!d || !alvo.dataset.m) { return null; }
-        const chave = Number(alvo.dataset.m);
-        const mes = d.meses.find(m => m.chave === chave);
-        const rotMes = mes ? mes.rotulo : "";
-        if (alvo.dataset.g !== undefined) {
-            const e = estadoDe(Number(alvo.dataset.o));
-            return [
-                { displayName: "Sistema", value: alvo.dataset.g },
-                { displayName: "Mês", value: rotMes },
-                { displayName: "Pior status do sistema", value: e.nome },
-            ];
-        }
-        const l = d.linhas.find(x => x.grupo + "\u0001" + x.regra === alvo.dataset.r);
-        const c = l && l.celulas.get(chave);
-        if (!l || !c) { return null; }
+        if (!d || !alvo.dataset.k) { return null; }
+        const col = this.cols.find(c => String(c.chave) === alvo.dataset.k);
+        if (!col) { return null; }
+        const ls = alvo.dataset.r ? d.linhas.filter(l => l.grupo === alvo.dataset.g && l.regra === alvo.dataset.r)
+            : d.linhas.filter(l => l.grupo === alvo.dataset.g);
+        const c = somar(ls.map(l => this.somas.get(l) as Map<number, Soma>), col);
+        if (!c) { return null; }
         const itens: VisualTooltipDataItem[] = [];
-        if (d.temGrupo) { itens.push({ displayName: "Sistema", value: l.grupo }); }
-        itens.push({ displayName: "Regra", value: l.regra }, { displayName: "Mês", value: rotMes },
-            { displayName: "Status", value: estadoDe(c.ordem).nome, color: estadoDe(c.ordem).vazio ? undefined : estadoDe(c.ordem).cor });
-        c.dicas.forEach(x => itens.push({ displayName: x.nome, value: x.valor }));
+        if (d.temGrupo) { itens.push({ displayName: "Sistema", value: alvo.dataset.g || "" }); }
+        if (alvo.dataset.r) { itens.push({ displayName: "Regra", value: alvo.dataset.r }); }
+        itens.push({ displayName: "Período", value: col.titulo });
+        if (c.aval > 0) {
+            const q = (c.aval - c.nao) / c.aval * 100;
+            itens.push({ displayName: "Conformidade", value: q.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%", color: CLASSE[c.classe].fundo },
+                { displayName: "Avaliações", value: c.aval.toLocaleString("pt-BR") },
+                { displayName: "Não atende", value: c.nao.toLocaleString("pt-BR") },
+                { displayName: "Tolerância", value: c.tol.toLocaleString("pt-BR") });
+        } else {
+            itens.push({ displayName: "Sem avaliação", value: CLASSE[c.classe].nome });
+        }
+        const outros = Array.from(c.motivos.entries()).sort((a, b) => a[0] - b[0]).map(([o, n]) => `${NOME_ORDEM[o]} ${n} dia${n > 1 ? "s" : ""}`);
+        if (outros.length) { itens.push({ displayName: "Dias sem avaliação", value: outros.join(", ") }); }
         return itens;
     }
 
