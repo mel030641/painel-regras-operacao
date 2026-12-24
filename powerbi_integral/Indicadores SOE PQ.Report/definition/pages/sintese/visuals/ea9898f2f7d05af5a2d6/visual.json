@@ -1,0 +1,279 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "ea9898f2f7d05af5a2d6",
+  "position": {
+    "x": 648,
+    "y": 362,
+    "z": 16000,
+    "height": 320,
+    "width": 616,
+    "tabOrder": 16000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "Escala temporal"
+                }
+              },
+              "queryRef": "Regras.Escala temporal",
+              "nativeQueryRef": "Escala temporal",
+              "displayName": "Escala temporal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Regras avaliadas"
+                }
+              },
+              "queryRef": "Serie.Regras avaliadas",
+              "nativeQueryRef": "Regras avaliadas",
+              "displayName": "Regras"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Avaliações"
+                }
+              },
+              "queryRef": "Serie.Avaliações",
+              "nativeQueryRef": "Avaliações",
+              "displayName": "Avaliações"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Dias Atende"
+                }
+              },
+              "queryRef": "Serie.Dias Atende",
+              "nativeQueryRef": "Dias Atende",
+              "displayName": "Atende"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Dias Tolerância"
+                }
+              },
+              "queryRef": "Serie.Dias Tolerância",
+              "nativeQueryRef": "Dias Tolerância",
+              "displayName": "Tolerância"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "Dias Não atende"
+                }
+              },
+              "queryRef": "Serie.Dias Não atende",
+              "nativeQueryRef": "Dias Não atende",
+              "displayName": "Não atende"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Serie"
+                    }
+                  },
+                  "Property": "ICG"
+                }
+              },
+              "queryRef": "Serie.ICG",
+              "nativeQueryRef": "ICG",
+              "displayName": "ICG"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "140.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Regras.Escala temporal"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Serie.Regras avaliadas"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Serie.Avaliações"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "68.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Serie.Dias Atende"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Serie.Dias Tolerância"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Serie.Dias Não atende"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Serie.ICG"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Conformidade por escala temporal'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

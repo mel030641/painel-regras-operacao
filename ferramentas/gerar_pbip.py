@@ -826,7 +826,7 @@ def tema() -> dict:
                                                "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#3A474E"}}}
 
 
-def gerar_relatorio(base: Path) -> None:
+def gerar_relatorio(base: Path, paginas: list | None = None) -> None:
     rp = base / f"{NOME}.Report"
     escrever(rp / ".platform", {"$schema": f"{SCHEMA}/gitIntegration/platformProperties/2.0.0/schema.json",
                                 "metadata": {"type": "Report", "displayName": NOME},
@@ -862,7 +862,8 @@ def gerar_relatorio(base: Path) -> None:
         "settings": {"useStylableVisualContainerHeader": True, "defaultFilterActionIsDataFilter": True,
                      "defaultDrillFilterOtherVisuals": True, "allowChangeFilterTypes": True, "useEnhancedTooltips": True},
     })
-    paginas = [pagina_sintese(), pagina_regras(), pagina_mapa(), pagina_ocorrencias(), pagina_atos(), pagina_regra(), pagina_notas()]
+    if paginas is None:
+        paginas = [pagina_sintese(), pagina_regras(), pagina_mapa(), pagina_ocorrencias(), pagina_atos(), pagina_regra(), pagina_notas()]
     escrever(d / "pages" / "pages.json", {"$schema": f"{SCHEMA}/item/report/definition/pagesMetadata/1.0.0/schema.json",
                                           "pageOrder": [p.nome for p in paginas], "activePageName": paginas[0].nome})
     for p in paginas:

@@ -1,0 +1,308 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "8ced909a507657d6a1de",
+  "position": {
+    "x": 16,
+    "y": 562,
+    "z": 12000,
+    "height": 140,
+    "width": 1248,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "norma"
+                }
+              },
+              "queryRef": "Regras.norma",
+              "nativeQueryRef": "norma",
+              "displayName": "Norma"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "dispositivo"
+                }
+              },
+              "queryRef": "Regras.dispositivo",
+              "nativeQueryRef": "dispositivo",
+              "displayName": "Dispositivo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "descricao"
+                }
+              },
+              "queryRef": "Regras.descricao",
+              "nativeQueryRef": "descricao",
+              "displayName": "Descrição"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "frequencia"
+                }
+              },
+              "queryRef": "Regras.frequencia",
+              "nativeQueryRef": "frequencia",
+              "displayName": "Frequência"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "unidade"
+                }
+              },
+              "queryRef": "Regras.unidade",
+              "nativeQueryRef": "unidade",
+              "displayName": "Unidade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "Controle de cheias"
+                }
+              },
+              "queryRef": "Regras.Controle de cheias",
+              "nativeQueryRef": "Controle de cheias",
+              "displayName": "Controle de cheias"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "ultimo_status"
+                }
+              },
+              "queryRef": "Regras.ultimo_status",
+              "nativeQueryRef": "ultimo_status",
+              "displayName": "Último status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "ultimo_data"
+                }
+              },
+              "queryRef": "Regras.ultimo_data",
+              "nativeQueryRef": "ultimo_data",
+              "displayName": "Última data"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "180.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Regras.norma"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "150.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Regras.dispositivo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "360.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Regras.descricao"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Regras.frequencia"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "60.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Regras.unidade"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "150.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Regras.Controle de cheias"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Regras.ultimo_status"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90.0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Regras.ultimo_data"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ficha da regra'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

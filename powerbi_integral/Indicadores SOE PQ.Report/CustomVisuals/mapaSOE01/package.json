@@ -1,0 +1,17 @@
+{
+		"version": "1.0.10.0",
+		"author": {"name":"CORSH/SOE/ANA","email":"nao-informado@exemplo.com"},
+		"resources": [
+			{
+				"resourceId": "rId0",
+				"sourceType": 5,
+				"file": "resources/mapaSOE01.pbiviz.json"
+			}
+		],
+		"visual": {"name":"mapaConformidadeSOE","displayName":"Mapa de conformidade SOE","guid":"mapaSOE01","visualClassName":"Visual","version":"1.0.10.0","description":"Matriz de calor regra x mês com a cor do pior status do mês (Indicadores SOE/CORSH).","supportUrl":"https://www.gov.br/ana","gitHubUrl":""},
+		"metadata": {
+			"pbivizjson": {
+				"resourceId": "rId0"
+			}
+		}
+	}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Indicadores SOE PQ"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "25810be3-04be-5ab3-91a0-81897ed13a39"
+  }
+}

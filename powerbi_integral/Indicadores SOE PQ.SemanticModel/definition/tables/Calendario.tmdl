@@ -1,0 +1,85 @@
+table Calendario
+	lineageTag: dcf0c5bd-c3fe-58a6-a2de-e2ee161542ef
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isNameInferred
+		formatString: dd/mm/yyyy
+		isKey
+		lineageTag: cf57ccb6-7888-5a41-bab0-73c7fb1c1e76
+		summarizeBy: none
+		sourceColumn: [Data]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		isNameInferred
+		formatString: 0
+		lineageTag: 86b4928d-d0c7-5542-beee-1a1af2637ca6
+		summarizeBy: none
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês nº'
+		dataType: int64
+		isNameInferred
+		formatString: 0
+		isHidden
+		lineageTag: 937f5cf0-8a34-5590-bebb-45ce08856b2f
+		summarizeBy: none
+		sourceColumn: [Mês nº]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês'
+		dataType: string
+		isNameInferred
+		lineageTag: dc43b710-2796-536d-8034-2bdc20d46f05
+		summarizeBy: none
+		sourceColumn: [Mês]
+		sortByColumn: 'Ano-mês'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano-mês'
+		dataType: int64
+		isNameInferred
+		formatString: 0
+		isHidden
+		lineageTag: dc9eed20-28f3-54ca-adba-0a75827f7bdd
+		summarizeBy: none
+		sourceColumn: [Ano-mês]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início do mês'
+		dataType: dateTime
+		isNameInferred
+		formatString: mm/yyyy
+		lineageTag: 79dadd75-1ece-525f-8def-db6f635e9d45
+		summarizeBy: none
+		sourceColumn: [Início do mês]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				VAR i = COALESCE(MIN(Serie[data]), DATE(2017, 10, 1))
+				VAR f = COALESCE(MAX(Serie[data]), i)
+				RETURN
+				    ADDCOLUMNS(
+				        SELECTCOLUMNS(CALENDAR(i, f), "Data", [Date]),
+				        "Ano", YEAR([Data]),
+				        "Mês nº", MONTH([Data]),
+				        "Mês", FORMAT([Data], "mmm/yyyy"),
+				        "Ano-mês", YEAR([Data]) * 100 + MONTH([Data]),
+				        "Início do mês", DATE(YEAR([Data]), MONTH([Data]), 1)
+				    )

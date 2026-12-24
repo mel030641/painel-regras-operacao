@@ -1,0 +1,173 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "42e19c9237a25d9f9199",
+  "position": {
+    "x": 16,
+    "y": 84,
+    "z": 4000,
+    "height": 720,
+    "width": 1248,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Notas metodológicas",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "fontWeight": "bold",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Versão integral: as séries são lidas direto das fontes primárias na atualização do Power BI, sem o pipeline em Python. ONS Dados Abertos (arquivos Parquet diário e horário por reservatório), API Mananciais da Sabesp (Santa Inês, EEAB Jaguari e reservatórios do Sistema Cantareira, a mesma medição do SAR) e SAISP/DAEE (postos do PCJ).",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Entram as 55 regras que dependem só de bancos de dados, de páginas públicas e de outorgas (lista consolidada da proposta). Ficam fora as regras que dependem de atos complementares que não são outorga e dos e-mails do agente de Foz do Chapecó.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• O status de cada regra em cada dia é calculado no Power Query com o mesmo critério do painel web: métrica de três níveis (Atende, Tolerância, Não atende) onde a resolução prevê tolerância e de dois níveis nos demais casos; regras de janela (semana operativa e mês) aparecem como “Em curso” até o fechamento.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Faixas operativas: prevalece a faixa publicada nos boletins da ANA e nos painéis da SOE (histórico copiado na geração do projeto); sem faixa publicada, a faixa é calculada pela regra da resolução.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Controle de cheias: esta versão não tem o cadastro das situações declaradas pelo ONS. As regras que mudam nessa situação (pisos e volume de Lagoa Grande no São Francisco; Funil, Santa Cecília e Pereira Passos no Paraíba do Sul) trazem, nos dias em “Não atende”, o aviso para conferir o informe diário do ONS antes de tratar o dia como descumprimento. Por isso o ICG desta versão não é comparável ao do painel web.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• SAISP: por limite do servidor (cerca de 5 dias por consulta), a série dos postos do PCJ começa no parâmetro SaispInicio. Uma falha do SAISP deixa as regras do PCJ em “Sem dado” sem interromper a atualização.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• ICG = (Atende + Tolerância) ÷ avaliações com resultado, no período e filtros selecionados.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "8pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Documentos",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "fontWeight": "bold",
+                      "color": "#1F2A30"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Painel web",
+                    "url": "https://mel030641.github.io/painel-regras-operacao/",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F5FA8"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Manual do usuário",
+                    "url": "https://mel030641.github.io/painel-regras-operacao/manual.html",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F5FA8"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Extrato de acompanhamento (Excel)",
+                    "url": "https://mel030641.github.io/painel-regras-operacao/docs/acompanhamento_regras.xlsx",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F5FA8"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
