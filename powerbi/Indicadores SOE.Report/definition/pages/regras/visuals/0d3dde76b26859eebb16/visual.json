@@ -4,10 +4,10 @@
   "position": {
     "x": 16,
     "y": 194,
-    "z": 9000,
+    "z": 10000,
     "height": 2490,
     "width": 1248,
-    "tabOrder": 9000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -59,42 +59,12 @@
                       "Entity": "Regras"
                     }
                   },
-                  "Property": "Norma da regra"
-                }
-              },
-              "queryRef": "Regras.Norma da regra",
-              "nativeQueryRef": "Norma da regra",
-              "displayName": "Norma"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Regras"
-                    }
-                  },
-                  "Property": "Data da situação"
-                }
-              },
-              "queryRef": "Regras.Data da situação",
-              "nativeQueryRef": "Data da situação",
-              "displayName": "Data"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Regras"
-                    }
-                  },
                   "Property": "Valor apurado (último)"
                 }
               },
               "queryRef": "Regras.Valor apurado (último)",
               "nativeQueryRef": "Valor apurado (último)",
-              "displayName": "Valor apurado"
+              "displayName": "Valor"
             },
             {
               "field": {
@@ -125,21 +95,6 @@
               "queryRef": "Regras.Folga (última)",
               "nativeQueryRef": "Folga (última)",
               "displayName": "Folga"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Regras"
-                    }
-                  },
-                  "Property": "Unidade da regra"
-                }
-              },
-              "queryRef": "Regras.Unidade da regra",
-              "nativeQueryRef": "Unidade da regra",
-              "displayName": "Unidade"
             },
             {
               "field": {
@@ -215,7 +170,7 @@
               },
               "queryRef": "Serie.ICG",
               "nativeQueryRef": "ICG",
-              "displayName": "Conformidade"
+              "displayName": "ICG"
             }
           ]
         }
@@ -294,35 +249,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "150.0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Regras.Norma da regra"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
                   "Value": "76.0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Regras.Data da situação"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "70.0D"
                 }
               }
             }
@@ -336,7 +263,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "62.0D"
+                  "Value": "70.0D"
                 }
               }
             }
@@ -350,7 +277,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "58.0D"
+                  "Value": "66.0D"
                 }
               }
             }
@@ -364,21 +291,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "58.0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Regras.Unidade da regra"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "92.0D"
+                  "Value": "100.0D"
                 }
               }
             }
@@ -392,7 +305,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "110.0D"
+                  "Value": "130.0D"
                 }
               }
             }
@@ -406,7 +319,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "66.0D"
+                  "Value": "76.0D"
                 }
               }
             }
@@ -420,7 +333,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80.0D"
+                  "Value": "70.0D"
                 }
               }
             }
@@ -434,7 +347,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "360.0D"
+                  "Value": "560.0D"
                 }
               }
             }

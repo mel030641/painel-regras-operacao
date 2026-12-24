@@ -117,6 +117,13 @@ table Serie
 		displayFolder: 4. Série
 		lineageTag: c62445d3-aa51-5e8d-b71e-a819033e8199
 
+	measure 'Período selecionado' =
+			VAR i = MIN(Calendario[Data])
+			VAR f = MAX(Calendario[Data])
+			RETURN "Período: " & FORMAT(i, "dd/mm/yyyy") & " a " & FORMAT(f, "dd/mm/yyyy") & " · " & SELECTEDVALUE(Recorte[Recorte], "intervalo livre")
+		displayFolder: 0. Painel
+		lineageTag: 96067303-afa0-5c8c-b838-d75f52340131
+
 	measure 'Atualizado em' =
 			VAR g = MAX(Metadados[gerado_em])
 			RETURN "Cálculo de " & FORMAT(g, "dd/mm/yyyy hh:nn") & " · ONS até " & FORMAT(MAX(Metadados[ultimo_dado_ons]), "dd/mm/yyyy")

@@ -4,10 +4,10 @@
   "position": {
     "x": 16,
     "y": 158,
-    "z": 8000,
+    "z": 9000,
     "height": 30,
     "width": 1248,
-    "tabOrder": 8000
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Clique no + do sistema para abrir as regras (botão direito > Expandir > Tudo abre todos). O minigráfico mostra o valor apurado no período.",
+                    "value": "Clique no + do sistema para abrir as regras (botão direito > Expandir > Tudo abre todos). Valor, limite, folga e situação são os do último dia avaliado; o minigráfico mostra o valor apurado no período.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1F2A30"
