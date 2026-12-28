@@ -1,6 +1,6 @@
 {
  "fonte": "Boletins diários ANA (gov.br) e painéis Power BI SOE/ANA",
- "atualizado_em": "2026-12-28T14:05:32",
+ "atualizado_em": "2026-12-28T20:05:58",
  "faixas": {
   "CANTAREIRA|2017-10": {
    "faixa": "Faixa 2 - Atenção",
@@ -6040,14 +6040,19 @@
   "PPCAPI|2026-12-26": {
    "faixa": "Normal",
    "idx": 0,
-   "texto_painel": "Normal",
+   "origem": "Boletim ANA",
+   "texto_painel": "Normal / Vazão defluente máxima média semanal / Sem restrição",
    "periodo_hidrologico": null,
    "vu_ref": null,
-   "limites": "Nível atual = 331.96 m; limiar Atenção = 327.11 m; Alerta = 324.27 m; Restrição = 323.5 m",
-   "condicao": "Sem restrição",
-   "atualizacao_painel": "2026-12-28T12:56:50.453",
-   "extraido_em": "2026-12-28T14:02Z",
-   "url": "https://app.powerbi.com/view?r=eyJrIjoiZGMxN2ZjZmEtNDlmOS00MjE0LWJlOTgtYjNjOWJiZjFhZjZlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+   "limites": "Vazão defluente máxima média semanal: Sem restrição",
+   "condicao": null,
+   "boletim": "2026-12-28",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica_2026-12-28.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-12-26",
+    "2027-01-01"
+   ]
   },
   "PPCHAV|2023-02-25": {
    "faixa": "Normal",
@@ -9367,14 +9372,19 @@
   "PPCHAV|2026-12-26": {
    "faixa": "Normal",
    "idx": 0,
-   "texto_painel": "Normal",
+   "origem": "Boletim ANA",
+   "texto_painel": "Normal / Vazão defluente máxima média semanal / Sem restrição",
    "periodo_hidrologico": null,
    "vu_ref": null,
-   "limites": "Nível atual = 472.09 m; limiar Atenção = 469.06 m; Alerta = 468.15 m; Restrição = 467.21 m",
-   "condicao": "Sem restrição",
-   "atualizacao_painel": "2026-12-28T12:56:50.453",
-   "extraido_em": "2026-12-28T14:02Z",
-   "url": "https://app.powerbi.com/view?r=eyJrIjoiZGMxN2ZjZmEtNDlmOS00MjE0LWJlOTgtYjNjOWJiZjFhZjZlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+   "limites": "Vazão defluente máxima média semanal: Sem restrição",
+   "condicao": null,
+   "boletim": "2026-12-28",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica_2026-12-28.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-12-26",
+    "2027-01-01"
+   ]
   },
   "PPJURU|2023-02-25": {
    "faixa": "Normal",
@@ -12694,14 +12704,19 @@
   "PPJURU|2026-12-26": {
    "faixa": "Normal",
    "idx": 0,
-   "texto_painel": "Normal",
+   "origem": "Boletim ANA",
+   "texto_painel": "Normal / Vazão defluente máxima média semanal / Sem restrição",
    "periodo_hidrologico": null,
    "vu_ref": null,
-   "limites": "Nível atual = 566.48 m; limiar Atenção = 563.35 m; Alerta = 562.48 m; Restrição = 562.04 m",
-   "condicao": "Sem restrição",
-   "atualizacao_painel": "2026-12-28T12:56:50.453",
-   "extraido_em": "2026-12-28T14:02Z",
-   "url": "https://app.powerbi.com/view?r=eyJrIjoiZGMxN2ZjZmEtNDlmOS00MjE0LWJlOTgtYjNjOWJiZjFhZjZlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+   "limites": "Vazão defluente máxima média semanal: Sem restrição",
+   "condicao": null,
+   "boletim": "2026-12-28",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica_2026-12-28.pdf",
+   "status": "coleta diária",
+   "vigencia": [
+    "2026-12-26",
+    "2027-01-01"
+   ]
   },
   "PREMBO|2024-12": {
    "faixa": "Atenção",
