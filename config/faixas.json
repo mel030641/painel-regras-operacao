@@ -1,6 +1,6 @@
 {
  "fonte": "Boletins diários ANA (gov.br) e painéis Power BI SOE/ANA",
- "atualizado_em": "2026-12-30T14:05:39",
+ "atualizado_em": "2026-12-30T20:04:45",
  "faixas": {
   "CANTAREIRA|2017-10": {
    "faixa": "Faixa 2 - Atenção",
@@ -6046,8 +6046,8 @@
    "vu_ref": null,
    "limites": "Vazão defluente máxima média semanal: Sem restrição",
    "condicao": null,
-   "boletim": "2026-12-29",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica-1798568244.96.pdf",
+   "boletim": "2026-12-30",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica_2026-12-30.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-26",
@@ -9378,8 +9378,8 @@
    "vu_ref": null,
    "limites": "Vazão defluente máxima média semanal: Sem restrição",
    "condicao": null,
-   "boletim": "2026-12-29",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica-1798568244.96.pdf",
+   "boletim": "2026-12-30",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica_2026-12-30.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-26",
@@ -12710,8 +12710,8 @@
    "vu_ref": null,
    "limites": "Vazão defluente máxima média semanal: Sem restrição",
    "condicao": null,
-   "boletim": "2026-12-29",
-   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica-1798568244.96.pdf",
+   "boletim": "2026-12-30",
+   "url": "https://www.gov.br/ana/pt-br/sala-de-situacao/paranapanema/boletins/diario/boletim_08_paranapanema_publica_2026-12-30.pdf",
    "status": "coleta diária",
    "vigencia": [
     "2026-12-26",
