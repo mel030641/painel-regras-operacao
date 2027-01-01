@@ -1,6 +1,6 @@
 {
  "fonte": "Boletins diários ANA (gov.br) e painéis Power BI SOE/ANA",
- "atualizado_em": "2026-12-31T20:06:49",
+ "atualizado_em": "2027-01-01T20:03:57",
  "faixas": {
   "CANTAREIRA|2017-10": {
    "faixa": "Faixa 2 - Atenção",
@@ -1872,6 +1872,18 @@
     "2026-12-31"
    ]
   },
+  "CANTAREIRA|2027-01": {
+   "faixa": "Faixa 1 - Normal",
+   "idx": 0,
+   "texto_painel": "Faixa 1: Normal",
+   "periodo_hidrologico": "Período Úmido",
+   "vu_ref": 76.67,
+   "limites": "Retirada autorizada EESI (Santa Inês) = 33 m³/s; mês de aplicação: janeiro de 2027",
+   "condicao": null,
+   "atualizacao_painel": "2027-01-01T17:56:02.917",
+   "extraido_em": "2027-01-01T20:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiNmU3MjZlYTktNzU2OC00MmFiLWE0ZGQtYWY1ZTNmZGFjMTdkIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+  },
   "GRFURN|2024-12": {
    "faixa": "Atenção",
    "idx": 1,
@@ -2297,6 +2309,18 @@
     "2026-12-31"
    ]
   },
+  "GRFURN|2027-01": {
+   "faixa": "Normal",
+   "idx": 0,
+   "texto_painel": "Faixa de Operação Normal",
+   "periodo_hidrologico": "Período Úmido",
+   "vu_ref": 73.4,
+   "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
+   "condicao": "Sem restrição de vazão máxima defluente",
+   "atualizacao_painel": "2027-01-01T19:15:36.153",
+   "extraido_em": "2027-01-01T20:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+  },
   "GRMMOR|2024-12": {
    "faixa": "Normal",
    "idx": 0,
@@ -2721,6 +2745,18 @@
     "2026-12-01",
     "2026-12-31"
    ]
+  },
+  "GRMMOR|2027-01": {
+   "faixa": "Normal",
+   "idx": 0,
+   "texto_painel": "Faixa de Operação Normal",
+   "periodo_hidrologico": "Período Úmido",
+   "vu_ref": 80.17,
+   "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
+   "condicao": "Sem restrição de vazão máxima defluente",
+   "atualizacao_painel": "2027-01-01T19:15:36.153",
+   "extraido_em": "2027-01-01T20:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
   },
   "PPCAPI|2023-02-25": {
    "faixa": "Normal",
@@ -13143,6 +13179,18 @@
     "2026-12-31"
    ]
   },
+  "PREMBO|2027-01": {
+   "faixa": "Normal",
+   "idx": 0,
+   "texto_painel": "Faixa de Operação Normal",
+   "periodo_hidrologico": "Período Úmido",
+   "vu_ref": 54.32,
+   "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
+   "condicao": "Sem restrição de vazão máxima defluente",
+   "atualizacao_painel": "2027-01-01T19:15:36.153",
+   "extraido_em": "2027-01-01T20:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+  },
   "PRITUM|2024-12": {
    "faixa": "Normal",
    "idx": 0,
@@ -13567,6 +13615,18 @@
     "2026-12-01",
     "2026-12-31"
    ]
+  },
+  "PRITUM|2027-01": {
+   "faixa": "Normal",
+   "idx": 0,
+   "texto_painel": "Faixa de Operação Normal",
+   "periodo_hidrologico": "Período Úmido",
+   "vu_ref": 64.24,
+   "limites": "Condição Art. 9: Volume útil superior ou igual a 15%",
+   "condicao": "Sem restrição de vazão máxima defluente",
+   "atualizacao_painel": "2027-01-01T19:15:36.153",
+   "extraido_em": "2027-01-01T20:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiOGRhNTZjZjEtNzg4MC00ZDNhLThmYzAtYzQ3N2Q5Y2U1YzRlIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
   },
   "SFSOBR|2019-05": {
    "faixa": "Atenção",
@@ -14707,6 +14767,18 @@
     "2026-12-31"
    ]
   },
+  "SFSOBR|2027-01": {
+   "faixa": "Atenção",
+   "idx": 1,
+   "texto_painel": "Atenção",
+   "periodo_hidrologico": "ÚMIDO",
+   "vu_ref": 53.71,
+   "limites": "Qmáx mensal Xingó = 1400; defluência mínima Sobradinho = 800 m³/s; defluência mínima Xingó = 800 m³/s",
+   "condicao": null,
+   "atualizacao_painel": "2027-01-01T19:17:29.693",
+   "extraido_em": "2027-01-01T20:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiZmZmYTQ3NDUtYzNjMC00YzllLThmYTktNGM5ODQ2NDAzZDBkIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+  },
   "SFTMAR|2019-05": {
    "faixa": "Normal",
    "idx": 0,
@@ -15846,6 +15918,18 @@
     "2026-12-31"
    ]
   },
+  "SFTMAR|2027-01": {
+   "faixa": "Normal",
+   "idx": 0,
+   "texto_painel": "Normal",
+   "periodo_hidrologico": null,
+   "vu_ref": 71.94,
+   "limites": "Defluência máxima = LIVRE; defluência mínima = 150 m³/s (mês iniciado em 2026-12-01)",
+   "condicao": null,
+   "atualizacao_painel": "2027-01-01T19:17:29.693",
+   "extraido_em": "2027-01-01T20:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiZmZmYTQ3NDUtYzNjMC00YzllLThmYTktNGM5ODQ2NDAzZDBkIiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
+  },
   "TOSMES|2023-03": {
    "faixa": "Normal",
    "idx": 0,
@@ -16610,6 +16694,18 @@
     "2026-12-01",
     "2026-12-31"
    ]
+  },
+  "TOSMES|2027-01": {
+   "faixa": "Normal",
+   "idx": 0,
+   "texto_painel": "Normal",
+   "periodo_hidrologico": "Período Úmido",
+   "vu_ref": 40.75,
+   "limites": "Vazão mínima média diária Serra da Mesa = 100 m³/s; vazão mínima média diária Estreito = 744 m³/s",
+   "condicao": "Sem restrição",
+   "atualizacao_painel": "2027-01-01T17:57:21.557",
+   "extraido_em": "2027-01-01T20:01Z",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiODg3NTlmM2UtYzU4NC00M2FlLWIzMTAtMWU4OTk2ZTc3NjI1IiwidCI6ImUwYmI0MDEyLTgxMGItNDY5YS04YjRkLTY2N2ZjZDFiYWY4OCJ9"
   }
  }
 }
